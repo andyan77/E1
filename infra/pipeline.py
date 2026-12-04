@@ -9,6 +9,7 @@ import subprocess
 import sys
 from urllib.parse import urlsplit
 from urllib.request import urlopen
+from state_validation import validate_projection, validate_state
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,6 @@ MODULES = ROOT / "infra/modules.json"
 ALLOWED_SUFFIXES = {".md",".json",".py",".diff",".sh",".txt",".log",".yml",".yaml",".gitignore",".gitattributes"}
 SAFE_GIT_ROOTS = {"infra","tools","templates","baseline","deliveries",".github","modules"}
 REFERENCE_MARKER = re.compile(rb'"(?:sealed_rounds|anonymous_mapping|reference_judgments|raw_answers|sealed_round_attempts)"\s*:\s*[\[{]|(?:C|M|S|O)-[A-F0-9]{16}')
-STATES = ("QUEUED","READY","WORKING","SUBMITTED","REVISION","ACCEPTED")
 
 
 def require(ok, detail):
@@ -57,7 +57,6 @@ def make_manifest():
 
 
 def integrity_tree():
-    baseline=read(ROOT/"infra/migration_baseline.json")
     state=read(ROOT/"03_STATE.json")
     manifest=read(ROOT/"MANIFEST.json")
     require(manifest["schema"]=="E1_ENGINEERING_MANIFEST_V1","Manifest schema")
@@ -81,9 +80,10 @@ def integrity_tree():
         require(not markers,"Blind or private structured data rejected")
     forbid=ROOT/"deliveries/W3"
     require(not forbid.exists(),"Restricted W3 delivery tree")
-    require(baseline["revision"]==state["state_revision"] and baseline["formal_publisher"]=="DRIVE_CTRL-E1-003"
-            and baseline["formal_cutover_authorized"] is False,"Current formal publisher binding")
-    require(digest(ROOT/"03_STATE.json")==baseline["projected_state_sha256"],"Protected state projection changed")
+    # Keep the bootstrap authorization boundary until the trusted workspace
+    # gate is enabled. Historical migration provenance is no longer the current
+    # state schema; the projection validator owns this binding.
+    validate_projection((ROOT/"03_STATE.json").read_bytes(), (ROOT/"infra/state_projection.json").read_bytes())
     print(f"G1 tree verified: {len(tracked)} tracked files, revision {state['state_revision']}")
 
 
@@ -139,26 +139,8 @@ def restore_inputs(directory,prepared,output):
 
 
 def semantic(state=None):
-    state=state or read(ROOT/"03_STATE.json")
-    tasks=state["tasks"]
-    by_id={t["task_id"]:t for t in tasks}
-    require(set(by_id)=={"P0","W1","C1","W2","C2","W3","W4","M1","R1"} and len(tasks)==len(by_id),"Task inventory")
-    require(state["semantic_version"]=="0.2.0" and state["extension_spec_version"]=="E1_RC3_EXTENSION_1.0.1"
-            and state["professional_rubric_version"]=="E1_RC2","Original semantic and interface versions")
-    predecessors={k:set(t["depends_on"]) for k,t in by_id.items()}
-    for k,deps in predecessors.items():
-        require(k not in deps and deps<=by_id.keys() and by_id[k]["status"] in STATES,"Illegal task state or dependency")
-        if by_id[k]["status"] in ("READY","ACCEPTED"):
-            require(all(by_id[d]["status"]=="ACCEPTED" for d in deps),"Required dependency not accepted")
-    while predecessors:
-        done={k for k,d in predecessors.items() if not d}
-        require(bool(done),"Cyclic task dependencies")
-        predecessors={k:d-done for k,d in predecessors.items() if k not in done}
-    require([x["decision_id"] for x in state["decisions"]]==[f"D{i:03d}" for i in range(1,32)],"Decision history incomplete")
-    require(by_id["W3"]["status"]=="REVISION" and by_id["W4"]["status"]=="QUEUED"
-            and by_id["W3"]["accepted_submission"] is None,"Unapproved W3/W4 progression")
-    for k in state["next_tasks"]:
-        require(by_id[k]["status"] in ("READY","WORKING","REVISION"),"Invalid next task")
+    state=read(ROOT/"03_STATE.json") if state is None else state
+    validate_state(state)
     evidence=read(ROOT/"infra/historical_evidence.json")
     require(evidence["historical_result"]=="FAIL" and evidence["engineering_submission_status"]=="SUBMITTED",
             "Historical failure or acceptance disposition changed")
