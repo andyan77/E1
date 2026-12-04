@@ -10,7 +10,7 @@ from infra.state_validation import (
 )
 
 
-ROOT = Path(__file__).resolve().parents[2]
+FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures/bootstrap"
 
 
 def encode(value):
@@ -27,16 +27,23 @@ def proof(label):
 
 class StateValidationTests(unittest.TestCase):
     def setUp(self):
-        self.base_raw = (ROOT / "03_STATE.json").read_bytes()
+        self.base_raw = (FIXTURE_ROOT / "state.json").read_bytes()
         self.base = json.loads(self.base_raw)
-        self.projection_raw = (ROOT / "infra/state_projection.json").read_bytes()
+        self.projection_raw = (FIXTURE_ROOT / "projection.json").read_bytes()
+        self.base_revision = self.base["state_revision"]
+        self.last_decision = self.base["decisions"][-1]["decision_id"]
+        self.next_decision = self.decision_after(self.base)
+
+    @staticmethod
+    def decision_after(state):
+        return f'D{len(state["decisions"]) + 1:03d}'
 
     def candidate(self):
         state = deepcopy(self.base)
         state["state_revision"] += 1
         state["updated_at"] = "2030-01-01T00:00:00+00:00"
         state["decisions"].append({
-            "decision_id": "D032", "authority": "COMMAND", "decision": "Synthetic W3 acceptance and W4 dispatch control",
+            "decision_id": self.next_decision, "authority": "COMMAND", "decision": "Synthetic W3 acceptance and W4 dispatch control",
             "source": "private/W3/commander_acceptance.json", "affected_tasks": ["W3", "W4"],
         })
         tasks = {task["task_id"]: task for task in state["tasks"]}
@@ -56,7 +63,7 @@ class StateValidationTests(unittest.TestCase):
         return state, transitions
 
     def transition(self, task_id, start, end):
-        return {"task_id": task_id, "from": start, "to": end, "decision_id": "D032",
+        return {"task_id": task_id, "from": start, "to": end, "decision_id": self.next_decision,
                 "record_ref": f"private/{task_id}/{end.lower()}.json", "record_sha256": proof(task_id + end)}
 
     def inputs(self, state, transitions, *, base_raw=None, projection_updates=None, authorization_updates=None):
@@ -86,7 +93,7 @@ class StateValidationTests(unittest.TestCase):
     def test_unchanged_engineering_commit_keeps_revision(self):
         result = validate_projection(self.base_raw, self.projection_raw)
         self.assertFalse(result["changed"])
-        self.assertEqual(result["state_revision"], 24)
+        self.assertEqual(result["state_revision"], self.base_revision)
 
     def test_original_base_without_projection_is_accepted(self):
         result = validate_projection(self.base_raw, self.projection_raw, trusted_state_raw=self.base_raw)
@@ -103,8 +110,9 @@ class StateValidationTests(unittest.TestCase):
         state, transitions = self.candidate()
         result = self.validate(state, transitions)
         self.assertTrue(result["changed"])
-        self.assertEqual(result["state_revision"], 25)
-        self.assertFalse((ROOT / "private/W3/receipt.json").exists())
+        self.assertEqual(result["state_revision"], self.base_revision + 1)
+        self.assertEqual(json.loads(self.base_raw), self.base)
+        self.assertEqual(state["evidence_results"], self.base["evidence_results"])
 
     def test_authorized_next_action_checkpoint_reuses_existing_decision(self):
         state = deepcopy(self.base)
@@ -112,8 +120,8 @@ class StateValidationTests(unittest.TestCase):
         next(t for t in state["tasks"] if t["task_id"] == "W3")["next_action"] = "Synthetic checkpoint: continue the authorized revision"
         state_raw, projection_raw, options = self.inputs(state, [])
         result = validate_projection(state_raw, projection_raw, **options)
-        self.assertEqual(result["decision_id"], "D031")
-        self.assertEqual(result["state_revision"], 25)
+        self.assertEqual(result["decision_id"], self.last_decision)
+        self.assertEqual(result["state_revision"], self.base_revision + 1)
         with self.assertRaisesRegex(ValueError, "Missing independently registered"):
             validate_projection(state_raw, projection_raw, trusted_state_raw=self.base_raw)
 
@@ -122,7 +130,7 @@ class StateValidationTests(unittest.TestCase):
         state["state_revision"] += 1
         next(t for t in state["tasks"] if t["task_id"] == "W3")["status"] = "WORKING"
         step = self.transition("W3", "REVISION", "WORKING")
-        step["decision_id"] = "D031"
+        step["decision_id"] = self.last_decision
         state_raw, projection_raw, options = self.inputs(state, [step])
         self.assertTrue(validate_projection(state_raw, projection_raw, **options)["changed"])
         with self.assertRaisesRegex(ValueError, "Missing independently registered"):
@@ -130,22 +138,41 @@ class StateValidationTests(unittest.TestCase):
 
     def test_further_state_uses_approved_projection_without_bootstrap_reset(self):
         first, transitions = self.candidate()
-        first_raw, first_projection_raw, _ = self.inputs(first, transitions)
+        first_raw, first_projection_raw, first_options = self.inputs(first, transitions)
+        self.assertEqual(validate_projection(first_raw, first_projection_raw, **first_options)["state_revision"], self.base_revision + 1)
         second = deepcopy(first)
-        second["state_revision"] = 26
-        second["decisions"].append({"decision_id": "D033", "authority": "COMMAND", "decision": "Start W4",
+        second["state_revision"] = first["state_revision"] + 1
+        second["decisions"].append({"decision_id": self.decision_after(first), "authority": "COMMAND", "decision": "Start W4",
                                     "affected_tasks": ["W4"], "source": "private/W4/working.json"})
         next(t for t in second["tasks"] if t["task_id"] == "W4")["status"] = "WORKING"
         step = self.transition("W4", "READY", "WORKING")
-        step["decision_id"] = "D033"
+        step["decision_id"] = self.decision_after(first)
         state_raw, projection_raw, options = self.inputs(second, [step], base_raw=first_raw,
             projection_updates={"source_master_sha256": proof("second master"), "source_state_sha256": proof("second state")})
         options["trusted_projection_raw"] = first_projection_raw
-        self.assertEqual(validate_projection(state_raw, projection_raw, **options)["state_revision"], 26)
+        self.assertEqual(validate_projection(state_raw, projection_raw, **options)["state_revision"], self.base_revision + 2)
+        third = deepcopy(second)
+        third["state_revision"] += 1
+        third["evidence_results"].append({"result": "SYNTHETIC_CHECKPOINT", "scope": "TEST_ONLY"})
+        next(t for t in third["tasks"] if t["task_id"] == "W4")["next_action"] = "Synthetic checkpoint, not formal dispatch"
+        third_raw, third_projection_raw, third_options = self.inputs(
+            third, [], base_raw=state_raw,
+            projection_updates={"source_master_sha256": proof("third master"), "source_state_sha256": proof("third state")})
+        third_options["trusted_projection_raw"] = projection_raw
+        self.assertEqual(validate_projection(third_raw, third_projection_raw, **third_options)["state_revision"],
+                         self.base_revision + 3)
+        self.assertEqual(third["evidence_results"][:len(self.base["evidence_results"])], self.base["evidence_results"])
+        third["evidence_results"][0]["result"] = "ERASED"
+        bad_raw, bad_projection_raw, bad_options = self.inputs(
+            third, [], base_raw=state_raw,
+            projection_updates={"source_master_sha256": proof("third master"), "source_state_sha256": proof("third state")})
+        bad_options["trusted_projection_raw"] = projection_raw
+        with self.assertRaisesRegex(ValueError, "Historical evidence"):
+            validate_projection(bad_raw, bad_projection_raw, **bad_options)
 
     def test_same_revision_cannot_hide_changed_formal_state(self):
         state, transitions = self.candidate()
-        state["state_revision"] = 24
+        state["state_revision"] = self.base_revision
         with self.assertRaisesRegex(ValueError, "increase the revision"):
             self.validate(state, transitions)
 
@@ -158,7 +185,7 @@ class StateValidationTests(unittest.TestCase):
                 elif mode == "delete":
                     del state["decisions"][0]
                 else:
-                    state["decisions"][-1]["decision_id"] = "D031"
+                    state["decisions"][-1]["decision_id"] = self.last_decision
                 with self.assertRaises(ValueError):
                     self.validate(state, transitions)
 
@@ -203,14 +230,14 @@ class StateValidationTests(unittest.TestCase):
         state, transitions = self.candidate()
         state["decisions"].pop()
         for step in transitions:
-            step["decision_id"] = "D031"
+            step["decision_id"] = self.last_decision
         transitions[2]["record_ref"] = state["decisions"][-1]["source"]
         with self.assertRaisesRegex(ValueError, "Disposition requires a new commander decision"):
             self.validate(state, transitions)
 
     def test_stale_authorization_and_tampered_bytes_fail(self):
         state, transitions = self.candidate()
-        for update in ({"base_revision": 23}, {"base_state_sha256": proof("wrong base")},
+        for update in ({"base_revision": self.base_revision - 1}, {"base_state_sha256": proof("wrong base")},
                        {"projected_state_sha256": proof("old state")}, {"projection_sha256": proof("old projection")}):
             with self.subTest(update=update):
                 with self.assertRaisesRegex(ValueError, "stale or out of scope"):
@@ -259,8 +286,9 @@ class StateValidationTests(unittest.TestCase):
 
     def test_historical_revision_integer_cannot_be_replaced_by_float(self):
         state, transitions = self.candidate()
-        self.assertEqual(state["commander_handoffs"][0]["base_revision"], 12)
-        state["commander_handoffs"][0]["base_revision"] = 12.0
+        revision = state["commander_handoffs"][0]["base_revision"]
+        self.assertIs(type(revision), int)
+        state["commander_handoffs"][0]["base_revision"] = float(revision)
         with self.assertRaisesRegex(ValueError, "Commander handoff history"):
             self.validate(state, transitions)
 
@@ -305,7 +333,9 @@ class StateValidationTests(unittest.TestCase):
         transitions[0]["record_ref"] = "../private/receipt.json"
         with self.assertRaisesRegex(ValueError, "Invalid evidence reference"):
             self.validate(state, transitions)
-        projection_raw = self.projection_raw.replace(b'"state_revision": 24,', b'"state_revision": 24, "state_revision": 24,')
+        field = f'"state_revision": {self.base_revision},'.encode("utf8")
+        self.assertIn(field, self.projection_raw)
+        projection_raw = self.projection_raw.replace(field, field + b" " + field, 1)
         with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
             validate_projection_binding(self.base_raw, projection_raw)
 
