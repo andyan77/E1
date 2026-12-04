@@ -2,9 +2,11 @@
 
 当前工程投影来自 E1 RC3 Revision 24／D031。正式发布基线仍由 CTRL-E1-003 在 Drive 管理。W3 状态为 REVISION，W4 尚未启动。工程提交使用任务分支和 PR，CTRL-E1-003 审核验收。新窗口先读根目录 AGENTS、状态、语义契约与任务依赖，再按 D028 分工执行。GPT 负责专业研发及验收，Claude Code 实现，Codex 独立验证。历史原件从冻结 Drive 包恢复。
 
+本轮新增验证能力为待合并工程交付。送审时远端 main 仍为 `c3fc27389bc8f50d7a24f6d72330ea4d7413b89a`；下文新增入口用于指定候选版本，相关 PR 按序合入 main 并完成对应复跑后才在 main 生效。
+
 ## 本地实跑
 
-1. 在 Linux/WSL 执行 `git clone https://github.com/andyan77/E1.git`。WSL 建议放在 Linux 文件系统。
+1. 在 Linux/WSL 执行 `git clone https://github.com/andyan77/E1.git`。WSL 建议放在 Linux 文件系统。复核本轮待审交付时，先切换到已审查候选的确切 SHA；默认 main 尚不包含这些新增入口。
 2. 通过有权的 Drive 账户下载 `infra/assets.json` 登记的两份固定历史输入到仓库外目录。文件名分别为 `revision11.zip`、`w2-r001.zip`。通过有权的中枢入口取得两份原件。
 3. 在工程仓根目录执行如下入口。输出和恢复目录应位于仓库外，prepared 应为新目录。
 
@@ -16,7 +18,7 @@ python3 -B infra/pipeline.py regression --prepared "$prepared" --output "$eviden
 python3 -B infra/pipeline.py integration --output "$evidence"
 ```
 
-固定回归环境为 Python 3.10。准备入口核验原 ZIP、W2 清单、RC2.7 外层及内层摘要，并调用原 Revision 11 接续检查。保留全部原断言。正常工程提交暂存明确文件后运行 `python3 -B infra/pipeline.py manifest` 并暂存清单。受保护状态投影按后续正式修订更新。未来模块采用 `infra/modules.json` 的独立入口，在对应任务获批并真实实现后接入；独立测试使用 `integration --module <id>`。
+固定回归环境为 Python 3.10。准备入口核验原 ZIP、W2 清单、RC2.7 外层及内层摘要，并调用原 Revision 11 接续检查。保留全部原断言。正常工程提交暂存明确文件后运行 `python3 -B infra/pipeline.py manifest` 并暂存清单。先运行 `python3 -B -m unittest discover -s infra/tests -p 'test_*.py' -v`，提交后在干净工作树执行上述集成命令，报告才可绑定确切提交。输出目录放在仓库外。未来模块按下文先冻结验证登记，再提交实际实现；独立入口仍为 `integration --module <id>`。
 
 ## 资产恢复与持续运行
 
@@ -24,15 +26,47 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 
 工程库的 GitHub Actions 公共检查只运行可公开验证的代码。原始测试输入从授权 Drive 文件下载，准确文件名及摘要见 `infra/assets.json`。授权中枢可由原正式入口查到访问位置。
 
-维护者审核候选 SHA 后，将两份短效 HTTPS 物化引用临时配置为 `E1_REV11_INPUT_URL` 与 `E1_W2_INPUT_URL`，在受保护的 main 手动触发 `trusted-regression.yml` 并传入该 SHA。工作流只将该候选的 C2 模块源文件接入受信任的原测试代码。GitHub-hosted runner 中断网容器读取两份按摘要校验的原始输入，运行原 G1–G4。日志仅输出固定汇总，原档和内部结果不进入缓存、公开构建产物或公开日志。维护者在运行开始后移除两个临时 secret。未取得授权链接时，受信任检查会拒绝运行。
+维护者审核候选 SHA 后，将两份短效 HTTPS 物化引用临时配置为 `E1_REV11_INPUT_URL` 与 `E1_W2_INPUT_URL`，在受保护的 main 手动触发 `trusted-regression.yml` 并传入该 SHA。工作流从 main 的可信登记装配候选完整运行目录，包含新增、删除、资源及登记依赖；测试、判据和契约来自可信 main。GitHub-hosted runner 中断网容器读取两份按摘要校验的原始输入，运行原 G1–G4及必需模块断言。原档、原输出和内部日志不进入缓存、公开构建产物或公开日志；运行摘要只保留提交、验证器、已验证模块及报告摘要。维护者在运行开始后移除两个临时 secret。未取得授权链接时，受信任检查会拒绝运行。
+
+## 状态、模块与证据
+
+`infra/migration_baseline.json` 保存初始 D031 迁移事实，保持历史原样。`infra/state_projection.json` 绑定当前正式来源修订、原件摘要与工程投影摘要。公开 G1/G2 检查结构和绑定；可信装配另用 main 的基础状态验证候选迁移。普通代码提交不递增正式修订；正式状态更新须递增修订并保留历史决定、证据及已验收交付。
+
+同一决定下的执行检查点可继续引用已有决定；新 ACCEPTED/REVISION 处置须有新中枢决定。跨快照推进提供有序迁移记录，检查每一步的前置依赖。私有回执只绑定路径和摘要，不要求公开原件。`infra/tests/test_state_validation.py` 的合成样例说明授权结构，不是生产授权。
+
+正式新状态由中枢独立登记 `E1_STATE_AUTHORIZATION` 及 `E1_STATE_AUTHORIZATION_SHA256`。记录绑定基础/候选状态和投影摘要、修订、决定及迁移证据。这两个值仅供可信装配步骤读取，不进入候选运行容器；候选自行填写 authority 或摘要不能批准自身。
+
+模块接入顺序：
+
+1. 在既有 `infra/modules.json` 登记 `source_paths`、模块依赖、冻结契约摘要/条款，以及 `infra/checks/` 下的独立验证入口和必需断言 ID。登记 PR 不包含运行代码变化，按上一可信基线验证；独立审定后才成为下一次验证基线。
+2. 提交实现及其资源。运行目录完整取自候选，测试/样例/契约保持可信来源；运行代码不得藏在验证控制目录，未登记的运行文件或资源必须先接入登记。
+3. 按可信路径是否在基础或候选任一侧存在选择必需模块，候选 status 不决定跳过；删除实现也会验证并失败。未实现模块明确记为未运行，不计 PASS。
+4. 每次集成运行已接入模块的必需断言；上下游兼容行为随对应模块的契约与套件实际接入。工程验证、专业验收和真实效力结论分别登记，沿用 W3→W4→M1→R1 依赖，M1-V2/V1不新增正式任务。
+
+`integration_report.json` 绑定 candidate/verifier SHA，引用每份独立模块报告及其可信进程内存计算的 SHA-256。报告绑定契约条款、必需断言、实际命令和输入输出摘要。缺必需断言、跳过、超时、错提交、缺证据或报告改写均不能通过。已有回执的 `checks` / `evidence_refs` 可直接引用该报告；历史回执原样保留。
+
+新格式保留既有 CLI、字段含义与 C2 烟测日志。可选状态元数据放入 `metadata`；未知关键版本、状态及必需字段拒绝。早期封存记录继续用原校验器或显式只读适配，不补造历史字段。
+
+## 本地独立装配
+
+从已独立审查的验证器 checkout 执行装配，传入包含两个确切 Git 对象的仓库；不要从未审查候选中选择验证脚本。示例中的两个 SHA 必须先登记：
+
+```bash
+python3 -B "$verifier_checkout/infra/trusted_workspace.py" \
+  --repository "$candidate_checkout" \
+  --candidate-sha "$candidate_sha" --verifier-sha "$verifier_sha" \
+  --output "$trusted_workspace"
+```
+
+本地装配默认标记 `LOCAL_REVIEW`，不能冒充远端已批准 main。只有 main 工作流使用 `PROTECTED_MAIN`。装配生成的 `infra/trusted_binding.json` 不提交 Git；它说明实际候选源码、可信登记、状态验证、未采纳控制变化及验证范围。
 
 ## 合并与发布
 
-`engineering.yml` 的 `E1 Engineering Gate` 与 `E1 Trusted Regression` 是两项独立合并条件。仓库计划必须支持且实际启用 `infra/branch-protection.json` 对应的保护，本库的维护者应在远端读回规则和反例证据。
+本轮已从远端读回 main 保护规则：必须通过 `E1 Engineering Gate` 与 `E1 Trusted Regression`，并取得至少 1 个独立审查批准；最新推送须由非推送者批准，新推送使旧批准失效，管理员也不能绕过。本轮 PR 仍须满足这些条件后才能合并。
 
 G5 从受控仓库变量读取 CTRL-E1-003 正式授权及其独立登记的 SHA-256，将授权绑定到 tag、main commit、状态修订、语义、专业验收、实验结果和清单。发布只在受保护 main 上且四个任务已验收时执行，并核对相同 SHA 的 main 工程工作流结果。普通 PR 没有发布权限。当前不设置任何正式授权变量。管理员必须凭正式中枢决定配置该变量，另行核对真实冻结记录与提交。中枢批准正式切换前保持 Drive 发布。
 
-如当前计划无法启用规则，仓库管理员需升级支持私有仓库保护的方案后应用并重验。失败的 Actions 检查在无规则时仅提供可见证据。不要尝试可能成功合入正式分支的负例。
+发布门禁核对最新 main push 结果，并回读可信状态对应的真实 workflow run，检查工作流、实际目标 SHA、main SHA、事件和完成结果；不以同名 bot 状态代替可信运行。`test_release_gate.py` 以隔离合成记录验证允许/拒绝逻辑，不创建生产授权或标签。R1 实际发布前还须核对受控发布主体的建 tag 权限，再完成真实发布及回读；逻辑正例不等于平台发布闭环。
 
 ## 切换及回滚
 

@@ -9,7 +9,7 @@ import subprocess
 import sys
 from urllib.parse import urlsplit
 from urllib.request import urlopen
-from state_validation import validate_projection, validate_state
+from state_validation import validate_projection_binding, validate_state
 from verification import verify_module, source_inventory
 
 
@@ -81,10 +81,9 @@ def integrity_tree():
         require(not markers,"Blind or private structured data rejected")
     forbid=ROOT/"deliveries/W3"
     require(not forbid.exists(),"Restricted W3 delivery tree")
-    # Keep the bootstrap authorization boundary until the trusted workspace
-    # gate is enabled. Historical migration provenance is no longer the current
-    # state schema; the projection validator owns this binding.
-    validate_projection((ROOT/"03_STATE.json").read_bytes(), (ROOT/"infra/state_projection.json").read_bytes())
+    # Public consistency does not grant authority. The separately trusted
+    # workspace gate checks base -> candidate authorization before execution.
+    validate_projection_binding((ROOT/"03_STATE.json").read_bytes(), (ROOT/"infra/state_projection.json").read_bytes())
     print(f"G1 tree verified: {len(tracked)} tracked files, revision {state['state_revision']}")
 
 

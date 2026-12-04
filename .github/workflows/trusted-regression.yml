@@ -1,4 +1,5 @@
 name: E1 Trusted Regression
+run-name: E1 Trusted Regression ${{ inputs.target_sha }}
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +12,10 @@ permissions:
   contents: read
   actions: read
   statuses: write
+
+concurrency:
+  group: e1-trusted-${{ inputs.target_sha }}
+  cancel-in-progress: false
 
 jobs:
   trusted:
@@ -40,33 +45,76 @@ jobs:
             # Pull-request checks on this workflow may attach to the merge ref.
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/engineering.yml/runs?head_sha=$E1_TARGET_SHA&status=success"               --jq '.workflow_runs[] | select(.event=="pull_request" and .conclusion=="success") | .id' | grep -Eq '[0-9]+'
           fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$E1_TARGET_SHA" \
+            -f state=pending -f context='E1 Trusted Regression' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+      - name: Fetch reviewed candidate objects without executing candidate code
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$E1_TARGET_SHA"
+          test "$(git rev-parse "$E1_TARGET_SHA^{commit}")" = "$E1_TARGET_SHA"
+      - name: Prepare registered runtime sources with trusted contracts and tests
+        env:
+          E1_STATE_AUTHORIZATION: ${{ vars.E1_STATE_AUTHORIZATION }}
+          E1_STATE_AUTHORIZATION_SHA256: ${{ vars.E1_STATE_AUTHORIZATION_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B infra/trusted_workspace.py --repository . \
+            --candidate-sha "$E1_TARGET_SHA" --verifier-sha "$GITHUB_SHA" \
+            --verifier-source PROTECTED_MAIN --output "$RUNNER_TEMP/e1-run"
       - name: Download bounded, authenticated Drive input bytes
         env:
           E1_REV11_INPUT_URL: ${{ secrets.E1_REV11_INPUT_URL }}
           E1_W2_INPUT_URL: ${{ secrets.E1_W2_INPUT_URL }}
         run: python3 -B infra/pipeline.py seed --assets "$RUNNER_TEMP/e1-private-input"
-      - name: Prepare reviewed engine sources with trusted original test harness
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/e1-run"
-          mkdir -p "$work"
-          git archive "$GITHUB_SHA" | tar -xf - -C "$work"
-          engine=deliveries/C2/C2_CODEX_ENGINEER_001/rc3
-          if [[ "$E1_TARGET_SHA" != "$GITHUB_SHA" ]]; then
-            for file in __init__.py __main__.py engine.py migrate.py sources.py; do
-              gh api "repos/$GITHUB_REPOSITORY/contents/$engine/$file?ref=$E1_TARGET_SHA"                 --jq 'select(.type=="file" and .encoding=="base64") | .content' | base64 --decode > "$work/$engine/$file"
-              test -s "$work/$engine/$file"
-            done
-          fi
       - name: Execute original G1–G4 in a network-isolated process
         shell: bash
         run: |
           set -euo pipefail
-          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true             --pids-limit 256 --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,mode=1777,size=3g             --mount "type=bind,source=$RUNNER_TEMP/e1-run,target=/project,readonly"             --mount "type=bind,source=$RUNNER_TEMP/e1-private-input,target=/archives,readonly"             "$E1_MINIMAL_TEST_IMAGE" sh /project/infra/runner_regression.sh > "$RUNNER_TEMP/e1-restricted.log" 2>&1
-          printf '%s\n' 'Trusted G1 original input restoration; G2 original 11+10 controls; G3 29,997 RC2.7 checks, 429 effective assertions and 24/35 C2 replay; G4 C2 CLI verified.'
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/e1-private-results"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+            --pids-limit 256 --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,mode=1777,size=3g \
+            --mount "type=bind,source=$RUNNER_TEMP/e1-run,target=/project,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/e1-private-input,target=/archives,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/e1-private-results,target=/results" \
+            "$E1_MINIMAL_TEST_IMAGE" sh /project/infra/runner_regression.sh > "$RUNNER_TEMP/e1-restricted.log" 2>&1
+          printf '%s\n' 'Trusted G1 original input restoration; G2 original 11+10 controls; G3 29,997 RC2.7 checks, 429 effective assertions and 24/35 C2 replay; G4 all required registered modules verified against frozen assertions.'
+      - name: Preserve the public-safe verification summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "e1-private-results"
+          binding = json.loads((Path(os.environ["RUNNER_TEMP"]) / "e1-run/infra/trusted_binding.json").read_bytes())
+          path = root / "integration_report.json"
+          assert path.is_file() and not path.is_symlink() and path.stat().st_size <= 65536
+          report = json.loads(path.read_bytes())
+          assert set(report) == {"schema", "candidate_sha", "verifier_sha", "scope", "status", "modules", "not_implemented"}
+          assert report["schema"] == "E1_INTEGRATION_REPORT_V1" and report["status"] == "PASS"
+          assert report["candidate_sha"] == os.environ["E1_TARGET_SHA"] == binding["candidate_sha"]
+          assert report["verifier_sha"] == os.environ["GITHUB_SHA"] == binding["verifier_sha"]
+          assert report["scope"] == "PROTECTED_MAIN"
+          expected = set(binding["required_modules"])
+          assert len(report["modules"]) == len(expected) and {m["module_id"] for m in report["modules"]} == expected
+          assert report["not_implemented"] == [m["module_id"] for m in binding["modules"] if not m["required"]]
+          for module in report["modules"]:
+              assert set(module) == {"module_id", "status", "report", "sha256"} and module["status"] == "PASS"
+              assert re.fullmatch(r"verification/" + re.escape(module["module_id"]) + r"/[0-9a-f]{32}/report\.json", module["report"])
+              assert re.fullmatch(r"[0-9a-f]{64}", module["sha256"])
+              evidence = root / module["report"]
+              assert evidence.is_file() and evidence.stat().st_size <= 2_000_000
+              assert not any(p.is_symlink() for p in (evidence, *evidence.parents) if p != root.parent)
+              assert evidence.resolve().is_relative_to(root.resolve())
+              assert hashlib.sha256(evidence.read_bytes()).hexdigest() == module["sha256"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+              summary.write("## Trusted verification evidence\n\n```json\n" + json.dumps(report, indent=2) + "\n```\n\n")
+              summary.write("Historical controls: 11/11 budget, 10/10 engineering; C2 24/24 vectors and 35/35 subcases; RC2.7 29,997 checks and 429 effective assertions.\n")
+          PY
       - name: Record isolated trusted regression status
         if: always()
         env:

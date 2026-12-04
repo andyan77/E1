@@ -21,8 +21,8 @@
     },
     {
       "path": ".github/workflows/trusted-regression.yml",
-      "sha256": "bf447f5e0ac9c6513b21b0ef2cdaddd54e5e5f633cc3a70ad29fa2cdb4ff3bcc",
-      "bytes": 4420
+      "sha256": "7e76a655bd471b43c66c28d58122f135662769064b48ab886c79996c16d24a97",
+      "bytes": 7560
     },
     {
       "path": ".gitignore",
@@ -180,6 +180,11 @@
       "bytes": 655
     },
     {
+      "path": "deliveries/ENGINEERING/E1_CDVD_001/README.md",
+      "sha256": "01cc0688839835b15951eb02208f2ae28e7f640c304827dab4ae8ae8f4fe3a65",
+      "bytes": 3329
+    },
+    {
       "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
       "sha256": "6516093cbeab1f9dca922896df59540602e6ede00ce7e0a96cbae3808b7313b7",
       "bytes": 2161
@@ -216,8 +221,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "53326ea2b9e406fe9b9d085001b83c330c3569fdc2d8d2115bd79a3cc84f5a92",
-      "bytes": 4387
+      "sha256": "c756333ce60eea658feadf8bb891c6ce703ff682801193a29afceb9f66e9a0f7",
+      "bytes": 8726
     },
     {
       "path": "infra/assets.json",
@@ -256,8 +261,8 @@
     },
     {
       "path": "infra/pipeline.py",
-      "sha256": "a67f286a0d757ed596d554a8d83a7560063f5d0a3c2a4610d17cc66ab587b103",
-      "bytes": 13298
+      "sha256": "129706d0c7f14ebdebb8243109791a637cd16289439f397cc65b61318db1ff98",
+      "bytes": 13246
     },
     {
       "path": "infra/project_snapshot.py",
@@ -271,13 +276,13 @@
     },
     {
       "path": "infra/release_gate.py",
-      "sha256": "496c2811df9b9d7f9e98f2d8d1baf0b06fda056a14dc3244a71cff3403edf4c6",
-      "bytes": 3781
+      "sha256": "c24534e9153c56738be7ab5a7c9caa02c92a5ec7a1efffd3b1dda07f1ea85af1",
+      "bytes": 6246
     },
     {
       "path": "infra/runner_regression.sh",
-      "sha256": "5cdd1ac689cf06d0cc7d240c06f54ac4b47b1191e412876df32770b81b28fb13",
-      "bytes": 413
+      "sha256": "9a2e1012c8ae9a3701dbae1baefa3efabfd73ad01fd27a6a56751e1b9e2d83d7",
+      "bytes": 719
     },
     {
       "path": "infra/state_projection.json",
@@ -290,14 +295,29 @@
       "bytes": 16561
     },
     {
+      "path": "infra/tests/test_release_gate.py",
+      "sha256": "e9952753154627c30dae6782101d9977de7aa25f07500a075eab12be663fdf44",
+      "bytes": 7347
+    },
+    {
       "path": "infra/tests/test_state_validation.py",
       "sha256": "6d68402d826f0ebe2cc11aee7e8570c7bd69d91f443b4d01f662548a8358e99b",
       "bytes": 17243
     },
     {
+      "path": "infra/tests/test_trusted_workspace.py",
+      "sha256": "358a2c083e6b646d6570e358033c44aa59c16c2b3951017346406ae59227cafb",
+      "bytes": 18741
+    },
+    {
       "path": "infra/tests/test_verification.py",
       "sha256": "11c3f646657044a9d73f37922efb2d93d8ea0edd6a62571c618b8973a8c08bb4",
       "bytes": 8519
+    },
+    {
+      "path": "infra/trusted_workspace.py",
+      "sha256": "c90020cb79639c4044fab257111ecb6b3dd8a8f0dd79f9a7f1a218b55e0f0f88",
+      "bytes": 19415
     },
     {
       "path": "infra/verification.py",
