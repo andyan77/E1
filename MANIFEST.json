@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/engineering.yml",
-      "sha256": "7ffd98e7b482c2726f77e23f6be2836f103adbfdcf470968c736c219d5ade44e",
-      "bytes": 938
+      "sha256": "ef5c9bbb0b324a2e6f5aed687bc1ba7cece08a2a360d9fbf5eabe48816073f48",
+      "bytes": 906
     },
     {
       "path": ".github/workflows/formal-release.yml",
@@ -21,8 +21,8 @@
     },
     {
       "path": ".github/workflows/trusted-regression.yml",
-      "sha256": "cfdfc85fefe5dc6f1c1dd0be349f863edd5f139c9b08d349112e871cd8ddc9fd",
-      "bytes": 7563
+      "sha256": "44a80e0498bf73b249eca74e21e621a8a554939dc476b24e4b50a425917943de",
+      "bytes": 7686
     },
     {
       "path": ".gitignore",
@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "5c8c453b0b95f079bcb224afb7922b8bc8e4adcd337df4e8cb4693ec59dc2538",
-      "bytes": 4013
+      "sha256": "2732589125fe9dcb2cb26e55db34db5107d37c1a88f431ca1585a7fab847558a",
+      "bytes": 4923
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -220,9 +220,14 @@
       "bytes": 9435
     },
     {
+      "path": "infra/CONTRACT_COVERAGE.md",
+      "sha256": "e09d621c8d5b01c5b3ef5903fa0f7719c7fd1309e863e79a981cab49f3cd2c8f",
+      "bytes": 3936
+    },
+    {
       "path": "infra/OPERATIONS.md",
-      "sha256": "3cfc0e67c3244bdb8b2e2e01a0854cac3e75a3b449a01728a853decc51962d06",
-      "bytes": 9589
+      "sha256": "0606f1f44ccdb918ad6c4c65766edc2a620dbebb63436a341f9e2e93713a75b3",
+      "bytes": 10001
     },
     {
       "path": "infra/assets.json",
@@ -238,6 +243,11 @@
       "path": "infra/checks/c2.py",
       "sha256": "cfce5421fec35324e0e65c463e55fe73e62ac86ff06e2e12df395816d1313a19",
       "bytes": 3286
+    },
+    {
+      "path": "infra/control_inventory.json",
+      "sha256": "d46eee601dc7dd3e1d04185d419abb6bca02fc9bf785f47c91a283a1193bb12f",
+      "bytes": 9549
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -280,6 +290,11 @@
       "bytes": 6246
     },
     {
+      "path": "infra/run_controls.py",
+      "sha256": "c21b21019a1729fbfbf51e276d89fe6e48f5d5184695463400e9d0d5438ca315",
+      "bytes": 1961
+    },
+    {
       "path": "infra/runner_regression.sh",
       "sha256": "9a2e1012c8ae9a3701dbae1baefa3efabfd73ad01fd27a6a56751e1b9e2d83d7",
       "bytes": 719
@@ -308,6 +323,11 @@
       "path": "infra/tests/fixtures/bootstrap/state.json",
       "sha256": "be84b7095d39278fccd8bc404a89b72e8d2abda97c7fe9153a0d0840ddf45128",
       "bytes": 31021
+    },
+    {
+      "path": "infra/tests/test_control_inventory.py",
+      "sha256": "7a12273e8a6e4e5ddf0709fc1759078bede238ff2f0bb0ecfe9d00f0a3719487",
+      "bytes": 1368
     },
     {
       "path": "infra/tests/test_release_gate.py",

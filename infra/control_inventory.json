@@ -1,0 +1,117 @@
+{
+  "schema": "E1_REQUIRED_CONTROL_INVENTORY_V1",
+  "suites": [
+    {
+      "path": "infra/tests/test_state_validation.py",
+      "tests": [
+        "test_state_validation.StateValidationTests.test_unchanged_engineering_commit_keeps_revision",
+        "test_state_validation.StateValidationTests.test_original_base_without_projection_is_accepted",
+        "test_state_validation.StateValidationTests.test_public_binding_does_not_authorize_a_change",
+        "test_state_validation.StateValidationTests.test_valid_recorded_path_accepts_w3_before_releasing_w4",
+        "test_state_validation.StateValidationTests.test_authorized_next_action_checkpoint_reuses_existing_decision",
+        "test_state_validation.StateValidationTests.test_authorized_working_checkpoint_reuses_existing_decision",
+        "test_state_validation.StateValidationTests.test_further_state_uses_approved_projection_without_bootstrap_reset",
+        "test_state_validation.StateValidationTests.test_same_revision_cannot_hide_changed_formal_state",
+        "test_state_validation.StateValidationTests.test_decision_history_cannot_be_rewritten_or_deleted",
+        "test_state_validation.StateValidationTests.test_dependency_cannot_be_bypassed_by_advancing_final_state",
+        "test_state_validation.StateValidationTests.test_final_accepted_dependency_cannot_hide_wrong_execution_order",
+        "test_state_validation.StateValidationTests.test_skipped_path_is_rejected_even_with_matching_authorization",
+        "test_state_validation.StateValidationTests.test_missing_transition_is_not_inferred_from_snapshot",
+        "test_state_validation.StateValidationTests.test_acceptance_requires_bound_evidence_submission_and_commander_record",
+        "test_state_validation.StateValidationTests.test_stale_authorization_and_tampered_bytes_fail",
+        "test_state_validation.StateValidationTests.test_candidate_projection_cannot_supply_its_own_authorization",
+        "test_state_validation.StateValidationTests.test_unknown_semantic_version_status_and_required_fields_fail",
+        "test_state_validation.StateValidationTests.test_bounded_optional_metadata_is_supported",
+        "test_state_validation.StateValidationTests.test_old_failures_and_accepted_artifacts_cannot_be_overwritten",
+        "test_state_validation.StateValidationTests.test_historical_revision_integer_cannot_be_replaced_by_float",
+        "test_state_validation.StateValidationTests.test_historical_boolean_cannot_be_replaced_by_equal_integer",
+        "test_state_validation.StateValidationTests.test_cyclic_dependency_and_contract_rewrite_fail",
+        "test_state_validation.StateValidationTests.test_unchanged_state_cannot_rebind_source_or_change_publisher",
+        "test_state_validation.StateValidationTests.test_invalid_evidence_path_and_duplicate_json_keys_fail"
+      ]
+    },
+    {
+      "path": "infra/tests/test_trusted_workspace.py",
+      "tests": [
+        "test_trusted_workspace.TrustedWorkspaceTests.test_complete_snapshot_includes_new_code_resources_and_deletions",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_removed_resource_is_not_restored_from_trusted_baseline",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_candidate_status_cannot_disable_existing_module",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_entire_module_removal_and_queued_status_cannot_skip_verification",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_missing_entrypoint_cannot_reuse_baseline_entrypoint",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_queued_module_with_candidate_runtime_requires_approved_verification",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_new_runtime_requires_verification_even_if_both_registries_say_queued",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_candidate_cannot_change_runtime_and_trust_scope_together",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_control_only_registration_uses_old_trusted_scope_until_approved",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_registration_then_implementation_has_no_trust_bootstrap_deadlock",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_new_source_scope_cannot_hide_runtime_in_control_only_proposal",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_control_only_new_module_registration_does_not_select_it",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_candidate_test_and_runner_changes_leave_frozen_verifier_intact",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_candidate_cannot_modify_frozen_contract",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_candidate_cannot_supply_missing_trusted_checker",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_missing_registered_runtime_dependency_file_is_rejected",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_registered_but_unavailable_module_dependency_is_rejected",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_unknown_execution_and_dependency_paths_are_rejected",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_unregistered_data_resource_cannot_silently_use_trusted_bytes",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_symlink_and_submodule_entries_are_rejected",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_unsafe_paths_and_control_overlap_are_rejected",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_approved_source_path_cannot_overlay_frozen_tests",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_runtime_tests_are_rejected_before_the_candidate_can_become_a_baseline",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_duplicate_json_keys_and_new_trust_receipts_are_rejected",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_self_consistent_state_change_needs_independent_authorization",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_local_run_cannot_claim_protected_main_provenance",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_state_authorization_is_never_written_into_workspace",
+        "test_trusted_workspace.TrustedWorkspaceTests.test_existing_workspace_is_not_reused"
+      ]
+    },
+    {
+      "path": "infra/tests/test_release_gate.py",
+      "tests": [
+        "test_release_gate.ReleaseGateTests.test_synthetic_allow_path_has_no_external_side_effects",
+        "test_release_gate.ReleaseGateTests.test_missing_or_incorrect_independent_anchor",
+        "test_release_gate.ReleaseGateTests.test_wrong_commit_tag_ref_or_version_is_rejected",
+        "test_release_gate.ReleaseGateTests.test_evidence_receipt_tampering_is_rejected",
+        "test_release_gate.ReleaseGateTests.test_each_open_release_task_blocks_publication",
+        "test_release_gate.ReleaseGateTests.test_absent_or_duplicate_scope_cannot_pass_vacuously",
+        "test_release_gate.ReleaseGateTests.test_changed_main_head_or_unprotected_branch_is_rejected",
+        "test_release_gate.ReleaseGateTests.test_only_exact_successful_main_push_counts",
+        "test_release_gate.ReleaseGateTests.test_latest_engineering_failure_is_not_hidden_by_old_success",
+        "test_release_gate.ReleaseGateTests.test_spoofed_workflow_status_and_stale_run_attempt_are_rejected",
+        "test_release_gate.ReleaseGateTests.test_missing_untrusted_or_latest_failed_regression_is_rejected"
+      ]
+    },
+    {
+      "path": "infra/tests/test_verification.py",
+      "tests": [
+        "test_verification.VerificationTests.test_real_public_c2_contract_and_compatibility",
+        "test_verification.VerificationTests.test_exit_zero_and_candidate_pass_label_do_not_prove_behavior",
+        "test_verification.VerificationTests.test_empty_checker_cannot_pass",
+        "test_verification.VerificationTests.test_missing_mandatory_assertion_cannot_pass",
+        "test_verification.VerificationTests.test_skipped_mandatory_assertion_cannot_pass",
+        "test_verification.VerificationTests.test_wrong_candidate_or_verifier_sha_is_rejected",
+        "test_verification.VerificationTests.test_previous_attempt_report_is_rejected",
+        "test_verification.VerificationTests.test_missing_report_is_rejected",
+        "test_verification.VerificationTests.test_missing_evidence_cannot_pass",
+        "test_verification.VerificationTests.test_source_or_contract_mismatch_cannot_pass",
+        "test_verification.VerificationTests.test_rewritten_behavior_and_self_rehashed_report_are_rejected",
+        "test_verification.VerificationTests.test_timeout_is_failure_with_evidence",
+        "test_verification.VerificationTests.test_queued_registration_does_not_bypass_present_implementation",
+        "test_verification.VerificationTests.test_unimplemented_module_cannot_claim_pass"
+      ]
+    },
+    {
+      "path": "infra/tests/test_workflow_authorization_boundary.py",
+      "tests": [
+        "test_workflow_authorization_boundary.WorkflowAuthorizationBoundaryTests.test_raw_authorizations_use_masked_secret_and_separate_digest",
+        "test_workflow_authorization_boundary.WorkflowAuthorizationBoundaryTests.test_public_engineering_has_no_private_authority_input"
+      ]
+    },
+    {
+      "path": "infra/tests/test_control_inventory.py",
+      "tests": [
+        "test_control_inventory.ControlInventoryTests.test_exact_nonempty_inventory_passes",
+        "test_control_inventory.ControlInventoryTests.test_missing_extra_empty_and_duplicate_controls_rejected",
+        "test_control_inventory.ControlInventoryTests.test_incomplete_skipped_or_expected_failure_rejected"
+      ]
+    }
+  ]
+}

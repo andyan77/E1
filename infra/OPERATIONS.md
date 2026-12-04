@@ -1,12 +1,12 @@
 # E1 工程仓接续
 
-当前工程投影来自 E1 RC3 Revision 24／D031。正式发布基线仍由 CTRL-E1-003 在 Drive 管理。W3 状态为 REVISION，W4 尚未启动。工程提交使用任务分支和 PR，CTRL-E1-003 审核验收。新窗口先读根目录 AGENTS、状态、语义契约与任务依赖，再按 D028 分工执行。GPT 负责专业研发及验收，Claude Code 实现，Codex 独立验证。历史原件从冻结 Drive 包恢复。
+工程投影以当前 `03_STATE.json` 与 `infra/state_projection.json` 为准；初始迁移事实由 `infra/migration_baseline.json` 保留。正式发布仍由 CTRL-E1-003 在 Drive 管理，未获独立授权不切换。新窗口读取 AGENTS、状态、语义契约及任务依赖：GPT 负责专业研发、契约冻结、专业裁决及验收；Claude Code 契约驱动实现和模块集成；Codex 独立工程验证、真实实验、回归和交付；CI 自动强制验证；中枢最终验收及发布授权。
 
-本轮新增验证能力为待合并工程交付。送审时远端 main 仍为 `c3fc27389bc8f50d7a24f6d72330ea4d7413b89a`；下文新增入口用于指定候选版本，相关 PR 按序合入 main 并完成对应复跑后才在 main 生效。
+统一 PR #3 继承已合并 PR #2 及兼容提交和 PR #4 的有效实现；新增能力以最终候选 SHA 的独立裁决、远端两项 CI 与合并后同 SHA 实跑记录为准。不得以旧 main 验证器成功代替新版部署。
 
 ## 本地实跑
 
-1. 在 Linux/WSL 执行 `git clone https://github.com/andyan77/E1.git`。WSL 建议放在 Linux 文件系统。复核本轮待审交付时，先切换到已审查候选的确切 SHA；默认 main 尚不包含这些新增入口。
+1. 在 Linux/WSL 执行 `git clone https://github.com/andyan77/E1.git`。WSL 建议放在 Linux 文件系统。复核本轮待审交付时，先切换到已审查候选的确切 SHA；正式部署只验收实际合并后 main 的确切 SHA。
 2. 通过有权的 Drive 账户下载 `infra/assets.json` 登记的两份固定历史输入到仓库外目录。文件名分别为 `revision11.zip`、`w2-r001.zip`。通过有权的中枢入口取得两份原件。
 3. 在工程仓根目录执行如下入口。输出和恢复目录应位于仓库外，prepared 应为新目录。
 
@@ -18,9 +18,9 @@ python3 -B infra/pipeline.py regression --prepared "$prepared" --output "$eviden
 python3 -B infra/pipeline.py integration --output "$evidence"
 ```
 
-固定回归环境为 Python 3.10。准备入口核验原 ZIP、W2 清单、RC2.7 外层及内层摘要，并调用原 Revision 11 接续检查。保留全部原断言。正常工程提交暂存明确文件后运行 `python3 -B infra/pipeline.py manifest` 并暂存清单。先运行 `python3 -B -m unittest discover -s infra/tests -p 'test_*.py' -v`，提交后在干净工作树执行上述集成命令，报告才可绑定确切提交。输出目录放在仓库外。未来模块按下文先冻结验证登记，再提交实际实现；独立入口仍为 `integration --module <id>`。
+固定回归环境为 Python 3.10。准备入口核验原 ZIP、W2 清单、RC2.7 外层及内层摘要，并调用原 Revision 11 接续检查。保留全部原断言。正常工程提交暂存明确文件后运行 `python3 -B infra/pipeline.py manifest` 并暂存清单。先运行 `python3 -B infra/run_controls.py`，提交后在干净工作树执行上述集成命令，报告才可绑定确切提交。输出目录放在仓库外。未来模块按下文先冻结验证登记，再提交实际实现；独立入口仍为 `integration --module <id>`。
 
-本阶段（PR #3）先冻结契约登记与独立验证框架；新的 `integration` 接线随 PR #4 的可信装配一起启用，此前保留现有归档 G4 入口。
+统一 PR #3 包含模块登记、独立行为验证、可信装配及发布门禁。`infra/control_inventory.json` 与 `infra/run_controls.py` 强制运行全部登记控制，拒绝空套件、遗漏、跳过及预期失败；测试夹具不依赖正式状态。契约—实现—测试—证据及待实现范围见 `infra/CONTRACT_COVERAGE.md`。
 
 ## 资产恢复与持续运行
 
@@ -34,7 +34,7 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 
 `infra/migration_baseline.json` 保存初始 D031 迁移事实，保持历史原样。`infra/state_projection.json` 绑定当前正式来源修订、原件摘要与工程投影摘要。公开 G1/G2 检查结构和绑定；可信装配另用 main 的基础状态验证候选迁移。普通代码提交不递增正式修订；正式状态更新须递增修订并保留历史决定、证据及已验收交付。
 
-同一决定下的执行检查点可继续引用已有决定；新 ACCEPTED/REVISION 处置须有新中枢决定。跨快照推进提供有序迁移记录，检查每一步的前置依赖。私有回执只绑定路径和摘要，不要求公开原件。`infra/tests/test_state_validation.py` 的合成样例说明授权结构，不是生产授权。
+同一决定下的执行检查点可继续引用已有决定；新 ACCEPTED/REVISION 处置须有新中枢决定。跨快照推进提供有序迁移记录，检查每一步的前置依赖。私有回执只绑定路径和摘要，不要求公开原件。`infra/tests/fixtures/bootstrap/` 固定迁移原字节，仅作历史兼容与合成推进的独立测试输入；不得随正式状态更新刷新。状态及可信装配测试从夹具派生修订、决定与连续迁移，合成样例不构成生产授权。
 
 正式新状态由中枢独立登记授权正文和摘要。仓库维护者把 `E1_STATE_AUTHORIZATION` 写入 Actions Secret，把 `E1_STATE_AUTHORIZATION_SHA256` 写入受控仓库 Variable。记录绑定基础/候选状态和投影摘要、修订、决定及迁移证据。这两个值仅供可信装配步骤读取，不进入候选运行容器；候选自行填写 authority 或摘要不能批准自身。
 

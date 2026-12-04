@@ -23,6 +23,6 @@ jobs:
       - name: G2 state, dependencies and semantically frozen bindings
         run: PYTHONPATH=infra python3 -B -c "from pipeline import semantic; semantic(); print('G2 state validated')"
       - name: Verification controls and failure cases
-        run: python3 -B -m unittest discover -s infra/tests -p 'test_*.py' -v
+        run: python3 -B infra/run_controls.py
       - name: G4 public C2 module integration
         run: python3 -B infra/pipeline.py integration --output "$RUNNER_TEMP/e1-public"
