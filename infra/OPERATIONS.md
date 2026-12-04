@@ -18,6 +18,8 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 
 固定回归环境为 Python 3.10。准备入口核验原 ZIP、W2 清单、RC2.7 外层及内层摘要，并调用原 Revision 11 接续检查。保留全部原断言。正常工程提交暂存明确文件后运行 `python3 -B infra/pipeline.py manifest` 并暂存清单。受保护状态投影按后续正式修订更新。未来模块采用 `infra/modules.json` 的独立入口，在对应任务获批并真实实现后接入；独立测试使用 `integration --module <id>`。
 
+本阶段（PR #3）先冻结契约登记与独立验证框架；新的 `integration` 接线随 PR #4 的可信装配一起启用，此前保留现有归档 G4 入口。
+
 ## 资产恢复与持续运行
 
 旧主仓完整 ZIP、作品、图谱和私有评审资料存于 Drive。工程库保留范围与 SHA-256，详见 `infra/migration_baseline.json`。工程状态是以原状态为依据的最小工作投影。私有评审子树、工作状态扩展和原答仍由中枢保存。
@@ -27,6 +29,10 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 维护者审核候选 SHA 后，将两份短效 HTTPS 物化引用临时配置为 `E1_REV11_INPUT_URL` 与 `E1_W2_INPUT_URL`，在受保护的 main 手动触发 `trusted-regression.yml` 并传入该 SHA。工作流只将该候选的 C2 模块源文件接入受信任的原测试代码。GitHub-hosted runner 中断网容器读取两份按摘要校验的原始输入，运行原 G1–G4。日志仅输出固定汇总，原档和内部结果不进入缓存、公开构建产物或公开日志。维护者在运行开始后移除两个临时 secret。未取得授权链接时，受信任检查会拒绝运行。
 
 ## 合并与发布
+
+E1 采用单人仓库管理与独立中枢审查。main 的分支保护要求通过 Pull Request、两项必需 CI 与审查问题解决，规则同样约束管理员。GitHub 的批准人数为 0，最后推送者审批要求关闭。保留禁止强推和删除 main 的设置。
+
+CTRL-E1-003 在中枢审查记录中对精确候选提交 SHA 出具独立裁决。Codex 合并前核对当前 PR head、审查裁决与远端两项 CI，记录裁决引用。代码变化后重新送审。仓库操作者通过正常 PR 合并接口执行，正式发布授权及标签规则按原登记执行。
 
 `engineering.yml` 的 `E1 Engineering Gate` 与 `E1 Trusted Regression` 是两项独立合并条件。仓库计划必须支持且实际启用 `infra/branch-protection.json` 对应的保护，本库的维护者应在远端读回规则和反例证据。
 
