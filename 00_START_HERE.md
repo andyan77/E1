@@ -91,3 +91,5 @@ OpenAI 官方文档将持久化规格、计划和状态文件列为 Codex 长任
 - https://developers.openai.com/blog/run-long-horizon-tasks-with-codex
 - https://help.openai.com/en/articles/10169521-projects-in-chatgpt
 
+
+<!-- INFRA-CODEX-01 controlled digest-drift test -->
