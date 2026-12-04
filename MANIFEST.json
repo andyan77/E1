@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/engineering.yml",
-      "sha256": "f1fb79d5e16bbb64d905b72778ed88c5a71ac612b2ba1d7b332f01899bf028cd",
-      "bytes": 790
+      "sha256": "7ffd98e7b482c2726f77e23f6be2836f103adbfdcf470968c736c219d5ade44e",
+      "bytes": 938
     },
     {
       "path": ".github/workflows/formal-release.yml",
@@ -251,8 +251,8 @@
     },
     {
       "path": "infra/pipeline.py",
-      "sha256": "4fbf872c5805d7150e8355de9efa93e8f74055afe685f6c0a01072d9d5dc3355",
-      "bytes": 12843
+      "sha256": "fcd0bfb809a47ef1d7d862c58cb77c3d62e69b2a1a0049fb237bf2261706f1d0",
+      "bytes": 11401
     },
     {
       "path": "infra/project_snapshot.py",
@@ -273,6 +273,21 @@
       "path": "infra/runner_regression.sh",
       "sha256": "5cdd1ac689cf06d0cc7d240c06f54ac4b47b1191e412876df32770b81b28fb13",
       "bytes": 413
+    },
+    {
+      "path": "infra/state_projection.json",
+      "sha256": "aedc89999a333775b00bd25497343102febc765854b431374fadd56e99ce07ed",
+      "bytes": 484
+    },
+    {
+      "path": "infra/state_validation.py",
+      "sha256": "d66cc5fa0567862d72d389c147941ea5289d8ef8c845d8a82090bcfaee5cffc1",
+      "bytes": 16561
+    },
+    {
+      "path": "infra/tests/test_state_validation.py",
+      "sha256": "6d68402d826f0ebe2cc11aee7e8570c7bd69d91f443b4d01f662548a8358e99b",
+      "bytes": 17243
     },
     {
       "path": "templates/CASE_RECORD.json",
