@@ -216,8 +216,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "53326ea2b9e406fe9b9d085001b83c330c3569fdc2d8d2115bd79a3cc84f5a92",
-      "bytes": 4387
+      "sha256": "8de62d32bd8db93567d08bb27b545fe99d7fe1dfc8f5f29166ebaa870784aab9",
+      "bytes": 4982
     },
     {
       "path": "infra/assets.json",
@@ -226,8 +226,8 @@
     },
     {
       "path": "infra/branch-protection.json",
-      "sha256": "1aa19dc85f8e67f18031c3a7400bb9e32feaaf0f706dfbdf74bcf01906dc9370",
-      "bytes": 558
+      "sha256": "4d81abd1e8c1ae182ea88efd53368c54ba5a36669c8a373352da3afed28194b2",
+      "bytes": 559
     },
     {
       "path": "infra/formal-tag-ruleset.json",

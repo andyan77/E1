@@ -28,6 +28,10 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 
 ## 合并与发布
 
+E1 采用单人仓库管理与独立中枢审查。main 的分支保护要求通过 Pull Request、两项必需 CI 与审查问题解决，规则同样约束管理员。GitHub 的批准人数为 0，最后推送者审批要求关闭。保留禁止强推和删除 main 的设置。
+
+CTRL-E1-003 在中枢审查记录中对精确候选提交 SHA 出具独立裁决。Codex 合并前核对当前 PR head、审查裁决与远端两项 CI，记录裁决引用。代码变化后重新送审。仓库操作者通过正常 PR 合并接口执行，正式发布授权及标签规则按原登记执行。
+
 `engineering.yml` 的 `E1 Engineering Gate` 与 `E1 Trusted Regression` 是两项独立合并条件。仓库计划必须支持且实际启用 `infra/branch-protection.json` 对应的保护，本库的维护者应在远端读回规则和反例证据。
 
 G5 从受控仓库变量读取 CTRL-E1-003 正式授权及其独立登记的 SHA-256，将授权绑定到 tag、main commit、状态修订、语义、专业验收、实验结果和清单。发布只在受保护 main 上且四个任务已验收时执行，并核对相同 SHA 的 main 工程工作流结果。普通 PR 没有发布权限。当前不设置任何正式授权变量。管理员必须凭正式中枢决定配置该变量，另行核对真实冻结记录与提交。中枢批准正式切换前保持 Drive 发布。
