@@ -77,3 +77,5 @@ G5 从 Actions Secret 读取 CTRL-E1-003 正式授权正文，从受控仓库 Va
 ## 切换及回滚
 
 中枢先审批迁移回执、主仓摘要、Git 提交、权限、门禁实跑和冻结台账，再发布切换决定。发生权限或项目可用性故障时，继续使用已绑定 SHA-256 的 Drive 快照和中枢入口，冻结 GitHub 上的合并和发布。恢复要以最后批准的 Git 对象为源，从新分支提交可逆更正，通过 PR，保留既有提交与失败记录。
+
+Controlled deployment test: deliberate manifest mismatch.
