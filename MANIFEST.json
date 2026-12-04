@@ -230,6 +230,11 @@
       "bytes": 558
     },
     {
+      "path": "infra/checks/c2.py",
+      "sha256": "cfce5421fec35324e0e65c463e55fe73e62ac86ff06e2e12df395816d1313a19",
+      "bytes": 3286
+    },
+    {
       "path": "infra/formal-tag-ruleset.json",
       "sha256": "4d094c334658d836f18cd42bec452b10a1cba2db63d7b639b246ccd0acd47350",
       "bytes": 372
@@ -246,13 +251,13 @@
     },
     {
       "path": "infra/modules.json",
-      "sha256": "98adb8416b2ccaa40bd44eb423fc79100c2b58583ada5e860ce8abfc5f34b531",
-      "bytes": 431
+      "sha256": "9b9ec12a66c253faf5a1a139e139ff164c5ac5c02eb82702e644e741d4804db1",
+      "bytes": 2351
     },
     {
       "path": "infra/pipeline.py",
-      "sha256": "fcd0bfb809a47ef1d7d862c58cb77c3d62e69b2a1a0049fb237bf2261706f1d0",
-      "bytes": 11401
+      "sha256": "a67f286a0d757ed596d554a8d83a7560063f5d0a3c2a4610d17cc66ab587b103",
+      "bytes": 13298
     },
     {
       "path": "infra/project_snapshot.py",
@@ -288,6 +293,16 @@
       "path": "infra/tests/test_state_validation.py",
       "sha256": "6d68402d826f0ebe2cc11aee7e8570c7bd69d91f443b4d01f662548a8358e99b",
       "bytes": 17243
+    },
+    {
+      "path": "infra/tests/test_verification.py",
+      "sha256": "11c3f646657044a9d73f37922efb2d93d8ea0edd6a62571c618b8973a8c08bb4",
+      "bytes": 8519
+    },
+    {
+      "path": "infra/verification.py",
+      "sha256": "13919a7369640a95113413266a94f9d5aee99c23c46248a5c61420cf99c29b19",
+      "bytes": 15047
     },
     {
       "path": "templates/CASE_RECORD.json",

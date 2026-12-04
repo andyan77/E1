@@ -10,6 +10,7 @@ import sys
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 from state_validation import validate_projection, validate_state
+from verification import verify_module, source_inventory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,30 +173,54 @@ def regress(prepared,output):
 
 
 def integration(module,output):
+    # A failed new attempt must not leave an older aggregate PASS at this path.
+    (output/"integration_report.json").unlink(missing_ok=True)
     modules=read(MODULES)
     ids=[m["module_id"] for m in modules]
     require(ids==["C2","W4","M1-V2","M1-V1","R1"] and len(set(ids))==len(ids),"Integration routing inventory")
-    selected=[m for m in modules if m["module_id"]==module]
-    require(not module or len(selected)==1,"Unknown module")
-    if selected:
-        require(selected[0]["status"]=="IMPLEMENTED","Module is not implemented; verification unavailable")
+    require(not module or module in ids,"Unknown module")
+    binding_path=ROOT/"infra/trusted_binding.json"
+    if binding_path.exists():
+        binding=read(binding_path)
+        require(binding["schema"]=="E1_TRUSTED_BINDING_V1","Unsupported trusted binding")
+        candidate_sha,verifier_sha=binding["candidate_sha"],binding["verifier_sha"]
+        required=set(binding["required_modules"])
+        require(required<=set(ids),"Unknown trusted module binding")
+        scope=binding["verifier_source"]
     else:
-        selected=[m for m in modules if m["status"]=="IMPLEMENTED"]
+        # Reports name commits, so local checks must use committed source and
+        # verifier bytes. Unit tests remain available before committing.
+        dirty=subprocess.check_output(["git","status","--porcelain","--untracked-files=all"],cwd=ROOT)
+        require(not dirty,"Commit verification inputs before creating a commit-bound integration report")
+        candidate_sha=verifier_sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+        required={m["module_id"] for m in modules if m["status"]=="IMPLEMENTED"
+                  or any((ROOT/p).exists() for p in m["source_paths"])}
+        scope="LOCAL_COMMITTED_TREE"
+    require(bool(required),"No implemented modules were verified")
+    selected=[m for m in modules if m["module_id"]==module] if module else [m for m in modules if m["module_id"] in required]
+    require(not module or module in required,"Module is not implemented; verification unavailable")
+    reports=[]
     for m in selected:
-        script=ROOT/m["entrypoint"]
-        require(script.is_relative_to(ROOT) and script.is_file(),"Unbound module entry")
+        require(set(m["depends_on"])<=required,"Required module dependency is absent")
+        if binding_path.exists():
+            row=next((r for r in binding["modules"] if r["module_id"]==m["module_id"]),None)
+            require(row and row["source_inventory"]==source_inventory(ROOT,m["source_paths"]),
+                    "Candidate source differs from the trusted Git snapshot")
+        verified=verify_module(m,ROOT,ROOT,output,candidate_sha,verifier_sha)
+        report_path=verified["path"]
+        reports.append({"module_id":m["module_id"],"status":"PASS",
+                        "report":report_path.relative_to(output.resolve()).as_posix(),
+                        "sha256":verified["sha256"]})
         if m["module_id"]=="C2":
-            require(script==C2/"rc3/__main__.py","Original C2 module binding")
-            result=subprocess.run([sys.executable,"-X","utf8","-B","-m","rc3","examples/same_grade.json"],
-                                  cwd=C2,capture_output=True,check=False)
-            (output/"c2-integration.log").write_bytes(result.stdout+result.stderr)
-            require(result.returncode==0,"C2 CLI integration failed")
-            data=json.loads(result.stdout)["result"]
-            require(data["preference"]=="SYN-B" and data["grade_a"]==data["grade_b"]==3,"C2 adapter lost same-grade preference")
-        else:
-            execute(script,[],output/f"{m['module_id']}-integration.log")
+            # Preserve the original CLI smoke-log location for existing callers.
+            case=report_path.parent/"cases/C2.S03.same_grade_preference"
+            (output/"c2-integration.log").write_bytes((case/"stdout.json").read_bytes()+(case/"stderr.txt").read_bytes())
+    summary={"schema":"E1_INTEGRATION_REPORT_V1","candidate_sha":candidate_sha,"verifier_sha":verifier_sha,
+             "scope":scope,"status":"PASS","modules":reports,
+             "not_implemented":[m["module_id"] for m in modules if m["module_id"] not in required]}
+    (output/"integration_report.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print("G4 verified implemented module route(s): "+", ".join(m["module_id"] for m in selected))
-    pending=[m["module_id"] for m in modules if m["status"]!="IMPLEMENTED"]
+    pending=summary["not_implemented"]
     if pending and not module:
         print("Reserved module routes, not tested: "+", ".join(pending))
 

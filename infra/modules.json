@@ -1,7 +1,105 @@
 [
-  {"module_id":"C2","status":"IMPLEMENTED","entrypoint":"deliveries/C2/C2_CODEX_ENGINEER_001/rc3/__main__.py"},
-  {"module_id":"W4","status":"QUEUED","entrypoint":"modules/w4/verify.py"},
-  {"module_id":"M1-V2","status":"QUEUED","entrypoint":"modules/m1-v2/verify.py"},
-  {"module_id":"M1-V1","status":"QUEUED","entrypoint":"modules/m1-v1/verify.py"},
-  {"module_id":"R1","status":"QUEUED","entrypoint":"modules/r1/verify.py"}
+  {
+    "module_id": "C2",
+    "status": "IMPLEMENTED",
+    "entrypoint": "deliveries/C2/C2_CODEX_ENGINEER_001/rc3/__main__.py",
+    "source_paths": [
+      "deliveries/C2/C2_CODEX_ENGINEER_001/rc3"
+    ],
+    "depends_on": [],
+    "contract_refs": [
+      {
+        "path": "02_SEMANTIC_CONTRACT.md",
+        "sha256": "19b46e32067600accc67b71b4a1365fae8180cb5c6509fd41a6fe2dbdda2c5d2",
+        "clauses": [
+          "S03",
+          "S11"
+        ]
+      },
+      {
+        "path": "deliveries/C2/C2_CODEX_ENGINEER_001/INTERFACE.md",
+        "sha256": "896a45a58fba26d8b99f744ee9e9b797e3f71f17541b6fe7fb8ef4b308fd25cf",
+        "clauses": [
+          "professional_record",
+          "CLI"
+        ]
+      },
+      {
+        "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json",
+        "sha256": "26cb058ec2af9eed344e1cebd6b9458f090cc4c565494a6b8d00f9b88de4b73d",
+        "clauses": [
+          "ENGR-N01"
+        ]
+      }
+    ],
+    "verification": {
+      "entrypoint": "infra/checks/c2.py",
+      "required_assertions": [
+        "C2.S03.same_grade_preference",
+        "C2.CLI.reject_out_of_scope",
+        "C2.S03.reject_boolean_grade",
+        "C2.ENGR_N01.model_alias",
+        "C2.ENGR_N01.reject_human_alias",
+        "C2.CLI.reject_unknown_operation"
+      ],
+      "timeout_seconds": 15
+    }
+  },
+  {
+    "module_id": "W4",
+    "status": "QUEUED",
+    "entrypoint": "modules/w4/verify.py",
+    "source_paths": [
+      "modules/w4"
+    ],
+    "depends_on": [
+      "C2"
+    ],
+    "contract_refs": [],
+    "verification": null
+  },
+  {
+    "module_id": "M1-V2",
+    "status": "QUEUED",
+    "entrypoint": "modules/m1-v2/verify.py",
+    "source_paths": [
+      "modules/m1-v2"
+    ],
+    "depends_on": [
+      "C2",
+      "W4"
+    ],
+    "contract_refs": [],
+    "verification": null
+  },
+  {
+    "module_id": "M1-V1",
+    "status": "QUEUED",
+    "entrypoint": "modules/m1-v1/verify.py",
+    "source_paths": [
+      "modules/m1-v1"
+    ],
+    "depends_on": [
+      "C2",
+      "W4"
+    ],
+    "contract_refs": [],
+    "verification": null
+  },
+  {
+    "module_id": "R1",
+    "status": "QUEUED",
+    "entrypoint": "modules/r1/verify.py",
+    "source_paths": [
+      "modules/r1"
+    ],
+    "depends_on": [
+      "C2",
+      "W4",
+      "M1-V2",
+      "M1-V1"
+    ],
+    "contract_refs": [],
+    "verification": null
+  }
 ]
