@@ -216,8 +216,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "53326ea2b9e406fe9b9d085001b83c330c3569fdc2d8d2115bd79a3cc84f5a92",
-      "bytes": 4387
+      "sha256": "7d7ef06a63affbfa49c27d88e774f6d254b351f1b3387f9fdf0333d8fc30b8c0",
+      "bytes": 4534
     },
     {
       "path": "infra/assets.json",
