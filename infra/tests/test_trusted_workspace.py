@@ -11,11 +11,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from infra.state_validation import BOOTSTRAP_PROJECTION
 from infra.trusted_workspace import assemble, load_registry, relative_path
 
 
-ROOT = Path(__file__).resolve().parents[2]
+FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures/bootstrap"
 
 
 def encode(value):
@@ -49,8 +48,8 @@ class TrustedWorkspaceTests(unittest.TestCase):
         self.write("modules/core/main.py", b"from pathlib import Path\nprint(Path(__file__).with_name('value.txt').read_text())\n")
         self.write("modules/core/value.txt", b"trusted")
         self.write("modules/core/old_helper.py", b"VALUE = 'old'\n")
-        self.write("03_STATE.json", (ROOT / "03_STATE.json").read_bytes())
-        self.write("infra/state_projection.json", encode(BOOTSTRAP_PROJECTION))
+        self.write("03_STATE.json", (FIXTURE_ROOT / "state.json").read_bytes())
+        self.write("infra/state_projection.json", (FIXTURE_ROOT / "projection.json").read_bytes())
         self.base = self.commit("Approved fixture baseline")
 
     def run_git(self, *args):
@@ -295,9 +294,11 @@ class TrustedWorkspaceTests(unittest.TestCase):
     def test_self_consistent_state_change_needs_independent_authorization(self):
         state = json.loads((self.repo / "03_STATE.json").read_bytes())
         state["state_revision"] += 1
-        state["decisions"].append({"decision_id": "D032", "authority": "COMMAND", "decision": "Synthetic next checkpoint", "affected_tasks": ["W3"]})
+        decision_id = f'D{len(state["decisions"]) + 1:03d}'
+        state["decisions"].append({"decision_id": decision_id, "authority": "COMMAND", "decision": "Synthetic next checkpoint", "affected_tasks": ["W3"]})
         raw = encode(state)
-        projection = {**BOOTSTRAP_PROJECTION, "state_revision": 25, "decision_id": "D032",
+        projection = {**json.loads((FIXTURE_ROOT / "projection.json").read_bytes()),
+                      "state_revision": state["state_revision"], "decision_id": decision_id,
                       "projected_state_sha256": sha256(raw).hexdigest(),
                       "source_master_sha256": "a" * 64, "source_state_sha256": "b" * 64}
         self.write("03_STATE.json", raw)

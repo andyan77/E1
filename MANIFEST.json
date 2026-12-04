@@ -295,19 +295,34 @@
       "bytes": 16561
     },
     {
+      "path": "infra/tests/fixtures/bootstrap/README.md",
+      "bytes": 318,
+      "sha256": "f9e724bcb65dc8a8ef631ac781a0307bebb59d6d17998c8b84f50a13f95a50de"
+    },
+    {
+      "path": "infra/tests/fixtures/bootstrap/projection.json",
+      "sha256": "aedc89999a333775b00bd25497343102febc765854b431374fadd56e99ce07ed",
+      "bytes": 484
+    },
+    {
+      "path": "infra/tests/fixtures/bootstrap/state.json",
+      "sha256": "be84b7095d39278fccd8bc404a89b72e8d2abda97c7fe9153a0d0840ddf45128",
+      "bytes": 31021
+    },
+    {
       "path": "infra/tests/test_release_gate.py",
       "sha256": "e9952753154627c30dae6782101d9977de7aa25f07500a075eab12be663fdf44",
       "bytes": 7347
     },
     {
       "path": "infra/tests/test_state_validation.py",
-      "sha256": "6d68402d826f0ebe2cc11aee7e8570c7bd69d91f443b4d01f662548a8358e99b",
-      "bytes": 17243
+      "bytes": 19543,
+      "sha256": "190d15060eb150f2b6ff1d995fe3d75c5dde591ee0ed50e34c9d04dbd9ecc21d"
     },
     {
       "path": "infra/tests/test_trusted_workspace.py",
-      "sha256": "358a2c083e6b646d6570e358033c44aa59c16c2b3951017346406ae59227cafb",
-      "bytes": 18741
+      "bytes": 18888,
+      "sha256": "7118a22fe419bea0066f9f3d2d0526226efbf4cc4f5c25920ce57e8a24cc9133"
     },
     {
       "path": "infra/tests/test_verification.py",
