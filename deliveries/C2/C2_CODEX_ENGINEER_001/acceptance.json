@@ -1,0 +1,270 @@
+{
+  "decision_id": "D018",
+  "authority": "CTRL-E1-001",
+  "task_id": "C2",
+  "submission_id": "C2_CODEX_ENGINEER_001",
+  "status": "ACCEPTED",
+  "base_revision": 11,
+  "published_revision": 12,
+  "semantic_version": "0.2.0",
+  "extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+  "basis_decision": "D017",
+  "accepted_at": "2026-12-03T12:43:15.534215+00:00",
+  "submission_binding": {
+    "archive_sha256": "b38e94c72ff5fe10ca735b3aeeb7b348f7c074a3f1eb945e125e21a2506d695b",
+    "receipt_sha256": "4923f2428365c94e32eb7d16975a107593237af076aec03103401f703f05a340",
+    "manifest_members_verified": 128,
+    "receipt_byte_identity": "MATCH"
+  },
+  "archive_reference": "deliveries/C2/C2_CODEX_ENGINEER_001/archive_reference.json",
+  "independent_c2_replay": {
+    "handoff": {
+      "status": "PASS",
+      "checked_at": "2026-12-03T12:34:25.593411+00:00",
+      "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
+      "state_revision": 11,
+      "semantic_version": "0.2.0",
+      "files_checked": 3344,
+      "core_sha256": {
+        "00_START_HERE.md": "8e0d5b0a82e6f18c26ad0ee3d97298481d4ed0264642d7af4b14eb1950af350d",
+        "01_IMPLEMENTATION_PLAN.md": "dee76b9b19a942c524f4e1e8bed6b666a6f6afad4433376d11795f383c563058",
+        "02_SEMANTIC_CONTRACT.md": "19b46e32067600accc67b71b4a1365fae8180cb5c6509fd41a6fe2dbdda2c5d2",
+        "03_STATE.json": "80ab80f37e8624884da60be1252eee8ca345c9e67a58ac4b1562c83a4c3a1e28"
+      },
+      "errors": []
+    },
+    "input_binding": {
+      "master": "f9717079e04438a646918e62658995c946277b197998213e45c3d20218a974e7",
+      "r001": "6847550d08c4aff3c2252cf490ea05effbac9ebfae0d1a4f25b22b08f4645964",
+      "r002": "aba29c848afd5335f1b2f45db6070f4063015d9acc270b506ea0412692bff5e6",
+      "outer_rc27": "25459b17988c3b3faeb8b4a08b5119dff87c3a452fed6446a06849713ea93fde",
+      "inner_rc27": "822e5bf328bd8efedf005ea5669f47a150bba0ecbe5533db6d4a1885ed2392de"
+    },
+    "behavior": {
+      "status": "PASS",
+      "vectors": 24,
+      "vectors_passed": 24,
+      "subcases": 35,
+      "subcases_passed": 35,
+      "assertions": 233,
+      "original_files_unchanged": true,
+      "source_files_rehashed": 229,
+      "migrations": {
+        "pair": 31,
+        "candidate": 12
+      },
+      "migration_failures": [],
+      "vector_failures": []
+    },
+    "controls": {
+      "status": "PASS",
+      "budget_total": 11,
+      "budget_passed": 11,
+      "extra_controls_total": 10,
+      "extra_controls_passed": 10,
+      "failed_cases": []
+    },
+    "evidence": "deliveries/C2/C2_CODEX_ENGINEER_001/commander_recheck"
+  },
+  "submitted_full_wsl_replay": {
+    "result": "PASS",
+    "runs": [
+      {
+        "archive": "rc27-first.tgz",
+        "sha256": "f42d0d853c5baa70ef4b21d90e73f7deff6b53cbe6349660a3727f2ed4c07f50",
+        "output_hashes": 2312,
+        "status": "PASS",
+        "check_count": 29997,
+        "failed_checks": 0,
+        "package_files_verified": 11695,
+        "baseline_protection": 8886,
+        "command_exit_codes": [
+          [
+            "01_rc27_new_acceptance",
+            0,
+            0
+          ],
+          [
+            "01_independent_baseline",
+            0,
+            0
+          ],
+          [
+            "01_independent_patched",
+            0,
+            0
+          ],
+          [
+            "01_supplemental_baseline",
+            0,
+            0
+          ],
+          [
+            "01_supplemental_patched",
+            0,
+            0
+          ],
+          [
+            "02_original_55",
+            0,
+            0
+          ],
+          [
+            "03_rc21_29_scoring",
+            0,
+            0
+          ],
+          [
+            "04_original_2_cli_contracts",
+            0,
+            0
+          ],
+          [
+            "05_cli_evidence_missing_freeze_basis",
+            2,
+            2
+          ],
+          [
+            "05_cli_evidence_shared_abstention_20",
+            0,
+            0
+          ],
+          [
+            "06_rc22_original_baseline",
+            0,
+            0
+          ],
+          [
+            "06_rc24_original_history",
+            0,
+            0
+          ],
+          [
+            "07_rc27_full_inheritance",
+            0,
+            0
+          ]
+        ],
+        "original_matches": 421,
+        "corrections": 8,
+        "corrected_cases": 4,
+        "exact_correction_set": true,
+        "domain_effectiveness": {
+          "V1": "NOT_VERIFIED",
+          "V2": "NOT_VERIFIED",
+          "V5": "NOT_VERIFIED"
+        }
+      },
+      {
+        "archive": "rc27-clean.tgz",
+        "sha256": "bb920c2ee0bff5d3c6f1a564fba6058af353b15f3e9e17b9aaa566634097806b",
+        "output_hashes": 2312,
+        "status": "PASS",
+        "check_count": 29997,
+        "failed_checks": 0,
+        "package_files_verified": 11695,
+        "baseline_protection": 8886,
+        "command_exit_codes": [
+          [
+            "01_rc27_new_acceptance",
+            0,
+            0
+          ],
+          [
+            "01_independent_baseline",
+            0,
+            0
+          ],
+          [
+            "01_independent_patched",
+            0,
+            0
+          ],
+          [
+            "01_supplemental_baseline",
+            0,
+            0
+          ],
+          [
+            "01_supplemental_patched",
+            0,
+            0
+          ],
+          [
+            "02_original_55",
+            0,
+            0
+          ],
+          [
+            "03_rc21_29_scoring",
+            0,
+            0
+          ],
+          [
+            "04_original_2_cli_contracts",
+            0,
+            0
+          ],
+          [
+            "05_cli_evidence_missing_freeze_basis",
+            2,
+            2
+          ],
+          [
+            "05_cli_evidence_shared_abstention_20",
+            0,
+            0
+          ],
+          [
+            "06_rc22_original_baseline",
+            0,
+            0
+          ],
+          [
+            "06_rc24_original_history",
+            0,
+            0
+          ],
+          [
+            "07_rc27_full_inheritance",
+            0,
+            0
+          ]
+        ],
+        "original_matches": 421,
+        "corrections": 8,
+        "corrected_cases": 4,
+        "exact_correction_set": true,
+        "domain_effectiveness": {
+          "V1": "NOT_VERIFIED",
+          "V2": "NOT_VERIFIED",
+          "V5": "NOT_VERIFIED"
+        }
+      }
+    ],
+    "basis": "两份提交原始回归归档的实际退出记录、完整原始回执及各2312输出文件摘要由中枢独立核验。"
+  },
+  "additional_commander_local_inherited_replay": {
+    "status": "FAIL_TIMEOUT",
+    "note": "中枢额外全量继承复跑（Linux/Python 3.13.5）在07_rc27_full_inheritance内触发原脚本对子进程run_rc26_inherited.py的60秒超时，外层退出2，未取得完整回执。保留失败与原始stderr，不计为通过；本次正式继承验收依据提交的两次实际WSL完整回归及中枢独立摘要/退出记录核对。新增C2行为和控制在中枢实际复跑通过。",
+    "receipt": "deliveries/C2/C2_CODEX_ENGINEER_001/commander_recheck/local_inherited_replay.json",
+    "stderr": "deliveries/C2/C2_CODEX_ENGINEER_001/commander_recheck/local_inherited_timeout.stderr.txt"
+  },
+  "engineering_disposition": {
+    "ENGR-N01": "PASS_IN_ACTUAL_SOURCE_AND_COMPATIBILITY_CONTROLS",
+    "budget_invalid_input": "PASS_11_CASES",
+    "Windows_native_RC2.7": "KNOWN_UPSTREAM_PORTABILITY_FAILURE_EXIT_2",
+    "Windows_C2": "SUBMITTED_CLEAN_RUN_PASS",
+    "Windows_wrapper": "FIRST_FAILURE_AND_EXIT_2_PROPAGATED",
+    "formal_inherited_environment": "WSL",
+    "commander_linux_timeout": "RECORDED_ENVIRONMENT_TIMEOUT_NO_FULL_PASS_CLAIM"
+  },
+  "evidence_results": {
+    "W3": "NOT_RUN",
+    "W4": "NOT_RUN",
+    "V1": "NOT_VERIFIED",
+    "V2": "NOT_VERIFIED",
+    "V5": "NOT_VERIFIED"
+  },
+  "next_action": "W3材料与参考裁决研发；04新题族协调侧，03匿名编排，05/06新独立上下文盲评。"
+}

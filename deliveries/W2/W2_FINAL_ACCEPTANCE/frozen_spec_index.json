@@ -1,0 +1,205 @@
+{
+  "decision_id": "D017",
+  "state_revision": 11,
+  "status": "ACCEPTED",
+  "extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+  "semantic_version": "0.2.0",
+  "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+  "professional_rubric_version": "E1_RC2",
+  "historical_semantic_version": "0.1.0",
+  "base_package": {
+    "file": "W2_WEB_AUTHOR_02_R_001.zip",
+    "url": "[access-controlled archive locator]",
+    "sha256": "6847550d08c4aff3c2252cf490ea05effbac9ebfae0d1a4f25b22b08f4645964",
+    "bytes": 76730302,
+    "manifest_members": 211,
+    "archive_reference": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/archive_reference.json"
+  },
+  "local_amendment": {
+    "file": "W2_WEB_AUTHOR_02_R_002.zip",
+    "url": "[access-controlled archive locator]",
+    "sha256": "aba29c848afd5335f1b2f45db6070f4063015d9acc270b506ea0412692bff5e6",
+    "bytes": 182673,
+    "manifest_members": 16,
+    "archive_path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/W2_WEB_AUTHOR_02_R_002.zip"
+  },
+  "reviewer_final_confirmation": {
+    "file": "CTRL-E1-001_W2_FINAL_CONFIRMATION.zip",
+    "sha256": "03a54db884067e9cc539a11a298e0d7ab48df8a41fa6ea8e6a133210c5e486ed",
+    "bytes": 84987,
+    "manifest_members": 8,
+    "archive_path": "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/CTRL-E1-001_W2_FINAL_CONFIRMATION.zip",
+    "record": "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_confirmation.json",
+    "receipt": "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_receipt.json"
+  },
+  "resolution_rule": "正式执行读取R_001原规格与接口、R_002局部修订中明确列出的当前7项文件。以下索引为当前阅读入口；完整源引用恢复时在独立工作目录并列解压两原始包，保持各自bundle_id及原摘要，不覆盖任何历史文件。源包中的候选状态和0.1.0为其提交时的历史状态；当前生效身份由D017、03_STATE.json及本索引确定。",
+  "files": [
+    {
+      "logical_path": "W2R_RC3_Evaluation_Spec_v1_0_1.pdf",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/W2R_RC3_Evaluation_Spec_v1_0_1.pdf",
+      "sha256": "86a8019d3a4745bf650619bf5d9ff314561db484b160b3a62064904e41c00370",
+      "bytes": 168804
+    },
+    {
+      "logical_path": "contract/behavior_vectors.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/contract/behavior_vectors.json",
+      "sha256": "b1ad86d9f0d81b9b438cde29d4dbe0f1a6b36f52be4beefb53388f6c3b625a8a",
+      "bytes": 55791
+    },
+    {
+      "logical_path": "contract/candidate_set_records.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/contract/candidate_set_records.json",
+      "sha256": "d39425aaf5a7e928256eb8629794073ba1e1cc156a2d8eb98a2edf65a2a3461d",
+      "bytes": 65936
+    },
+    {
+      "logical_path": "contract/fixtures/directional_revision_inputs.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/contract/fixtures/directional_revision_inputs.json",
+      "sha256": "d5f27b255c98e70af8886d2d013dd38cc4da1d6f2f58559d2fa76459c014a6bc",
+      "bytes": 68055
+    },
+    {
+      "logical_path": "contract/interface_candidate.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/contract/interface_candidate.json",
+      "sha256": "de6c6bcca67781711036c9825345064a573cd1bf63e30a2b57f78d17a00319f7",
+      "bytes": 42360
+    },
+    {
+      "logical_path": "contract/pair_records_v1.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/contract/pair_records_v1.json",
+      "sha256": "43b1010da48f872a1cd5ebb51299074458e0f874da716cdce39ada6e1c339379",
+      "bytes": 612045
+    },
+    {
+      "logical_path": "contract/reviewer_b_records.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/contract/reviewer_b_records.json",
+      "sha256": "26bed01d5449df4ee271a801a58e21e0d8263c8650e09cd109d258d2a6395ed4",
+      "bytes": 324351
+    },
+    {
+      "logical_path": "coordinator/pair_enrichment.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/coordinator/pair_enrichment.json",
+      "sha256": "a8cae44e460890952f429f0ae057c7b8700fd92209f9a4bf0ac3d11a6126241b",
+      "bytes": 519571
+    },
+    {
+      "logical_path": "coordinator/priority_source_register.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/coordinator/priority_source_register.json",
+      "sha256": "4f94b6462bec266d1081e602a169a69913fe009c9d360fb6d7f714a33aeabfbe",
+      "bytes": 46980
+    },
+    {
+      "logical_path": "coordinator/retained_professional_disagreements.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/coordinator/retained_professional_disagreements.json",
+      "sha256": "c10b306f1b243b0a216e48531bc02f30e0e2cd58194b7471393125b124bf1d59",
+      "bytes": 22267
+    },
+    {
+      "logical_path": "spec/RC3_高阶专业评测扩展规格_v1.0.1.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/spec/RC3_高阶专业评测扩展规格_v1.0.1.md",
+      "sha256": "3a2c5088cabc5c1f2a2b2cd0d17458540b2a808610072223a775922339343d39",
+      "bytes": 33803
+    },
+    {
+      "logical_path": "spec/工程接口规格.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/spec/工程接口规格.md",
+      "sha256": "32c104940d912abcf492ba36fc00c3e93cf05a4a801125816184e114f30623b5",
+      "bytes": 16084
+    },
+    {
+      "logical_path": "spec/裁决记录与专业分歧修订说明.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/spec/裁决记录与专业分歧修订说明.md",
+      "sha256": "ca308d245b6698723c30058ef0917cbe165ea9aaf83ad11a5fba0a46d7401704",
+      "bytes": 13109
+    },
+    {
+      "logical_path": "spec/语义增补修订稿_v1.0.1.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_001",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/revision_reading_subset/spec/语义增补修订稿_v1.0.1.md",
+      "sha256": "670f1d23467d26d6f1e8e3c31d4fa8d5a1e342456fc24d2b9f97c091729a3f0c",
+      "bytes": 9435
+    },
+    {
+      "logical_path": "coordinator/diagnostic_plans.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/coordinator/diagnostic_plans.json",
+      "sha256": "8ba138d7266f02009ef2da5a6d217cf108bc5dc5e6dab1e5142bf17c929dd731",
+      "bytes": 27262
+    },
+    {
+      "logical_path": "coordinator/诊断计划修订正文.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/coordinator/诊断计划修订正文.md",
+      "sha256": "f681cd7237884d3ac7bafe160b93a56b3088453668e9a3d653cb2f1bfcbb2ebc",
+      "bytes": 10287
+    },
+    {
+      "logical_path": "revision/before_after_diagnostics.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/revision/before_after_diagnostics.json",
+      "sha256": "0709e162c72182cd83049d5b5aee7a314785d8c2615ea086f29097a2fe640075",
+      "bytes": 30226
+    },
+    {
+      "logical_path": "revision/revision_closure.json",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/revision/revision_closure.json",
+      "sha256": "500c1cf3dd38def4c3a6325e82adafecd0960aa6c2ab2683f814ab1f5704cb8c",
+      "bytes": 70701
+    },
+    {
+      "logical_path": "revision/修订闭环报告.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/revision/修订闭环报告.md",
+      "sha256": "7f4d9bd5055ab83347173a0c2403e3fe7737e18887ac9da0f3f36d82319cc2b9",
+      "bytes": 12027
+    },
+    {
+      "logical_path": "coordinator/窗口04定向复核说明.md",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/coordinator/窗口04定向复核说明.md",
+      "sha256": "603f8dc1e2a96e1d0bac6c28042a01e9db6e3bb98405683ec112f6caf9b1b858",
+      "bytes": 1380
+    },
+    {
+      "logical_path": "W2R_Revision_Closure_Report.pdf",
+      "bundle_id": "W2_WEB_AUTHOR_02_R_002",
+      "path": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/W2R_Revision_Closure_Report.pdf",
+      "sha256": "5d2714c1193be836b857bbbb65a242d9d6d612c894661dc67e9edcf71b4f3320",
+      "bytes": 137995
+    }
+  ],
+  "C2_notes": [
+    {
+      "note_id": "ENGR-N01",
+      "kind": "FIELD_ALIAS_COMPATIBILITY",
+      "blocking": false,
+      "locations": [
+        "spec/工程接口规格.md §7",
+        "contract/interface_candidate.json#/field_contract/14",
+        "contract/interface_candidate.json#/pair_record_example/judgment/provenance/actual_actor_ref",
+        "contract/pair_records_v1.json#/records/*/judgment/provenance/actor_model_ref",
+        "contract/candidate_set_records.json#/records/*/provenance/actor_model_ref",
+        "tools/verify_revision.py:217"
+      ],
+      "observation": "规范的provenance对象含义及两个示例使用actual_actor_ref；31对、12族实际记录与便携核验代码使用actor_model_ref。未见单独required字段或显式别名规则。",
+      "source_granularity": "示例指F12个案/runtime_model；实际记录指其所属批次已接收回执/runtime_model。两者都记录MODEL/WEB_AUTHOR的实际模型字符串，个案声明与对应批次声明粒度不同但主体内容不冲突；来源内容已经存在。",
+      "handoff": "C2适配时明确actor_model_ref是MODEL来源的actual_actor_ref别名即可，或统一键名。此项不是主体缺证，不要求新增评审、实验或重新交付源证据。",
+      "effect_on_verdict": "不影响R5及本分工ACCEPTED。"
+    }
+  ],
+  "acceptance_record": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_acceptance.json"
+}

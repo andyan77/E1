@@ -1,0 +1,56 @@
+--- d021/recompute.py
++++ w3/recompute.py
+@@ -69,7 +69,7 @@
+     return True
+ 
+ 
+-def stage_raw(actual, mapping, engine, Sources, root):
++def stage_raw(actual, mapping, engine, Sources, root, continuation=None):
+     packages={p["package_id"]:p for p in mapping["rounds"]}
+     require(len(actual["sealed_rounds"])==10, "Wait for all ten actual sealed original sheets")
+     chosen, all_contexts, seen = {},set(),set()
+@@ -78,12 +78,15 @@
+         require(pack["package_id"] not in seen,"Duplicate round seal")
+         seen.add(pack["package_id"])
+         require(seal["window"]==pack["window"] and seal["package_sha256"]==pack["sha256"],"Package/seal mismatch")
+-        require(seal["sealed_by"]=="CTRL-E1-002" and instant(seal["submitted_at"])<=instant(seal["sealed_at"]),
++        valid_sealer = (continuation.sealer(seal, pack) if continuation else seal["sealed_by"]=="CTRL-E1-002")
++        require(valid_sealer and instant(seal["submitted_at"])<=instant(seal["sealed_at"]),
+                 "Actual commander seal required")
+         path=(root/seal["answers_path"]).resolve()
+         require(path.is_relative_to(root.resolve()) and sha(path)==seal["answers_sha256"],"Original answer file mismatch")
+         response=read(path)
+         who=response["reviewer"]
++        if continuation:
++            who = continuation.reviewer(who, seal, pack)
+         ctx=who["fresh_context_id"]
+         require(response["material_package_sha256"]==pack["sha256"] and ctx and ctx not in all_contexts
+                 and who["window"]==pack["window"] and who["actor_type"] in ("MODEL","HUMAN")
+@@ -99,9 +102,16 @@
+             require(answer["material_versions"]==dict.fromkeys(aliases,"1.0.0"),"Review material version mismatch")
+             kind=answer["recommendation"]
+             pref=answer.get("chosen_material_id")
+-            value=engine.professional_record({"scope":"PAIR","material_ids":list(aliases),"decision_kind":kind,
++            record={"scope":"PAIR","material_ids":list(aliases),"decision_kind":kind,
+                 "preference":pref,"condition_branches":answer.get("condition_branches"),
+-                "professional_basis":answer.get("decisive_relation")}, Sources({}))
++                "professional_basis":answer.get("decisive_relation")}
++            if continuation:
++                value, c2_shape = continuation.professional_record(
++                    answer, record, c["works"][2]["anonymous_material_id"], seal["answers_sha256"],
++                    lambda item: engine.professional_record(item, Sources({})))
++                answer = continuation.evidence(answer, seal["answers_sha256"])
++            else:
++                value = engine.professional_record(record, Sources({}))
+             scores=answer["single_work_judgments"]
+             require(len(scores)==2 and {item["material_id"] for item in scores}==aliases.keys()
+                     and all( item["axis"]=="V5-Q2" and item["evidence_stage"]=="PROTOTYPE"
+@@ -111,6 +121,8 @@
+             chosen[key]={"anonymous_case_id":c["case_id"],"actual_source_answer_sha256":seal["answers_sha256"],
+                          "actor_type":who["actor_type"],"preference":aliases.get(value["preference"]),
+                          "evidence_bound":validate_evidence(answer,c)}
++            if continuation:
++                chosen[key].update(c2_shape=c2_shape, **continuation.owner(c["case_id"], seal["answers_sha256"]))
+     return chosen
+ 
+ 

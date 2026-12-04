@@ -1,0 +1,20 @@
+--- d021/restore.py
++++ w3/restore.py
+@@ -59,7 +59,7 @@
+     index = read(frozen / "archive_reference.json")
+     acceptance = read(frozen / "commander_acceptance.json")
+     state = read(master / "03_STATE.json")
+-    require(state["state_revision"] == 14 and state["semantic_version"] == "0.2.0"
++    require(state["state_revision"] in (14, 23) and state["semantic_version"] == "0.2.0"
+             and acceptance["decision_id"] == "D020" and acceptance["material_version"] == "1.0.0"
+             and acceptance["extension_spec_version"] == "E1_RC3_EXTENSION_1.0.1", "Unexpected basis")
+     material = index["material_archive"]
+@@ -110,7 +110,7 @@
+         verify_file(root / row["path"], row)
+     ref_sha = sha(root / "coordinator/reference_judgments.json")
+     require(ref_sha == acceptance["reference_judgments_sha256"], "Reference judgments differ")
+-    save(evidence, {"status": "PASS", "revision": 14, "decision": "D020", "material_archive": material["sha256"],
++    save(evidence, {"status": "PASS", "revision": state["state_revision"], "decision": "D020", "material_archive": material["sha256"],
+                     "coordinator_archive": other["sha256"], "parts": byte_counts, "manifest_files": len(manifest),
+                     "seal_members": len(seal["files"]), "reference_seal": sha(seal_file), "reference_judgments": ref_sha})
+     print(f"PASS | 9 raw parts | {len(manifest)} files | {len(seal['files'])} sealed records")

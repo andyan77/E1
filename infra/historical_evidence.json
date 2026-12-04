@@ -1,0 +1,18 @@
+{
+  "record": "HISTORICAL_D030",
+  "revision": 24,
+  "decision": "D031",
+  "engineering_submission_status": "SUBMITTED",
+  "historical_result": "FAIL",
+  "historical_inputs": 184,
+  "reference_source_type": "MODEL",
+  "key_fact_omissions": {
+    "05": 10,
+    "06": 8
+  },
+  "W3": "REVISION",
+  "w3_candidate_status": "PENDING_COMMANDER_FREEZE",
+  "targeted_blind_dispatch": "NOT_DISPATCHED",
+  "archive_sha256": "40343f3675961c715a56a69c170d901209ee157d8a67a0c1dfb67279158c5178",
+  "restricted_archive_access": "CTRL-E1-003 private Drive intake"
+}

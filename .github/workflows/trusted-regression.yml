@@ -1,0 +1,81 @@
+name: E1 Trusted Regression
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: Exact engineering SHA reviewed by the maintainer for access to bounded historical fixtures
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  statuses: write
+
+jobs:
+  trusted:
+    if: github.ref == 'refs/heads/main'
+    name: Trusted historical input verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      E1_TARGET_SHA: ${{ inputs.target_sha }}
+      E1_MINIMAL_TEST_IMAGE: python@sha256:7b6bd969dda3ecfca0655524e338b57a8b8cd692a9362e3d55b5a3ef49b07256
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Bind the checked commit and require its public engineering check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$E1_TARGET_SHA" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$E1_TARGET_SHA" == "$GITHUB_SHA" ]]; then
+            # Main can be evaluated on its push workflow at the same SHA.
+            gh api "repos/$GITHUB_REPOSITORY/commits/$E1_TARGET_SHA/check-runs"               --jq '.check_runs[] | select(.name=="E1 Engineering Gate" and .conclusion=="success") | .id' | grep -Eq '[0-9]+'
+          else
+            gh api "repos/$GITHUB_REPOSITORY/commits/$E1_TARGET_SHA/pulls"               --jq '.[] | select(.state=="open" and .base.ref=="main") | .head.sha' | grep -Fxq "$E1_TARGET_SHA"
+            # Pull-request checks on this workflow may attach to the merge ref.
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/engineering.yml/runs?head_sha=$E1_TARGET_SHA&status=success"               --jq '.workflow_runs[] | select(.event=="pull_request" and .conclusion=="success") | .id' | grep -Eq '[0-9]+'
+          fi
+      - name: Download bounded, authenticated Drive input bytes
+        env:
+          E1_REV11_INPUT_URL: ${{ secrets.E1_REV11_INPUT_URL }}
+          E1_W2_INPUT_URL: ${{ secrets.E1_W2_INPUT_URL }}
+        run: python3 -B infra/pipeline.py seed --assets "$RUNNER_TEMP/e1-private-input"
+      - name: Prepare reviewed engine sources with trusted original test harness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/e1-run"
+          mkdir -p "$work"
+          git archive "$GITHUB_SHA" | tar -xf - -C "$work"
+          engine=deliveries/C2/C2_CODEX_ENGINEER_001/rc3
+          if [[ "$E1_TARGET_SHA" != "$GITHUB_SHA" ]]; then
+            for file in __init__.py __main__.py engine.py migrate.py sources.py; do
+              gh api "repos/$GITHUB_REPOSITORY/contents/$engine/$file?ref=$E1_TARGET_SHA"                 --jq 'select(.type=="file" and .encoding=="base64") | .content' | base64 --decode > "$work/$engine/$file"
+              test -s "$work/$engine/$file"
+            done
+          fi
+      - name: Execute original G1–G4 in a network-isolated process
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true             --pids-limit 256 --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,mode=1777,size=3g             --mount "type=bind,source=$RUNNER_TEMP/e1-run,target=/project,readonly"             --mount "type=bind,source=$RUNNER_TEMP/e1-private-input,target=/archives,readonly"             "$E1_MINIMAL_TEST_IMAGE" sh /project/infra/runner_regression.sh > "$RUNNER_TEMP/e1-restricted.log" 2>&1
+          printf '%s\n' 'Trusted G1 original input restoration; G2 original 11+10 controls; G3 29,997 RC2.7 checks, 429 effective assertions and 24/35 C2 replay; G4 C2 CLI verified.'
+      - name: Record isolated trusted regression status
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          E1_JOB_STATUS: ${{ job.status }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$E1_TARGET_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          state=failure
+          [[ "$E1_JOB_STATUS" != success ]] || state=success
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$E1_TARGET_SHA"             -f state="$state" -f context='E1 Trusted Regression'             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null

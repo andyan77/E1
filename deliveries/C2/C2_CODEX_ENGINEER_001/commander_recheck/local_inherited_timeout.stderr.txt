@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/mnt/data/c2_fresh/baseline/校准材料/归因与异常/run_rc27_inherited.py", line 158, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/mnt/data/c2_fresh/baseline/校准材料/归因与异常/run_rc27_inherited.py", line 27, in main
+    proc = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', timeout=60)
+  File "/usr/lib/python3.13/subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2129, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/opt/pyvenv/bin/python', '-B', '/mnt/data/c2_fresh/baseline/校准材料/归因与异常/run_rc26_inherited.py', '--output-dir', '/mnt/data/c2_fresh/inherited_resume/results/inherited_integration']' timed out after 60 seconds

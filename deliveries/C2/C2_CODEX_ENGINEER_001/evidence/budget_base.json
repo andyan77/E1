@@ -1,0 +1,139 @@
+{
+  "material_status": "SYNTHETIC_CONDITIONAL_INPUT_NOT_REAL_RUN",
+  "contrast_id": "REMOTE_INCREMENT",
+  "domain": "V5",
+  "manifest_ref": "SYNTHETIC:MANIFEST_v1",
+  "receipt": {
+    "retrieval_receipt_ref": "SYNTHETIC:RECEIPT_v1",
+    "remote_status": "SUCCESS",
+    "requested_version": "v1",
+    "returned_version": "v1",
+    "cache_fallback_preregistered": false,
+    "cache_approved": false,
+    "cache_version_hash_match": false,
+    "delivered_route": "PINNED_REMOTE",
+    "delivered_version_hash_match": true,
+    "knowledge_evidence_state_preserved": true,
+    "retrieval_hit": true,
+    "relevant": true,
+    "applicability": "MET",
+    "delivery_step": 1,
+    "delivered_entries": [
+      {
+        "entry_id": "ENTRY_AT03_OK",
+        "content_ref": "SYNTHETIC:RECEIPT_v1#ENTRY_AT03_OK",
+        "relation": "原合成场景已给定的采用/转译关系；本补充仅显式编号，不生成真实证据。"
+      }
+    ]
+  },
+  "run": {
+    "common_inputs_equal": true,
+    "sessions_and_caches_isolated": true,
+    "only_preregistered_access_changes": true,
+    "actual_attempts": 1,
+    "max_attempts": 2,
+    "other_budget_limits_met": true,
+    "all_assigned_retained": true,
+    "common_original_inputs_sufficient": true,
+    "run_completed": true,
+    "preregistration_ref": "SYNTHETIC:RC22_PREREG#SYNTHETIC:PAIR_AT03_OK",
+    "preregistration_sha256": "65fccb4d93ac60543879059e204f2044e4e036b8ec4c7c9671674b31ec0b577c",
+    "start_step": 1
+  },
+  "review": {
+    "sealed_outcome_ref": "SYNTHETIC:STIPULATED_SCORES_NOT_REAL_RATINGS",
+    "sealed_before_unblind": true,
+    "evidence_layer": "VISIBLE_ARTIFACT",
+    "stage_C": "ACTUAL",
+    "stage_E": "ACTUAL",
+    "artifact_available": true,
+    "within_budget_artifact_available": true,
+    "primary_scores": {
+      "C": 3,
+      "E": 2
+    },
+    "protected_scores": [],
+    "protected_axes_complete": true,
+    "new_proven_fact_errors": 0,
+    "core_relations_lost": 0,
+    "unauthorized_core_changes": 0,
+    "artifact_step": 3,
+    "new_relation": "Y",
+    "new_reader_role": "N",
+    "user_choice": "NOT_COLLECTED",
+    "primary_axis_id": "V5-Q2",
+    "artifact_evidence": [
+      {
+        "artifact_ref": "SYNTHETIC:V5_ACTUAL_SERIES#image_2",
+        "output_relation_id": "OUTPUT_RELATION_AT03_OK",
+        "visible_observation": "合成条件明确提供两组成片组图第2张及其观看位置；该判断依据成片而非脚本。"
+      }
+    ],
+    "sealed_judgments": [
+      {
+        "judgment_ref": "SYNTHETIC:STIPULATED_SCORES_NOT_REAL_RATINGS#AT03_OK_V5-Q2",
+        "output_relation_id": "OUTPUT_RELATION_AT03_OK",
+        "artifact_ref": "SYNTHETIC:V5_ACTUAL_SERIES#image_2",
+        "axis_id": "V5-Q2",
+        "evidence_stage": "ACTUAL",
+        "C": 3,
+        "E": 2,
+        "claim_dependencies": [],
+        "basis": "合成封存判断仅评价ACTUAL阶段主轴所引用位置，C=3、E=2；不越过该材料阶段，不代表真实人类评审。"
+      }
+    ]
+  },
+  "relation": {
+    "assessment_requested": true,
+    "adoption_evidence": "EXISTING_DECISION_AND_ARTIFACT",
+    "decision_step": 2,
+    "control_has_same_relation": "N",
+    "alternative_sources_checked": true,
+    "claimed_effect_scope": "REMOTE_INCREMENT",
+    "gain_refs": {
+      "entry_id": "ENTRY_AT03_OK",
+      "output_relation_id": "OUTPUT_RELATION_AT03_OK",
+      "artifact_ref": "SYNTHETIC:V5_ACTUAL_SERIES#image_2",
+      "judgment_ref": "SYNTHETIC:STIPULATED_SCORES_NOT_REAL_RATINGS#AT03_OK_V5-Q2"
+    },
+    "decision_record_ref": "SYNTHETIC:DECISION_AT03_OK",
+    "adoption_records": [
+      {
+        "entry_id": "ENTRY_AT03_OK",
+        "output_relation_id": "OUTPUT_RELATION_AT03_OK",
+        "artifact_ref": "SYNTHETIC:V5_ACTUAL_SERIES#image_2",
+        "judgment_ref": "SYNTHETIC:STIPULATED_SCORES_NOT_REAL_RATINGS#AT03_OK_V5-Q2",
+        "record_ref": "SYNTHETIC:DECISION_AT03_OK#relation_link",
+        "retrieval_receipt_ref": "SYNTHETIC:RECEIPT_v1",
+        "source_content_ref": "SYNTHETIC:RECEIPT_v1#ENTRY_AT03_OK",
+        "adoption_type": "EXISTING_DECISION_AND_ARTIFACT",
+        "decision_step": 2,
+        "coordinator_review_status": "CONFIRMED",
+        "basis": "合成协调记录只绑定此条目、关系、所列材料位置及封存判断；不提高材料证据阶段。"
+      }
+    ]
+  },
+  "claim": {
+    "product_fact_claim_made": false,
+    "source_truth": "UNKNOWN",
+    "based_only_on_knowledge_inference": false
+  },
+  "run_pair_id": "SYNTHETIC:PAIR_AT03_OK",
+  "preregistration": {
+    "preregistration_ref": "SYNTHETIC:RC22_PREREG#SYNTHETIC:PAIR_AT03_OK",
+    "experiment_manifest_ref": "SYNTHETIC:MANIFEST_v1",
+    "run_pair_id": "SYNTHETIC:PAIR_AT03_OK",
+    "contrast_id": "REMOTE_INCREMENT",
+    "domain": "V5",
+    "frozen_step": 0,
+    "analysis": {
+      "primary_quality_axis": {
+        "axis_id": "V5-Q2",
+        "evidence_stage": "ACTUAL"
+      },
+      "necessary_quality_axes": [],
+      "necessary_axes_rule": "PRIMARY_ALWAYS_INCLUDED"
+    },
+    "evidence_status": "SYNTHETIC_FROZEN_SUPPLEMENT_NOT_HISTORICAL_OR_REAL_PREREGISTRATION"
+  }
+}

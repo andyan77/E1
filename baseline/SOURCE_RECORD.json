@@ -1,0 +1,22 @@
+{
+  "source_type": "USER_PROVIDED_DRIVE_FILE",
+  "source_file_id": "1lehNbqZiQlqvy7Olh73DUlgcZGoxTDc6",
+  "source_url_at_intake": "[access-controlled archive locator]",
+  "source_title_at_intake": "E1_RC2.7_完整交付.zip",
+  "source_modified_at_intake": "2026-12-02T19:47:34.128Z",
+  "source_size_bytes": 19284519,
+  "source_sha256": "25459b17988c3b3faeb8b4a08b5119dff87c3a452fed6446a06849713ea93fde",
+  "captured_at": "2026-12-02T21:15:35.548180+00:00",
+  "calibration_zip_sha256": "822e5bf328bd8efedf005ea5669f47a150bba0ecbe5533db6d4a1885ed2392de",
+  "baseline_role": "RC2.7原始完整交付；后续发布始终从此基线承接",
+  "intake_checks": [
+    "本地原包SHA256与Drive元数据相同",
+    "本地原包大小与Drive元数据相同"
+  ],
+  "source_professional_rubric_version": "E1_RC2",
+  "source_domain_effectiveness": {
+    "V1": "NOT_VERIFIED",
+    "V2": "NOT_VERIFIED",
+    "V5": "NOT_VERIFIED"
+  }
+}

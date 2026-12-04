@@ -1,0 +1,25 @@
+{
+  "operation": "professional_record",
+  "input": {
+    "scope": "PAIR",
+    "material_ids": ["SYN-A", "SYN-B"],
+    "task_id": "SYN-TASK-1",
+    "condition_id": "K1",
+    "decision_kind": "DIRECTIONAL",
+    "preference": "SYN-B",
+    "grade_a": 3,
+    "grade_b": 3,
+    "reason_class": "VALUE_PRIORITY",
+    "decisive_relation": {
+      "position": "第 2、3 页的前后关系",
+      "operation": "让同一形态在邻页直接对照",
+      "benefit": "减少在全册中回找",
+      "task_connection": "读者需要在短时观看中找到形态对应"
+    },
+    "benefit": "直接比较两处形态",
+    "soft_cost": "牺牲一处全幅停顿",
+    "tradeoff_reason": "该次专业判断重视直接比较",
+    "reversal_condition": "全幅停留优先时改选 SYN-A",
+    "is_synthetic": true
+  }
+}

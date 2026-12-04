@@ -1,0 +1,17 @@
+{
+  "decision_id": "D028",
+  "authority": "USER",
+  "confirmed_in": "本会话用户确认“同意你的建议，给新指挥中枢输出执行交接”",
+  "effective_after": "W3正式闭环验收",
+  "decision": "核心研发与专业验收由GPT 6 Pro承担；Claude Code模块实现与渐进集成；Codex独立工程验证、实跑与交付；不重复已验收研发。",
+  "handoff": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/EXECUTION_HANDOFF.md",
+  "affected_tasks": [
+    "W3",
+    "W4",
+    "M1",
+    "R1"
+  ],
+  "semantic_change": false,
+  "gates_changed": false,
+  "commander_change": "PENDING_USER_DESIGNATION_IN_NEW_SESSION"
+}

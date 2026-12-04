@@ -1,0 +1,30 @@
+{
+  "submission_id": "C2_CODEX_ENGINEER_001",
+  "archive_url": "[access-controlled archive locator]",
+  "archive_sha256": "b38e94c72ff5fe10ca735b3aeeb7b348f7c074a3f1eb945e125e21a2506d695b",
+  "archive_bytes": 3808966,
+  "receipt_url": "[access-controlled archive locator]",
+  "receipt_sha256": "4923f2428365c94e32eb7d16975a107593237af076aec03103401f703f05a340",
+  "original_manifest": "deliveries/C2/C2_CODEX_ENGINEER_001/delivery_manifest.json",
+  "original_member_count": 128,
+  "retained_member_count": 126,
+  "externally_archived_members": [
+    {
+      "path": "deliveries/C2/C2_CODEX_ENGINEER_001/evidence/rc27-clean.tgz",
+      "sha256": "bb920c2ee0bff5d3c6f1a564fba6058af353b15f3e9e17b9aaa566634097806b",
+      "bytes": 1811941
+    },
+    {
+      "path": "deliveries/C2/C2_CODEX_ENGINEER_001/evidence/rc27-first.tgz",
+      "sha256": "f42d0d853c5baa70ef4b21d90e73f7deff6b53cbe6349660a3727f2ed4c07f50",
+      "bytes": 1802046
+    }
+  ],
+  "frozen_master_input": {
+    "url": "[access-controlled archive locator]",
+    "sha256": "f9717079e04438a646918e62658995c946277b197998213e45c3d20218a974e7",
+    "bytes": 61681657,
+    "state_revision": 11
+  },
+  "restore": "下载原始C2 ZIP并核对SHA-256。独立目录解包，以原交付清单（相对ZIP根）核验全部128个成员。两份WSL原始tgz保存在原始C2 ZIP，可按原路径恢复到单独工作目录。C2 prepare_inputs.py 需原修订11 ZIP；使用固定输入副本及D017 R_001原包，不用最新Revision12代替。"
+}

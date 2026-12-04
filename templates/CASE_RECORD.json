@@ -1,0 +1,63 @@
+{
+  "template_status": "TEMPLATE",
+  "case_id": "填写案例ID",
+  "family_id": "填写原始作品题族ID",
+  "partition": "DEV",
+  "domain": "V5",
+  "semantic_version": "0.2.0",
+  "task": {
+    "objective": "",
+    "audience": "",
+    "medium": "",
+    "hard_constraints": [],
+    "value_priorities": [],
+    "task_source_type": null
+  },
+  "materials": [
+    {
+      "material_id": null,
+      "version": null,
+      "path": null,
+      "sha256": null,
+      "source_type": null,
+      "source_url": null
+    }
+  ],
+  "evidence_stage": null,
+  "comparison": {
+    "fixed_conditions": [],
+    "changed_relation": "",
+    "variant_refs": []
+  },
+  "expert_reading": {
+    "decisive_relation": "",
+    "evidence_positions": [],
+    "alternative": "",
+    "conditions": ""
+  },
+  "judgment": {
+    "preference": "UNDETERMINED",
+    "grade_a": null,
+    "grade_b": null,
+    "benefit": "",
+    "soft_cost": "",
+    "tradeoff_reason": "",
+    "reversal_condition": ""
+  },
+  "diagnosis": {
+    "intervention_target": null,
+    "competing_hypotheses": [],
+    "prediction": "",
+    "intervention_ref": null,
+    "observed_result": null,
+    "transfer_refs": []
+  },
+  "source_refs": [],
+  "task_id": null,
+  "field_notes": {
+    "materials": "逐条填写实际材料；source_type为ORIGINAL_WORK或EVALUATION_VARIANT；variant_refs引用material_id。",
+    "task_source_type": "SOURCE_COMMISSION表示有来源的真实委托；EVALUATION_DEFINED表示本轮评测设定。",
+    "evidence_stage": "按实际材料填写TEXT、PROTOTYPE或ACTUAL。",
+    "coordinator_only": "expert_reading、参考judgment、diagnosis预测、处理组别与来源映射由协调包承载；评审答卷以空判断字段派发。"
+  }
+}

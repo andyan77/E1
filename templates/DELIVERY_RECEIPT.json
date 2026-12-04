@@ -1,0 +1,27 @@
+{
+  "template_status": "TEMPLATE",
+  "task_id": null,
+  "submission_id": null,
+  "base_revision": 11,
+  "semantic_version": "0.2.0",
+  "role": null,
+  "runtime_model": null,
+  "session_label": null,
+  "reviewer_type": null,
+  "reference_source_type": null,
+  "materials_read": [],
+  "deliverables": [],
+  "evidence_refs": [],
+  "completed": "填写本次实际完成内容",
+  "checks": [],
+  "disagreements": [],
+  "next_action": "填写可直接执行的下一动作",
+  "status": "SUBMITTED",
+  "submitted_at": null,
+  "field_notes": {
+    "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
+    "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
+    "runtime_model": "填写实际执行窗口的模型名称及来源；工程工具另列于checks。",
+    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。"
+  }
+}

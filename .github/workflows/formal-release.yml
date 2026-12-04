@@ -1,0 +1,52 @@
+name: E1 Formal Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Formal version tag assigned by CTRL-E1-003
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  authorize:
+    name: G5 Formal Release Authorization
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify CTRL authorization, acceptance and exact-commit CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          E1_RELEASE_TAG: ${{ inputs.tag }}
+          E1_CONTROLLER_AUTHORIZATION: ${{ vars.E1_CONTROLLER_AUTHORIZATION }}
+          E1_CONTROLLER_AUTHORIZATION_SHA256: ${{ vars.E1_CONTROLLER_AUTHORIZATION_SHA256 }}
+        run: python3 -B infra/release_gate.py
+
+  publish:
+    name: Publish authorized formal version
+    needs: authorize
+    if: needs.authorize.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Recheck authorization immediately before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          E1_RELEASE_TAG: ${{ inputs.tag }}
+          E1_CONTROLLER_AUTHORIZATION: ${{ vars.E1_CONTROLLER_AUTHORIZATION }}
+          E1_CONTROLLER_AUTHORIZATION_SHA256: ${{ vars.E1_CONTROLLER_AUTHORIZATION_SHA256 }}
+        run: |
+          python3 -B infra/release_gate.py
+          gh release create "$E1_RELEASE_TAG" --target "$GITHUB_SHA" --title "$E1_RELEASE_TAG" --generate-notes

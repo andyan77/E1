@@ -1,0 +1,52 @@
+{
+  "decision_id": "D017",
+  "authority": "CTRL-E1-001",
+  "task_id": "W2",
+  "status": "ACCEPTED",
+  "base_revision": 10,
+  "accepted_in_revision": 11,
+  "accepted_at": "2026-12-03T11:57:41.223975+00:00",
+  "accepted_submission": "W2_WEB_AUTHOR_02_R_001 + W2_WEB_AUTHOR_02_R_002",
+  "reviewer_submission_id": "W2_WEB_REVIEWER_FINAL_D016_001",
+  "reviewer_type": "MODEL",
+  "independent_reviewer_count": 1,
+  "source_recommendation": "ACCEPTED",
+  "closed_finding_id": "W2R-R7-F03-01",
+  "remaining_required_revisions": [],
+  "accepted_scope": {
+    "R1_R7": "ACCEPTED",
+    "24_behavior_vectors": "DESIGN_ACCEPTED",
+    "35_directional_input_subcases": "DESIGN_ACCEPTED",
+    "DX_F03_DX_F10": "DESIGN_ACCEPTED"
+  },
+  "versions": {
+    "semantic_previous": "0.1.0",
+    "semantic_current": "0.2.0",
+    "extension_previous": "E1_RC3_EXTENSION_DRAFT_0.1",
+    "extension_current": "E1_RC3_EXTENSION_1.0.1",
+    "semantic_addendum": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+    "professional_rubric": "E1_RC2",
+    "release_id": "E1_RC3_BOOTSTRAP_0.1.0"
+  },
+  "version_rationale": "A01–A09细化语义及D016最终局部修订构成正式增补，采用项目语义0.2.0；原标尺及0–3/U/NA、D轴与原收益/代价算法不变。历史0.1.0材料按原字节、原版本保存，以显式只读适配连接新视图。",
+  "frozen_spec_index": "deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json",
+  "verification": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_verification.json",
+  "reviewer_confirmation": {
+    "file": "CTRL-E1-001_W2_FINAL_CONFIRMATION.zip",
+    "sha256": "03a54db884067e9cc539a11a298e0d7ab48df8a41fa6ea8e6a133210c5e486ed",
+    "bytes": 84987,
+    "manifest_members": 8,
+    "archive_path": "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/CTRL-E1-001_W2_FINAL_CONFIRMATION.zip",
+    "record": "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_confirmation.json",
+    "receipt": "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_receipt.json"
+  },
+  "C2_handoff": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
+  "next_action": "窗口03执行C2；W3等待C2验收。",
+  "execution_boundaries": {
+    "professional_protocol": "ACCEPTED",
+    "C2": "NOT_RUN",
+    "W3": "NOT_RUN",
+    "W4": "NOT_RUN",
+    "R1_real_effectiveness": "NOT_VERIFIED"
+  }
+}

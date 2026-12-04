@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-X",
+    "utf8",
+    "-B",
+    "/tmp/ctrl-e1-c2.l3G7XMaS/clean-baseline/校准材料/验收/verify_rc27.py",
+    "--output-dir",
+    "/tmp/ctrl-e1-c2.l3G7XMaS/clean-recheck/results"
+  ],
+  "cwd": "/tmp/ctrl-e1-c2.l3G7XMaS/clean-baseline/校准材料",
+  "exit_code": 0,
+  "official_receipt": "PASS",
+  "official_error": null,
+  "first_failed_child": null,
+  "scoring_error": null,
+  "official_checks": 29997,
+  "failed_official_checks": 0,
+  "package_files_verified": 11695,
+  "effective_assertions": 429,
+  "original_match_count": 421,
+  "explicit_corrections": 8,
+  "affected_cases": 4,
+  "correction_set_exact": true,
+  "original_files_preserved": 8886,
+  "status": "PASS"
+}

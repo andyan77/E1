@@ -1,0 +1,670 @@
+{
+  "project_id": "E1_RC3",
+  "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
+  "state_revision": 24,
+  "semantic_version": "0.2.0",
+  "professional_rubric_version": "E1_RC2",
+  "extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+  "repository_url": "[access-controlled archive locator]",
+  "command_document_url": "[access-controlled archive locator]",
+  "collaboration_folder_url": "[access-controlled archive locator]",
+  "commander_session": "CTRL-E1-003：用户正式指定接任CTRL-E1-002的指挥会话",
+  "current_phase": "W3_TARGETED_REVISION_AND_HISTORICAL_RECOMPUTATION",
+  "baseline": {
+    "path": "baseline/E1_RC2.7_完整交付.zip",
+    "sha256": "25459b17988c3b3faeb8b4a08b5119dff87c3a452fed6446a06849713ea93fde",
+    "calibration_zip_member": "E1_图谱集成校准材料_RC2.7.zip",
+    "calibration_zip_sha256": "822e5bf328bd8efedf005ea5669f47a150bba0ecbe5533db6d4a1885ed2392de"
+  },
+  "tasks": [
+    {
+      "task_id": "P0",
+      "owner_role": "COMMAND",
+      "status": "ACCEPTED",
+      "depends_on": [],
+      "accepted_submission": "deliveries/P0/P0_COMMAND_001/receipt.json",
+      "next_action": "已接收建仓交付；按固定入口发布并回读。"
+    },
+    {
+      "task_id": "W1",
+      "owner_role": "WEB_AUTHOR",
+      "status": "ACCEPTED",
+      "depends_on": [
+        "P0"
+      ],
+      "accepted_submission": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/receipt.json",
+      "next_action": "12/12开发题族已验收；W2使用全量覆盖索引、专业精读与C1接口建议。"
+    },
+    {
+      "task_id": "C1",
+      "owner_role": "CODEX_ENGINEER",
+      "status": "ACCEPTED",
+      "depends_on": [
+        "P0"
+      ],
+      "accepted_submission": "deliveries/C1/C1_CODEX_ENGINEER_003/receipt.json",
+      "next_action": "C1已验收；C2以D017冻结规格及C1基线执行。"
+    },
+    {
+      "task_id": "W2",
+      "owner_role": "WEB_AUTHOR",
+      "status": "ACCEPTED",
+      "depends_on": [
+        "W1"
+      ],
+      "accepted_submission": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/DELIVERY_RECEIPT.json",
+      "next_action": "W2专业协议已正式冻结；C2执行D017。"
+    },
+    {
+      "task_id": "C2",
+      "owner_role": "CODEX_ENGINEER",
+      "status": "ACCEPTED",
+      "depends_on": [
+        "C1",
+        "W2"
+      ],
+      "accepted_submission": "deliveries/C2/C2_CODEX_ENGINEER_001/receipt.json",
+      "next_action": "D018工程验收通过；W3按C2实现组织封存盲评。原生Windows上游移植待办保留，完整继承验收采用WSL。"
+    },
+    {
+      "task_id": "W3",
+      "owner_role": "COMMAND",
+      "status": "REVISION",
+      "depends_on": [
+        "C2"
+      ],
+      "accepted_submission": null,
+      "next_action": "D031原184条专业裁决冻结、Codex阶段一ACCEPTED；W3定向修订。Codex按原门槛完成历史终算，并准备32条固定补证候选（05/06为19/13）；修订实际材料、参照和匿名包经中枢冻结后才派发。保留旧失败，不启动W4。"
+    },
+    {
+      "task_id": "W4",
+      "owner_role": "WEB_AUTHOR",
+      "status": "QUEUED",
+      "depends_on": [
+        "W3"
+      ],
+      "accepted_submission": null,
+      "next_action": "对重复问题实施6组诊断干预，使用8个全新题族做迁移验证。"
+    },
+    {
+      "task_id": "M1",
+      "owner_role": "WEB_AUTHOR",
+      "status": "QUEUED",
+      "depends_on": [
+        "W4"
+      ],
+      "accepted_submission": null,
+      "next_action": "把已验证方法迁移至V2和V1，分别补齐专业材料、适用轴覆盖与封存难例。"
+    },
+    {
+      "task_id": "R1",
+      "owner_role": "COMMAND",
+      "status": "QUEUED",
+      "depends_on": [
+        "M1"
+      ],
+      "accepted_submission": null,
+      "next_action": "组织实际图谱接入对照，整合工程与专业证据，执行干净解包验收并发布RC3。"
+    }
+  ],
+  "next_tasks": [
+    "W3"
+  ],
+  "decisions": [
+    {
+      "decision_id": "D001",
+      "authority": "USER",
+      "decision": "当前线程为指挥中枢；指定Drive链接为协作仓库载体；建立具体实施计划与Web端交付验收；支持跨窗口接续；全项目采用直接表达并保持语义一致。",
+      "source": "本线程用户建仓指令，2026-12-02",
+      "affected_tasks": [
+        "P0",
+        "W1",
+        "C1",
+        "W2",
+        "C2",
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D002",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "固定原Drive文件ID发布主ZIP；包内保存RC2.7原始完整交付；增加原生Google Docs指挥入口和协作工作区。",
+      "reason": "兼顾Web读取、工程完整文件与固定链接接续。",
+      "affected_tasks": [
+        "P0",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D003",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "首轮V5同素材编辑取舍，随后迁移V2与V1。",
+      "reason": "同素材条件使顺序、并置、删减、替换及代价判断可直接比较。",
+      "affected_tasks": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "M1"
+      ]
+    },
+    {
+      "decision_id": "D004",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "作品质量、评委能力、图谱效力分别验收；0–3档级与同档优劣并行记录；收益与代价分别保存。",
+      "reason": "承接现有标尺并覆盖同档优秀比较。",
+      "affected_tasks": [
+        "W2",
+        "C2",
+        "W3",
+        "W4",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D005",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "03_STATE.json为正式进度唯一来源；工作窗口提交带基础修订的回执，指挥中枢验收并发布。",
+      "reason": "支持并行工作与确定性接续。",
+      "affected_tasks": [
+        "P0",
+        "W1",
+        "C1",
+        "W2",
+        "C2",
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D006",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "实施计划中的样本与门槛作为本轮试点验收配置，揭盲前登记；原RC2校准、RC3难例、接入试验分别记录分母。",
+      "reason": "评价对象、适用范围与证据保持一致。",
+      "affected_tasks": [
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D007",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "C1_CODEX_ENGINEER_003 ACCEPTED；采纳基线实跑证据及接口建议为W2输入，保留原回执和原始失败记录；W2冻结专业规格后启动C2。",
+      "source": "deliveries/C1/C1_CODEX_ENGINEER_003/acceptance.json",
+      "affected_tasks": [
+        "C1",
+        "W2",
+        "C2"
+      ]
+    },
+    {
+      "decision_id": "D008",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W1_WEB_AUTHOR_02_BATCH01_001 ACCEPTED（首批4/12开发题族）；W1保持WORKING；窗口02继续F05–F08，随后F09–F12，W2等待全量W1验收。",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001_ACCEPTANCE.json",
+      "affected_tasks": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "decision_id": "D009",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W1_WEB_AUTHOR_02_BATCH02_001 ACCEPTED（第二批4族，累计8/12）；W1保持WORKING，窗口02继续F09–F12并提交12族覆盖索引，W2等待W1全量验收。",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ACCEPTANCE.json",
+      "affected_tasks": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "decision_id": "D010",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "修订4主仓采用已验证外部完整包＋本地阅读子集：F05–F08全部原始字节保存在既有Drive提交ZIP，主仓保存回执、验收、原交付清单、精读与案例记录；按需恢复原件，不改专业材料与语义。",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ARCHIVE_REFERENCE.json",
+      "affected_tasks": [
+        "W1",
+        "W2",
+        "C2",
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D011",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W1_WEB_AUTHOR_02_BATCH03_001 ACCEPTED；W1全量12/12 ACCEPTED，W2 READY；窗口02先研发协议及裁决，04独立审查，C2等待W2验收。第三批延续D010外部完整原包与主仓阅读子集。",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+      "affected_tasks": [
+        "W1",
+        "W2",
+        "C2",
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D012",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "W2_WEB_AUTHOR_02_001 作者交付核验通过；W2保持SUBMITTED，窗口04可启动A独立初判。原答及回执封存后才派B。候选扩展规格和语义增补待最终验收；C2保持QUEUED。沿D010归档方式保存原始A/B及协调阅读子集。",
+      "source": "deliveries/W2/W2_WEB_AUTHOR_02_001/commander_intake.json",
+      "affected_tasks": [
+        "W2",
+        "C2"
+      ]
+    },
+    {
+      "decision_id": "D013",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "W2-A窗口04原始答卷及回执已完成身份、摘要、覆盖、接触范围与模板绑定核验；40单作、31成对、12族采用、18条件记录原字节封存。B阶段可派发同一窗口04。W2保持SUBMITTED，C2保持QUEUED，正式语义与规格版本保持不变。",
+      "source": "deliveries/W2/W2_WEB_REVIEWER_04_A_001/commander_phase_a_seal.json",
+      "affected_tasks": [
+        "W2",
+        "C2"
+      ]
+    },
+    {
+      "decision_id": "D014",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "接受04审查成果及R1–R7定向修订意见；保留原W1、W2框架、D013封存A原答及B原审查；W2未最终验收，C2仍QUEUED。 窗口02执行W2定向修订（D014）：R1–R7、全部12项REVISION行为向量（含V04、V18）、DX-F03与DX-F10诊断设计。以原候选v1与04原审查为基础，提交修订稿、语义与接口同步、修订对照和回执；04同窗口定向复核，01最终验收后才释放C2。A原答和B审查原件保持不变。",
+      "source": "deliveries/W2/W2_WEB_REVIEWER_04_B_001/commander_decision.json",
+      "affected_tasks": [
+        "W2",
+        "C2",
+        "W4",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D015",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "W2-R作者定向修订交付核验通过，173份保护来源与实际原包/主仓逐字节一致，31项交付检查通过，7组修订、12指定向量、35输入子例及2诊断计划齐备。派04定向复核。正式W2保持REVISION、正式语义与扩展版本不变，C2保持QUEUED。",
+      "source": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/commander_intake.json",
+      "affected_tasks": [
+        "W2",
+        "C2"
+      ]
+    },
+    {
+      "decision_id": "D016",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W2-R定向复核接收：R1–R6、12指定行为向量及35子例、DX-F10通过专业/设计审查；仅DX-F03原预测三态判定句及镜像需局部修订。按04确切建议修订并定向确认，已接收项不重开；W2 REVISION，C2 QUEUED，正式版本不变。",
+      "source": "deliveries/W2/W2_WEB_REVIEWER_04_R_001/commander_decision.json",
+      "affected_tasks": [
+        "W2",
+        "C2",
+        "W4"
+      ]
+    },
+    {
+      "decision_id": "D017",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W2专业协议最终ACCEPTED；DX-F03局部修订闭环，冻结E1_RC3_EXTENSION_1.0.1及E1_RC3_SEMANTIC_ADDENDUM_1.0.1；语义版本0.2.0（原标尺与算法保留）；C2 READY，其他依赖不变。",
+      "source": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_acceptance.json",
+      "affected_tasks": [
+        "W2",
+        "C2",
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D018",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "C2工程ACCEPTED；提交128成员及回执一致；中枢独立复跑24向量/35子例、11预算/10控制；两份提交WSL完整回归各29997检查零失败、429有效断言、各2312输出摘要一致。中枢额外Linux回归受原脚本60秒超时退出2，未通过且记录原始失败；完整继承验收依据WSL。Windows原生RC2.7已知兼容待办保留。语义及规格不变；W3 READY。",
+      "source": "deliveries/C2/C2_CODEX_ENGINEER_001/acceptance.json",
+      "affected_tasks": [
+        "C2",
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D019",
+      "authority": "USER_AUTHORIZATION",
+      "decision": "用户指定CTRL-E1-002接任CTRL-E1-001；保留原决定与回执。已实跑Revision 12接续校验；用户确认窗口04执行既有W3任务，工作区未见W3提交，登记W3 WORKING。W3原基础Revision 12/D018及范围不变；D018仍为最后验收决定。",
+      "source": "deliveries/COMMAND/CTRL-E1-002_HANDOFF_001/handoff_record.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D020",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W3窗口04材料与MODEL参考ACCEPTED并正式冻结（原Revision12/D018不变）；24族/92原型/128页/92输入，631清单与35封存绑定、17项中枢核验通过；W3整体仍WORKING，03匿名编排READY，独立评委能力未验证。",
+      "source": "deliveries/W3/W3_MATERIAL_AUTHOR_04_001/commander_acceptance.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D021",
+      "authority": "COMMAND_ACCEPTANCE",
+      "decision": "W3匿名编排工程ACCEPTED；十包原字节恢复、136项对照、128页图版、5隔离反例与C2配置实跑通过。原复验路径错误通过临时副本兼容解决，正式原包不改。批准05/06各自首轮，原答封存后逐轮派发；W3整体WORKING，评审NOT_RUN。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/commander_acceptance.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D022",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "用户报告两份首轮ZIP下载不可用；按原始字节拆分为05五片/06四片，实际校验原ZIP及重拼摘要，9个分片与2个有效清单上传并回读摘要一致，恢复入口分别独立。D021验收及原派发基础不变，W3整体WORKING，评审仍NOT_RUN。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/initial_transport_D022.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D023",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "W3首轮05/06各24题原答和回执完成实际摘要、题号、材料版本、单作与证据位置核验并原字节封存；主体类型映射及各1个条件裁决只读格式投影通过C2专业记录接口；05观看顺序偏差保留。未揭盲、未判定专业能力。各自下一轮20题原始匿名ZIP已恢复并分片上传回读一致，批准分别在新上下文执行。W3 WORKING，其余依赖不变。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/initial_review_seal_D023.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D024",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "D024两位评审第二轮各20题原答及回执已原字节封存；结构与证据绑定核验通过，但均自报在既有会话内继续，不符合每轮新上下文。原答不计入正式独立对照；05/06由用户分别新建独立会话，仅领取D023原20题包和有效恢复清单重新独立评审。首轮24题不重做，参考不揭盲；本轮隔离合格并封存后才派发下一轮。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_review_seal_D024.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D025",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "D025第二轮重评05/06各20题接收核验及原字节封存，按自报过程隔离接收，非平台认证。D024不合格尝试保留但不计数；每人有效44/92。分别新建独立会话，仅领取D025对应下一轮20题包；先封存本轮再派发，未揭盲。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_retry_seal_D025.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D026",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "D026第三轮05/06各20题接收核验及原字节封存，按自报过程隔离接收，非平台认证。05主评19题及独立子评审1题单独登记，归属偏差留待最终分项复核，不将其自动计为主评审表现。每条评审序列收到64/92输入。分别新建独立会话，仅领取D026对应下一轮20题包；先封存本轮再派发，未揭盲。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round3_review_seal_D026.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D027",
+      "authority": "COMMAND_IMPLEMENTATION",
+      "decision": "D027第四轮05/06各20题原答及回执完成技术核验、原字节封存；自报过程隔离接收，非平台认证，05两处阅读顺序问题及任务内压缩/中断保留；第三轮05子评审1题归属例外保留。每条序列收到84/92。分别新建独立会话仅领取各自D027最后8题包，先封存全部原答，再统一揭盲复核。D028新分工W3闭环后生效。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round4_review_seal_D027.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D028",
+      "authority": "USER",
+      "decision": "用户同意W3闭环后GPT 6 Pro承担核心专业研发及专业验收；Claude Code承担模块实现与渐进式集成，Codex独立工程验证与实跑及完整交付。保持原专业语义、任务依赖和验收门槛，不重复研发。输出新中枢接续交接；接任身份待用户指定。",
+      "source": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json",
+      "affected_tasks": [
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D029",
+      "authority": "USER",
+      "decision": "用户指定CTRL-E1-003正式接任CTRL-E1-002，基于Revision 21／D028继承历史决定及成果，接续D027最后一轮盲评。",
+      "source": "deliveries/COMMAND/CTRL-E1-003_HANDOFF_001/handoff_record.json",
+      "affected_tasks": [
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ]
+    },
+    {
+      "decision_id": "D030",
+      "authority": "COMMAND",
+      "decision": "最后一轮原字节封存，两条序列各92份输入。完成冻结参考揭盲与工程分项核验，进入专业复核。",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_unblinding_checkpoint_D030.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    },
+    {
+      "decision_id": "D031",
+      "authority": "COMMAND",
+      "decision": "W3-CODEX-01阶段一验收；W3-PRO-01原184条专业裁决冻结；W3进入REVISION。批准32条固定范围定向修订，旧184条独立终算且历史失败保留。修订材料、参照及净化包须中枢盲评前另行冻结。W4未启动。",
+      "source": "deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "affected_tasks": [
+        "W3"
+      ]
+    }
+  ],
+  "evidence_results": [
+    {
+      "object": "BASELINE_INTAKE",
+      "result": "MATCHED",
+      "source": "baseline/SOURCE_RECORD.json",
+      "scope": "原始ZIP字节与Drive元数据"
+    },
+    {
+      "object": "RC3_PROFESSIONAL_EVALUATION",
+      "result": "PROTOCOL_ACCEPTED",
+      "scope": "W1开发材料和W2专业协议已接收；C2工程实跑、W3评委能力及R1真实效力分别等待验证。",
+      "source": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_acceptance.json"
+    },
+    {
+      "object": "BOOTSTRAP_HANDOFF",
+      "result": "PASS",
+      "source": "deliveries/P0/P0_COMMAND_001/handoff_review.json",
+      "scope": "新上下文接续审查及五项修订复核",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "RC27_SYNTHETIC_BASELINE_REPLAY",
+      "result": "PASS",
+      "source": "deliveries/C1/C1_CODEX_ENGINEER_003/evidence/current/wsl/results/final_verification.json",
+      "scope": "冻结合成完整公开入口；WSL退出0，29,997次检查零失败；当前有效断言429/429。"
+    },
+    {
+      "object": "C1_ACCEPTANCE",
+      "result": "ACCEPTED",
+      "source": "deliveries/C1/C1_CODEX_ENGINEER_003/acceptance.json",
+      "scope": "工程基线、证据完整性及接口建议；W2专业规格待验收。"
+    },
+    {
+      "object": "REAL_DOMAIN_EFFECTIVENESS",
+      "result": "NOT_VERIFIED",
+      "source": "deliveries/C1/C1_CODEX_ENGINEER_003/acceptance.json",
+      "scope": "V1/V2/V5真实图谱接入效力；R1验证。"
+    },
+    {
+      "object": "W1_BATCH01_DEVELOPMENT_ACCEPTANCE",
+      "result": "ACCEPTED",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001_ACCEPTANCE.json",
+      "scope": "4/12 DEV题族；13张原作数字图，14个编辑原型，10组作者成对裁决；开发非盲MODEL审查。",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "W1_BATCH02_DEVELOPMENT_ACCEPTANCE",
+      "result": "ACCEPTED",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ACCEPTANCE.json",
+      "scope": "F05–F08共4个DEV题族；12个编辑原型、9组作者成对裁决、43页图版，40项交付检查复跑通过。累计8/12。",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "W1_ALL12_DEVELOPMENT_ACCEPTANCE",
+      "result": "ACCEPTED",
+      "source": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+      "scope": "12个DEV题族、40个实际编辑原型、31组成对MODEL裁决；21对3/3，1对未决；93项交付检查独立复跑通过。",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "W2_AUTHOR_DELIVERY_INTAKE",
+      "result": "PASS",
+      "source": "deliveries/W2/W2_WEB_AUTHOR_02_001/commander_intake.json",
+      "scope": "21项交付检查独立复跑；A/B材料与来源绑定；待04独立专业审查；非W2正式专业验收。"
+    },
+    {
+      "object": "W2_A_INITIAL_JUDGMENT_SEAL",
+      "result": "SEALED",
+      "source": "deliveries/W2/W2_WEB_REVIEWER_04_A_001/commander_phase_a_seal.json",
+      "scope": "40单作、31成对、12族采用、18条件；MODEL分工评审；7项分歧及4项未决原样保留。B阶段审查专业判断和规格。",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "W2_B_INDEPENDENT_PROTOCOL_REVIEW",
+      "result": "PASS_INTAKE_REVISION_REQUIRED",
+      "source": "deliveries/W2/W2_WEB_REVIEWER_04_B_001/commander_decision.json",
+      "scope": "101项对照；30发现；31对方向及12族默认建议原样保留；8项档级及1项条件另记；24向量设计12修订；4诊断设计2修订。23项中枢交付核验通过。非正式C2、W4或R1执行。",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "W2_R_TARGETED_REVISION_INTAKE",
+      "result": "PASS_INTAKE_PENDING_TARGETED_REVIEW",
+      "source": "deliveries/W2/W2_WEB_AUTHOR_02_R_001/commander_intake.json",
+      "scope": "来源身份、交付文件、修订覆盖与输入/预期设计核验；不等于04专业复核、C2行为运行、W4实际干预或R1效力验证。"
+    },
+    {
+      "object": "W2_R_INDEPENDENT_TARGETED_REVIEW",
+      "result": "PASS_INTAKE_ONE_LOCAL_REVISION_REQUIRED",
+      "source": "deliveries/W2/W2_WEB_REVIEWER_04_R_001/commander_decision.json",
+      "scope": "R1–R6、12向量、35输入子例、DX-F10设计通过；DX-F03一处语义句，C2/W4未实跑；同一MODEL评审主体",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "W2_FINAL_PROTOCOL_ACCEPTANCE",
+      "result": "ACCEPTED",
+      "source": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_acceptance.json",
+      "scope": "R1–R7、24向量及35指定子例设计、DX-F03/DX-F10诊断设计；最终局部4处及3页PDF文本一致。实际工程、干预、真实图谱效力未执行。",
+      "reviewer_type": "MODEL"
+    },
+    {
+      "object": "C2_ENGINEERING_ACCEPTANCE",
+      "result": "ACCEPTED",
+      "source": "deliveries/C2/C2_CODEX_ENGINEER_001/acceptance.json",
+      "scope": "C2实际工程行为与WSL继承合成回归证据；W3评委能力、W4干预及R1真实图谱效力待验证。"
+    },
+    {
+      "object": "W3_MATERIAL_AND_REFERENCE_ACCEPTANCE",
+      "result": "ACCEPTED_FOR_BLIND_REVIEW",
+      "source": "deliveries/W3/W3_MATERIAL_AUTHOR_04_001/commander_acceptance.json",
+      "scope": "24个新V5题族（20明确、4边界）、92个原型、128页、92输入；MODEL参考已封存；W1登记范围隔离通过；盲评未执行。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_ANONYMIZATION_ENGINEERING_ACCEPTANCE",
+      "result": "ACCEPTED_FOR_BLIND_REVIEW",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/commander_acceptance.json",
+      "scope": "10个独立评审ZIP、136对照、128图版页、5隔离反例、C2配置；实际评委能力未验证。",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_INITIAL_TRANSPORT",
+      "result": "READY_PENDING_REVIEWER_RECOVERY",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/initial_transport_D022.json",
+      "scope": "两原ZIP CRC及本地重拼摘要通过；9个Drive分片、2个有效恢复清单元数据大小/摘要回读一致。评审端尚未实际恢复或执行。"
+    },
+    {
+      "object": "W3_ROUND2_RAW_INTAKE_AND_CONTEXT",
+      "result": "RAW_SEALED_CONTEXT_NONCONFORMING",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_review_seal_D024.json",
+      "scope": "05/06各20题、40单作，原答回执摘要、匿名题号、材料版本和作品证据页码绑定均通过；两份回执明确报告沿用既有会话。仅本轮隔离条件未通过，不判专业能力；既有24题/人封存有效计数保持，后续独立重评保留失败原件。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_ROUND2_RETRY_RAW_INTAKE",
+      "result": "RAW_SEALED_FOR_BLIND_REVIEW",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_retry_seal_D025.json",
+      "scope": "05/06各20题、40单作，原答摘要、题号及证据位置绑定核验；自报隔离接收，非平台认证。05阅读顺序偏差、双方本轮压缩及条件分支差异保留，未揭盲；D024不合格尝试不计数；有效44/92/人。下一轮恢复原包及Drive分片摘要核验通过。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_ROUND3_RAW_INTAKE",
+      "result": "RAW_SEALED_FOR_BLIND_REVIEW",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round3_review_seal_D026.json",
+      "scope": "05/06各20题、40单作，证据坐标277/266、硬约束单元84/84各自核验，C2裁决结构通过。自报过程隔离非平台认证；05主评19题加独立子评审1题分别归属，专业复核待定；第三轮原答封存，下一轮10分片和2清单远端摘要一致。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_ROUND4_RAW_INTAKE",
+      "result": "RAW_SEALED_FOR_BLIND_REVIEW",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round4_review_seal_D027.json",
+      "scope": "05/06各20题、40单作、273/248证据位置、84/84硬约束登记及C2裁决结构；19/27提交清单成员核验。自报主评独立完成，过程隔离非平台认证，阅读顺序与压缩偏差保留。每条序列84/92；未揭盲，非专业验收。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_UNBLINDED_ENGINEERING_CHECKPOINT",
+      "result": "PROFESSIONAL_REVIEW_PENDING",
+      "source": "deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_unblinding_checkpoint_D030.json",
+      "scope": "两序列各92份输入对齐。顺序与包装联合稳定性各18/20；05主评单列为17/20，覆盖91/92。排除D024，历史偏差和原答保留。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    },
+    {
+      "object": "W3_CODEX_STAGE1",
+      "result": "ACCEPTED",
+      "source": "deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "scope": "独立工程阶段一，76清单成员核验，完整工程复跑由Codex实跑；原C2适配失败、历史偏差保留；终算NOT_RUN。"
+    },
+    {
+      "object": "W3_HISTORICAL_PROFESSIONAL_FINDINGS",
+      "result": "FROZEN",
+      "source": "deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "scope": "专业包1157文件恢复，1156清单成员、285组引用摘要、184条原答对应核验；冻结专业裁决不覆盖原答或参照。",
+      "reviewer_type": "MODEL",
+      "reference_source_type": "MODEL"
+    }
+  ],
+  "pending_submissions": [],
+  "resume_rule": "读取最新03_STATE.json，先处理pending_submissions，再按next_tasks继续；评审角色读取派发的独立子包。",
+  "updated_at": "2026-12-04T09:33:41.082095+00:00",
+  "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+  "commander_handoffs": [
+    {
+      "decision_id": "D019",
+      "previous_commander_session": "CTRL-E1-001：用户发出“GPT 6pro WEB端+codex”建仓指令的原指挥会话",
+      "current_commander_session": "CTRL-E1-002：用户正式指定接任CTRL-E1-001的指挥会话",
+      "base_revision": 12,
+      "published_revision": 13,
+      "record": "deliveries/COMMAND/CTRL-E1-002_HANDOFF_001/handoff_record.json"
+    },
+    {
+      "decision_id": "D029",
+      "previous_commander_session": "CTRL-E1-002：用户正式指定接任CTRL-E1-001的指挥会话",
+      "current_commander_session": "CTRL-E1-003：用户正式指定接任CTRL-E1-002的指挥会话",
+      "base_revision": 21,
+      "published_revision": 22,
+      "record": "deliveries/COMMAND/CTRL-E1-003_HANDOFF_001/handoff_record.json"
+    }
+  ],
+  "execution_model": {
+    "decision_id": "D028",
+    "effective_after": "W3_ACCEPTED",
+    "status": "USER_APPROVED_PENDING_W3_CLOSE",
+    "record": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json",
+    "execution_handoff": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/EXECUTION_HANDOFF.md",
+    "proposed_successor": "CTRL-E1-003",
+    "actual_successor": "CTRL-E1-003"
+  }
+}

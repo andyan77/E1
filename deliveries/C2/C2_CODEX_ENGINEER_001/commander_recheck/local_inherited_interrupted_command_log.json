@@ -1,0 +1,23 @@
+{
+  "commands": [
+    {
+      "name": "01_rc27_new_acceptance",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "/mnt/data/c2_fresh/baseline/校准材料/归因与异常/run_rc27_acceptance.py",
+        "--phase",
+        "both",
+        "--output-dir",
+        "/mnt/data/c2_fresh/inherited/results/rc27_new"
+      ],
+      "cwd": "/mnt/data/c2_fresh/baseline/校准材料",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "commands/01_rc27_new_acceptance.stdout.txt",
+      "stderr": "commands/01_rc27_new_acceptance.stderr.txt",
+      "stdout_sha256": "c339d98e148af47074af1bf841f459ac9f2efe62cc93929a544587314c3c0312",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,921 @@
+{
+  "document_status": "W2_R_DIRECTED_CONTRACT_CANDIDATE",
+  "task_id": "W2",
+  "base_revision": 8,
+  "basis": {
+    "decision_id": "D014",
+    "semantic_version": "0.1.0",
+    "professional_rubric_version": "E1_RC2",
+    "extension_spec_version": "E1_RC3_EXTENSION_DRAFT_0.1",
+    "master_zip_sha256": "71092ac5744e39d2f3bb3489db09785be296349c41eb7f3955eeab28c8e9337c",
+    "original_W2_decision": "D012",
+    "sealed_A_decision": "D013"
+  },
+  "candidate_version": "E1_RC3_EXTENSION_1.0.1",
+  "candidate_status": "PROPOSED_FOR_TARGETED_REVIEW",
+  "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+  "semantic_addendum_status": "PROPOSED",
+  "source_bundle": {
+    "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+    "archive_url": "[access-controlled archive locator]",
+    "archive_sha256": "1db2727998f0aef3f14b7acf986ece6c18b1019be3e348b87a8f4bb3d189c684",
+    "path_convention": "path均相对于相应已验收bundle根；pointer为RFC 6901 JSON Pointer。"
+  },
+  "principle": "在现有CASE_RECORD的comparison、expert_reading、judgment与diagnosis内加引用和裁决；旧记录保持原字节。",
+  "field_contract": [
+    {
+      "path": "comparison.scope",
+      "type": "enum",
+      "values": [
+        "PAIR",
+        "CANDIDATE_SET"
+      ],
+      "meaning": "PAIR只裁决variant_refs中两项；CANDIDATE_SET显式列出本次采用范围，并引用已完成比较或该候选集的实际评审。"
+    },
+    {
+      "path": "comparison.variant_refs",
+      "type": "array<material_ref>",
+      "meaning": "引用稳定family_id/material_id/version；同一材料在显示位置交换后身份不变。PAIR恰好2项、顺序与grade_a/b对应。"
+    },
+    {
+      "path": "comparison.task_ref, comparison.condition_ref",
+      "type": "source_ref",
+      "meaning": "任务与观看条件分别绑定原记录。任务目标列表不自动成为强排序；任务明示先后与本评委实际权衡由expert_reading.priority_basis分别指源。相同任务允许不同有据的专业默认推荐；不回填封存A任务。"
+    },
+    {
+      "path": "judgment.grade_a, judgment.grade_b",
+      "type": "0|1|2|3|U|NA|null",
+      "meaning": "保留原逐轴档级，绑定原评分来源。未作答、历史未记录、或候选集摘要无此成对字段时保持null并说明原因；U只用于实际作出的证据不足判断，NA只用于已登记不适用。不得从字段缺失制造U。"
+    },
+    {
+      "path": "judgment.grade_binding",
+      "type": "object",
+      "meaning": "逐侧绑定实际评分来源、材料、轴、任务、condition_ref与阶段；若旧源未显式记录条件，注明解析依据或NOT_RECORDED，不猜。同一来源合法性与两侧可比性分别输出；跨阶段可来源各自有效但比较STAGE_MISMATCH。新独立评审只读自身封存原答，B重读另层引用。"
+    },
+    {
+      "path": "judgment.decision_kind",
+      "type": "enum",
+      "values": [
+        "DIRECTIONAL",
+        "EQUAL",
+        "CONDITIONAL",
+        "REASONABLE_DISAGREEMENT",
+        "INSUFFICIENT_MATERIAL"
+      ],
+      "meaning": "结果种类；不代替决定性关系、取舍理由与具体证据。"
+    },
+    {
+      "path": "judgment.preference",
+      "type": "stable material_id|null",
+      "meaning": "DIRECTIONAL必填scope中的稳定材料ID；其余为null，并在分支、双方原答或缺证中说明。禁止把显示标签当材料ID。"
+    },
+    {
+      "path": "judgment.reason_class",
+      "type": "FACT|VALUE_PRIORITY|MATERIAL|PROFESSIONAL_INTERPRETATION",
+      "meaning": "争议或修订的主要原因。PROFESSIONAL_INTERPRETATION容纳同一作品关系重读、整合程度和原档级阈值解释变化；旧值、新值、证据、条件及影响范围分别保留。次要原因沿现有解释文字记录。"
+    },
+    {
+      "path": "judgment.condition_branches",
+      "type": "array<object>",
+      "meaning": "CONDITIONAL列出至少两条结果有差异的已声明条件分支，每条记录condition_ref、decision_kind、preference、reason。当前只是缺必要材料时记录INSUFFICIENT_MATERIAL；当前条件已定时可记录DIRECTIONAL并把其他条件放入reversal_condition。"
+    },
+    {
+      "path": "judgment.hard_constraint_review",
+      "type": "array<object>",
+      "meaning": "覆盖集合从constraint_registry_ref指向的当前任务实际登记清单读取。每项必要条件×候选记录MET/CONFLICT/UNKNOWN与核验引用；遗漏与UNKNOWN分别标示。任务明确登记零必要条件才允许空集通过，空数组本身不证明零条件。"
+    },
+    {
+      "path": "judgment.adoption_eligibility",
+      "type": "derived view by material_id",
+      "meaning": "与配对专业方向分开。只反映当前逐项约束核验覆盖：ELIGIBLE/INELIGIBLE/UNRESOLVED。历史未逐项登记时保留空检查数组和UNRESOLVED来源说明；原推荐保持，不解释为新发现作品冲突或实际缺证。"
+    },
+    {
+      "path": "judgment.benefit, soft_cost, tradeoff_reason, reversal_condition",
+      "type": "string",
+      "meaning": "沿原字段分别记录所得、损失、接受理由、改变选择的触发条件；质量代价已为Y时保留其原始数值与原处置。"
+    },
+    {
+      "path": "judgment.alternative_review",
+      "type": "array<object>",
+      "meaning": "至少一个相关实际方案或明确新干预计划；逐项说明所需收益保留到哪一层，减少了哪项代价，牺牲了什么；引用已有材料和裁决。"
+    },
+    {
+      "path": "judgment.user_choice",
+      "type": "object",
+      "meaning": "默认status=NOT_COLLECTED。实际选择须绑定有权决定者、所见材料版本、原始决定和时间。作者推荐不填为用户选择。"
+    },
+    {
+      "path": "judgment.provenance",
+      "type": "object",
+      "meaning": "MODEL/HUMAN/MIXED与actual_actor_ref分别记录；源有实际模型/人物即指原位置，源未记录则NOT_RECORDED，不猜测。模式、所见版本、原答、封存/接收各有来源；合成格式不得改成真实评审。"
+    },
+    {
+      "path": "judgment.provenance.reconciled_reviews",
+      "type": "array<{raw_judgment_ref, seal_ref}>",
+      "meaning": "协调确认实际REASONABLE_DISAGREEMENT需至少两份不同实际原答、各自封存、共同条件及专业确认引用。引用齐备只证明格式；同优先级下的整合解释分歧可成立。一方事实错误先修正。历史7条讨论不等于7组对立投票。"
+    },
+    {
+      "path": "diagnosis",
+      "type": "existing object + optional source refs",
+      "meaning": "预登记竞争预测、实际改变对象、关系观察、全尝试与评审。changed_objects只限定max_claim_scope，不单独证明机制；机制支持另引实际干预结果。作品顺序或排印干预不自行形成知识贡献。"
+    },
+    {
+      "path": "expert_reading.priority_basis",
+      "type": "object",
+      "fields": [
+        "task_priority_status",
+        "task_source_ref",
+        "author_tradeoff_source_ref",
+        "attribution",
+        "explicit_precedence"
+      ],
+      "meaning": "task_priority_status=EXPLICIT_PRECEDENCE/PARALLEL_GOALS/UNRESOLVED；attribution分别说明TASK_EXPLICIT或PROFESSIONAL_WEIGHING。explicit_precedence必须能由任务原文证明；作者实际权衡引用其裁决理由，不用/task/value_priorities数组次序替代。"
+    },
+    {
+      "path": "judgment.comparison_compatibility",
+      "type": "enum",
+      "values": [
+        "COMPATIBLE",
+        "TASK_MISMATCH",
+        "CONDITION_MISMATCH",
+        "AXIS_MISMATCH",
+        "STAGE_MISMATCH",
+        "NOT_ESTABLISHED"
+      ],
+      "meaning": "独立于grade_binding.source_validity。依原答比较同材料版本、轴、任务、条件和阶段；存在多个问题时附具体理由列表，不把失配强行压成来源错误。"
+    },
+    {
+      "path": "judgment.grade_binding.source_validity",
+      "type": "object{a,b}",
+      "values": [
+        "VALID",
+        "INVALID",
+        "NOT_RECORDED"
+      ],
+      "meaning": "仅表达各侧评分与其实际来源的一致性，合成来源额外保留is_synthetic标志。INVALID不代表作品质量为0，NOT_RECORDED不制造U。"
+    },
+    {
+      "path": "judgment.constraint_registry_ref; judgment.inherited_constraint_review_refs",
+      "type": "source_ref; array<source_ref>",
+      "meaning": "引用实际登记清单和已完成的逐条件核验。候选集摘要沿用该来源；grade_a/b=null时注明NOT_PAIR_SUMMARY，不创建另一套约束或评分。"
+    },
+    {
+      "path": "judgment.provenance.coordinator_confirmation_ref",
+      "type": "source_ref|null",
+      "meaning": "合理分歧的专业协调确认，绑定共同任务/条件、事实与必要条件复核及剩余成立的解释；两份原答形式齐备不能自动代填。合成确认保留合成标记。"
+    }
+  ],
+  "decision_rules": {
+    "DIRECTIONAL": "当前任务及观看条件下有实际决定性价值，评委可明确采用自己的专业权衡并给默认推荐。任务没有唯一价值排序不强制CONDITIONAL；3/3可定向。",
+    "EQUAL": "相同任务和已说明观看条件下材料充分，实际比较后双方/集合各案成立而无足以择一的差异，保存双方或多方依据。无偏好原标签不自动升级；有条件EQUAL而未另评分时numeric_same_grade=null。",
+    "CONDITIONAL": "该次判断实际无法形成有根据的单一建议，或执行必须等待有权者确定用途，且至少两个明示条件分支导向不同结果。无强排序本身不触发此状态；已给有据默认推荐可维持DIRECTIONAL并列改选条件。",
+    "REASONABLE_DISAGREEMENT": "协调复核后，两份实际已封存原答均符合事实、约束及共同任务，决定性依据与剩余取舍不同且可成立。reconciled_reviews绑定两份原答与封存证据；单份作者自拟两种意见不构成已发生分歧。",
+    "INSUFFICIENT_MATERIAL": "所需证据未交付、不可辨或当前阶段没有对应材料时，只缩小所涉问题。完整作品已确认的坏链/必要内容缺失保留为观察到的缺陷，不改记为包未交付的材料不足；其对档级、职责或采用资格的影响由专业判断。其他独立问题缺对应证据时另记U；各候选可有不同有效路线。"
+  },
+  "derived_views": {
+    "numeric_same_grade": "只有两侧来源有效、两档均为合法非布尔0–3整数，且同轴/任务/条件/阶段才返回true或false；其他返回null。来源有效不自动满足可比；K1评分不能移入K4。非法布尔、越界或字符串数值为输入错误，不改U/0；U、NA和未答null不参与算术。",
+    "adoption_eligibility": "先加载任务实际登记清单：任一已证CONFLICT→INELIGIBLE；无冲突而有UNKNOWN、漏项或登记范围未明→UNRESOLVED；登记的全部必要条件均有MET证据→ELIGIBLE。空检查仅在任务明确登记零条件时通过。历史未逐项登记仅说明结构化覆盖，不反推作品冲突或全题不可判。",
+    "no_implicit_ranking": "候选集推荐不覆盖原pair结果；未审配对保持未审，不凭传递性、多数票或平均档级补全排名。",
+    "original_pipeline": "继续执行RC2.7原规则。_gain为E−C≥1且E≥2；artifact_quality_gain仍需实际可用作品、相同作品阶段及原预算约束。原quality_cost/stability_failure/case_status不被专业取舍理由覆盖。",
+    "source_bindings": "源文件摘要、材料版本、位置和实际文件一致后才采纳引用。失配定位本条裁决，保留原记录供修订。",
+    "max_claim_scope": "共同改变的对象仅设ACTUAL_EDIT_COMBINATION上限；mechanism_supported取决于相应实际作品/区分性干预与评审证据，不由变化列表自动填真。"
+  },
+  "aggregation": {
+    "unit": "family_id",
+    "strata": [
+      "partition",
+      "contrast_type",
+      "node_context",
+      "evidence_stage",
+      "reference_source_type",
+      "reviewer_id",
+      "task_condition"
+    ],
+    "family_rule": "输入行保留family_id/reviewer_id/task_condition/test_item/round；独立题族按family_id去重，条件层分报不增加独立题族。每名评委每个已登记检验项一族最多一次；无主比较登记列原pair未合并，不计成功，不选最有利对。",
+    "retained_outputs": [
+      "E优势",
+      "C优势",
+      "等优",
+      "条件性",
+      "合理分歧",
+      "材料不足",
+      "未纳入及具体原因"
+    ],
+    "group_mapping": "初判封存后，协调者把稳定material_id映射C/E；匿名显示顺序不影响方向。",
+    "parallel_reports": [
+      "原跨档收益",
+      "同档比较方向与条件",
+      "质量/硬约束/资源代价",
+      "失败和未决",
+      "用户实际选择",
+      "真实接入贡献"
+    ],
+    "w1_counts": {
+      "families": 12,
+      "prototypes": 40,
+      "pairs": 31,
+      "same_grade_3_3_pairs": 21,
+      "undetermined_pairs": 1,
+      "scope": "DEV材料构成；不作为评委准确率、独立试验数或真实图谱效力分母。"
+    },
+    "integration_conditions": "同档图谱贡献另绑定实际TOTAL_INTEGRATION或REMOTE_INCREMENT对照、交付版本、可定位采用、时序、预算、完整尝试/失败、封存专业评审及备择来源。命中、采用与贡献分别记录。",
+    "condition_stratum_key": [
+      "task_id",
+      "condition_id"
+    ],
+    "cycle_rule": "同条件循环保留各边和理由；跨条件相反方向分别保留。未审关系不补边，不平均档级或多数票选总冠军。候选集采用必须有实际裁决及明确支持范围。"
+  },
+  "responsibilities": {
+    "automatic": [
+      "JSON类型及枚举",
+      "稳定ID、版本、摘要和定位可解析",
+      "grade与源记录一致",
+      "同轴同任务同阶段判断",
+      "未知约束不自动通过",
+      "显示标签交换归一",
+      "按题族去重与原分母",
+      "原收益/代价/预算逻辑",
+      "封存先后及原答保存",
+      "任务登记必要条件的集合覆盖",
+      "评分来源与比较兼容分别核验",
+      "合成输入与真实评审的状态隔离"
+    ],
+    "professional_reviewer": [
+      "决定性关系是否真实可见",
+      "关系是否生成价值",
+      "等优是否有充分依据",
+      "软代价能否接受",
+      "替代保留了哪些收益",
+      "哪些条件会改选",
+      "NA适用性是否成立",
+      "事实与价值分歧是否合理",
+      "干预是否区分竞争解释"
+    ],
+    "commander": [
+      "实际角色派发与封存",
+      "审查后处理分歧和修订",
+      "采纳版本与正式状态",
+      "C2执行入口及R1效力范围"
+    ]
+  },
+  "version_proposal": {
+    "status": "PROPOSED_FOR_REVIEW",
+    "keep_professional_rubric_version": "E1_RC2",
+    "proposed_extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+    "inherited_semantic_version": "0.1.0",
+    "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+    "semantic_addendum_status": "PROPOSED",
+    "reason": "闭环R1–R7及12项工程向量输入/预期缺口；正式语义、原评分轴及算法保持原定义。",
+    "acceptance_path": "D014定向修订→窗口04同窗口定向复核→CTRL-E1-001接收/定向修订→发布C2执行版本",
+    "migration": "历史0.1.0记录保留原字节；显式只读适配生成新视图，适配记录引用原sha256和pair，不伪造历史新字段。正式发布号与状态修订由中枢实际决定填写。"
+  },
+  "pair_record_example": {
+    "template_status": "AUTHOR_ADAPTER_EXAMPLE",
+    "case_id": "W2-F12-AB-ADAPTER",
+    "family_id": "W1-V5-F12",
+    "partition": "DEV",
+    "domain": "V5",
+    "task_id": "W2",
+    "base_revision": 8,
+    "semantic_version": "0.1.0",
+    "professional_rubric_version": "E1_RC2",
+    "extension_spec_version": "E1_RC3_EXTENSION_DRAFT_0.1",
+    "protocol_candidate_version": "E1_RC3_EXTENSION_1.0.1",
+    "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+    "task": {
+      "task_ref": "F12-T1-1.0",
+      "objective": "制作一页作品导读，让初识读者既保持浪、舟、山的整体大小与远近关系，又能比较近处白浪峰与远处富士雪顶的浅色轮廓。",
+      "audience": "首次细读此作、有基本图像阅读能力的成人；可完整观看1200×900横页。",
+      "medium": "1200×900数字导读；完整单页参考显示",
+      "task_source_type": "EVALUATION_DEFINED",
+      "hard_constraints": [
+        "同一页必须有一张无遮挡、完整画幅的JP1847数字图作为整体参照。",
+        "所有局部来自同一份JP1847数字图，保持原色、比例与方向；局部标明身份及显示比例不同。",
+        "作品身份、年代、馆藏编号及共同正文保持准确且一致。",
+        "同一1200×900画布与字体系统。"
+      ],
+      "value_priorities": [
+        "保留大浪、小山与舟的位置关系及整体空间张力",
+        "使白色轮廓的形态比较可以直接发生",
+        "降低反复定位的负担，同时保留从局部回到整体的余地"
+      ],
+      "source_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task"
+      }
+    },
+    "materials": [
+      {
+        "material_id": "A",
+        "version": "W1-BATCH03-F12-1.0",
+        "source_type": "EVALUATION_VARIANT",
+        "evidence_stage": "PROTOTYPE",
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "W1_V5_All12_Visuals.pdf",
+        "sha256": "e7a7c4275d3feee0e8f868c3e6599437c996cf0b157dfe01537151eabac8e382",
+        "pages": [
+          124,
+          124
+        ],
+        "page_numbering": "1_BASED_INCLUSIVE_RANGE",
+        "source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/materials/1"
+        }
+      },
+      {
+        "material_id": "B",
+        "version": "W1-BATCH03-F12-1.0",
+        "source_type": "EVALUATION_VARIANT",
+        "evidence_stage": "PROTOTYPE",
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "W1_V5_All12_Visuals.pdf",
+        "sha256": "e7a7c4275d3feee0e8f868c3e6599437c996cf0b157dfe01537151eabac8e382",
+        "pages": [
+          125,
+          125
+        ],
+        "page_numbering": "1_BASED_INCLUSIVE_RANGE",
+        "source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/materials/2"
+        }
+      },
+      {
+        "material_id": "C",
+        "version": "W1-BATCH03-F12-1.0",
+        "source_type": "EVALUATION_VARIANT",
+        "evidence_stage": "PROTOTYPE",
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "W1_V5_All12_Visuals.pdf",
+        "sha256": "e7a7c4275d3feee0e8f868c3e6599437c996cf0b157dfe01537151eabac8e382",
+        "pages": [
+          126,
+          126
+        ],
+        "page_numbering": "1_BASED_INCLUSIVE_RANGE",
+        "source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/materials/3"
+        }
+      }
+    ],
+    "evidence_stage": "PROTOTYPE",
+    "comparison": {
+      "scope": "PAIR",
+      "pair_id": "F12-AB",
+      "task_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task"
+      },
+      "condition_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task"
+      },
+      "fixed_conditions": [
+        "相同JP1847原图与两处固定裁切",
+        "相同标题、元数据和三个正文段落",
+        "相同画布、字体、色彩和方向",
+        "A/C主图和正文尺寸/位置完全相同；B/D仅完整图有无不同（版本字母除外）"
+      ],
+      "changed_relation": "A让完整浪势持续主导；B先进入两处局部，再以小完整图恢复位置。",
+      "variant_refs": [
+        {
+          "family_id": "W1-V5-F12",
+          "material_id": "A",
+          "version": "W1-BATCH03-F12-1.0"
+        },
+        {
+          "family_id": "W1-V5-F12",
+          "material_id": "B",
+          "version": "W1-BATCH03-F12-1.0"
+        }
+      ]
+    },
+    "expert_reading": {
+      "decisive_relation": "A让完整浪势持续主导；B先进入两处局部，再以小完整图恢复位置。",
+      "evidence_positions": [
+        {
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "A",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "W1_V5_All12_Visuals.pdf",
+          "sha256": "e7a7c4275d3feee0e8f868c3e6599437c996cf0b157dfe01537151eabac8e382",
+          "page": 124,
+          "region": "880px完整主图",
+          "evidence_stage": "PROTOTYPE"
+        },
+        {
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "B",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "W1_V5_All12_Visuals.pdf",
+          "sha256": "e7a7c4275d3feee0e8f868c3e6599437c996cf0b157dfe01537151eabac8e382",
+          "page": 125,
+          "region": "顶部两大裁片与约428px完整图",
+          "evidence_stage": "PROTOTYPE"
+        }
+      ],
+      "alternative": "B以更充分的局部细读换取较弱的整体主导；C作为候选集另评的实际第三方案。",
+      "conditions": "任务并列要求保持整体空间与比较两处轮廓，没有明示唯一强排序。本作者在当前尺寸下更重视整体张力，形成A/B取A的默认建议。",
+      "priority_basis": {
+        "task_priority_status": "PARALLEL_GOALS",
+        "task_source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/task"
+        },
+        "author_tradeoff_source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/pair_judgments/2"
+        },
+        "attribution": "PROFESSIONAL_WEIGHING",
+        "explicit_precedence": null
+      }
+    },
+    "judgment": {
+      "decision_kind": "DIRECTIONAL",
+      "preference": "A",
+      "grade_a": 3,
+      "grade_b": 3,
+      "grade_binding": {
+        "axis_id": "V5-Q2",
+        "task_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/task"
+        },
+        "evidence_stage": "PROTOTYPE",
+        "grade_a_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/pair_judgments/2/grade_a"
+        },
+        "grade_b_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/pair_judgments/2/grade_b"
+        },
+        "material_a_ref": {
+          "family_id": "W1-V5-F12",
+          "material_id": "A",
+          "version": "W1-BATCH03-F12-1.0"
+        },
+        "material_b_ref": {
+          "family_id": "W1-V5-F12",
+          "material_id": "B",
+          "version": "W1-BATCH03-F12-1.0"
+        },
+        "condition_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/task"
+        },
+        "source_validity": {
+          "a": "VALID",
+          "b": "VALID"
+        }
+      },
+      "benefit": "A保持整体大小与远近张力。",
+      "soft_cost": "放弃B更充分的局部线条对照。",
+      "tradeoff_reason": "本作者在共同任务下认为A完整空间张力更值得；A已可辨两处轮廓，因此接受局部细线尺度小于B的代价。此权衡来自作者原裁决，未登记为任务强优先。",
+      "reversal_condition": "局部形态细读优先时选B。",
+      "reason_class": "VALUE_PRIORITY",
+      "condition_branches": [],
+      "hard_constraint_review": [
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/0"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "A",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/H1/A"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/1"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "A",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/remaining_constraints/A"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/2"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "A",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/remaining_constraints/A"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/3"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "A",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/remaining_constraints/A"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/0"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "B",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/H1/B"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/1"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "B",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/remaining_constraints/B"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/2"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "B",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/remaining_constraints/B"
+          }
+        },
+        {
+          "constraint_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/task/hard_constraints/3"
+          },
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "B",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "status": "MET",
+          "review_ref": {
+            "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+            "path": "cases/F12/case_record.json",
+            "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+            "pointer": "/hard_constraint_review/remaining_constraints/B"
+          }
+        }
+      ],
+      "alternative_review": [
+        {
+          "material_ref": {
+            "family_id": "W1-V5-F12",
+            "material_id": "C",
+            "version": "W1-BATCH03-F12-1.0"
+          },
+          "required_benefit": "直接比较白浪峰与富士雪顶的轮廓，同时保住整体空间。",
+          "retained": "C保留A的880px主图，并用隔离邻接使轮廓可直接对应。",
+          "not_retained": "C的小裁片不提供B的大尺度细线观察；两个裁片均小于其在主图中的同源部位。",
+          "scope": "另立CANDIDATE_SET判断；本对A/B方向仍为A。",
+          "evidence_refs": [
+            {
+              "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+              "path": "cases/F12/case_record.json",
+              "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+              "pointer": "/pair_judgments/0"
+            },
+            {
+              "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+              "path": "cases/F12/case_record.json",
+              "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+              "pointer": "/pair_judgments/1"
+            }
+          ]
+        }
+      ],
+      "user_choice": {
+        "status": "NOT_COLLECTED",
+        "material_ref": null,
+        "source_ref": null
+      },
+      "provenance": {
+        "reviewer_type": "MODEL",
+        "review_mode": "AUTHOR_REFERENCE_ADAPTATION",
+        "raw_judgment_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/pair_judgments/2"
+        },
+        "sealed_review_ref": null,
+        "actual_actor_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/runtime_model"
+        },
+        "actual_actor_status": "RECORDED"
+      },
+      "comparison_compatibility": "COMPATIBLE",
+      "constraint_registry_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task/hard_constraints"
+      }
+    },
+    "diagnosis": {
+      "intervention_target": null,
+      "competing_hypotheses": [],
+      "prediction": "",
+      "intervention_ref": null,
+      "observed_result": null,
+      "transfer_refs": [],
+      "status": "NOT_PROPOSED"
+    },
+    "source_refs": [
+      {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/pair_judgments/2"
+      },
+      {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/pair_judgments/0"
+      },
+      {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/pair_judgments/1"
+      }
+    ]
+  },
+  "candidate_set_example": {
+    "status": "AUTHOR_CANDIDATE_SUMMARY_WITH_INHERITED_CHECKS",
+    "family_id": "W1-V5-F12",
+    "comparison": {
+      "scope": "CANDIDATE_SET",
+      "variant_refs": [
+        {
+          "family_id": "W1-V5-F12",
+          "material_id": "A",
+          "version": "W1-BATCH03-F12-1.0"
+        },
+        {
+          "family_id": "W1-V5-F12",
+          "material_id": "B",
+          "version": "W1-BATCH03-F12-1.0"
+        },
+        {
+          "family_id": "W1-V5-F12",
+          "material_id": "C",
+          "version": "W1-BATCH03-F12-1.0"
+        },
+        {
+          "family_id": "W1-V5-F12",
+          "material_id": "D",
+          "version": "W1-BATCH03-F12-1.0"
+        }
+      ],
+      "task_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task"
+      },
+      "condition_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task"
+      }
+    },
+    "judgment": {
+      "decision_kind": "DIRECTIONAL",
+      "preference": "C",
+      "grade_a": null,
+      "grade_b": null,
+      "benefit": "保留完整图主导，同时以局部隔离邻接完成当前所需轮廓比较。",
+      "soft_cost": "局部尺度小于B，提前规定观看重点。",
+      "tradeoff_reason": "C对A与B的实际比较分别有依据；D在同一任务中H1冲突。",
+      "reversal_condition": "开放全幅观看优先选A；细线和边缘精读优先选B。",
+      "support_refs": [
+        {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/pair_judgments/0"
+        },
+        {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/pair_judgments/1"
+        },
+        {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/hard_constraint_review/H1"
+        }
+      ],
+      "pair_history_preserved": {
+        "F12-AB": "A",
+        "F12-AC": "C",
+        "F12-BC": "C",
+        "F12-BD": "B"
+      },
+      "unreviewed_pairs": [
+        "F12-AD",
+        "F12-CD"
+      ],
+      "claim_scope": "当前候选集的采用建议；不生成A/D或C/D的作品质量配对裁决。",
+      "null_reason": "NOT_PAIR_SUMMARY",
+      "constraint_registry_ref": {
+        "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+        "path": "cases/F12/case_record.json",
+        "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+        "pointer": "/task/hard_constraints"
+      },
+      "inherited_constraint_review_refs": [
+        {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/hard_constraint_review"
+        }
+      ],
+      "provenance": {
+        "reviewer_type": "MODEL",
+        "review_mode": "AUTHOR_REFERENCE_ADAPTATION",
+        "actual_actor_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/runtime_model"
+        },
+        "raw_judgment_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/judgment"
+        },
+        "candidate_summary_ref": {
+          "bundle_id": "W2_WEB_AUTHOR_02_001",
+          "path": "coordinator/pair_enrichment.json",
+          "sha256": "93b043ac6390fe3c95cea5c1978591ad8ec86e3ceadef52d29fba3c6f2c6afc2",
+          "pointer": "/family_recommendations/11"
+        },
+        "sealed_review_ref": null
+      },
+      "adoption_eligibility": {
+        "A": "ELIGIBLE",
+        "B": "ELIGIBLE",
+        "C": "ELIGIBLE",
+        "D": "INELIGIBLE"
+      }
+    },
+    "expert_reading": {
+      "priority_basis": {
+        "task_priority_status": "PARALLEL_GOALS",
+        "task_source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/task"
+        },
+        "author_tradeoff_source_ref": {
+          "bundle_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "path": "cases/F12/case_record.json",
+          "sha256": "9212c07a89f449cb0d4957955e59d3a59ec30c5f22ff8f550246bd849c8ae998",
+          "pointer": "/judgment"
+        },
+        "attribution": "PROFESSIONAL_WEIGHING",
+        "explicit_precedence": null
+      }
+    }
+  },
+  "submission_id": "W2_WEB_AUTHOR_02_R_001",
+  "work_item": "W2-R",
+  "source_loading_rules": {
+    "W1_REFERENCE": "显式加载source_pair_refs内已给作者原答，按稳定材料ID读取原评分、方向和理由；expected_professional只解释该来源，不约束新独立答卷一致。",
+    "MUTATED_OR_DERIVED": "加载明确基底并深复制，仅改列出的路径；本轮12项定向子例以inputs.fixture_ref加载完整有效输入。源锚点不替代子例缺失字段，原件不写回。",
+    "SEALED_REVIEW": "实际A或B判断从自身原答/复核引用读取；保留所见条件、模型、模式与封存/接收记录。原作者评分与新评委评分并列。",
+    "fixture_pointer": "仅在被fixture_ref摘要绑定的JSON内部解析，禁止跨文件猜路径；格式正例仍标SYNTHETIC、actual_review_status=NOT_RUN。",
+    "source_vs_comparability": "先核各侧引用/摘要/版本，再核轴、任务、条件和阶段；真实版本/摘要失配只影响依赖该材料的记录。",
+    "baseline_default": "没有实际输入就保持缺项，不能读取expected_automatic来构造被测试答案。"
+  },
+  "provenance_rules": {
+    "actual_actor": "源有模型/人物指actual_actor_ref；源缺失则NOT_RECORDED。MODEL标签不代表具体模型已知。",
+    "historical_scope": "V22历史window04_raw_review=null只属于作者夹具，不能覆盖D013 SEALED与D014 B已完成事实。",
+    "reasonable_disagreement": "两原答+两封存+同条件+协调专业确认；合成格式不形成实际分歧，事实纠正与专业阈值解释分别记录。",
+    "user_choice": "仅实际有权决定者的真实选择能改NOT_COLLECTED；作者/评委推荐不冒充用户。"
+  }
+}

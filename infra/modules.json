@@ -1,0 +1,7 @@
+[
+  {"module_id":"C2","status":"IMPLEMENTED","entrypoint":"deliveries/C2/C2_CODEX_ENGINEER_001/rc3/__main__.py"},
+  {"module_id":"W4","status":"QUEUED","entrypoint":"modules/w4/verify.py"},
+  {"module_id":"M1-V2","status":"QUEUED","entrypoint":"modules/m1-v2/verify.py"},
+  {"module_id":"M1-V1","status":"QUEUED","entrypoint":"modules/m1-v1/verify.py"},
+  {"module_id":"R1","status":"QUEUED","entrypoint":"modules/r1/verify.py"}
+]

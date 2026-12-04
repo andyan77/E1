@@ -1,0 +1,181 @@
+{
+  "task_id": "C2",
+  "submission_id": "C2_CODEX_ENGINEER_001",
+  "base_revision": 11,
+  "semantic_version": "0.2.0",
+  "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
+  "decision_id": "D017",
+  "professional_rubric_version": "E1_RC2",
+  "extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+  "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+  "role": "CODEX_ENGINEER",
+  "window_number": "03",
+  "session_label": "03 / CODEX_ENGINEER",
+  "runtime_model": "gpt-6.2-sol",
+  "runtime_model_source": "Codex Desktop 当前 turn_context，effort high",
+  "commander_session": "CTRL-E1-001",
+  "reviewer_type": null,
+  "reference_source_type": "MODEL",
+  "materials_read": [
+    "Revision 11 START_HERE、AGENTS.md、STATE、语义契约、C2计划及接续校验器",
+    "D017 正式验收、冻结规格索引与 C2 工程交接",
+    "D007 C1 验收、回执、回归记录与 Windows 历史诊断",
+    "冻结 R_001 工程契约、向量、定向夹具、作者成对及集合记录和 B 重读来源",
+    "R_002 现行诊断计划及接续源",
+    "RC2.7 原始校准包和原公开回归入口"
+  ],
+  "completed": "按 D017 交付 RC3 实现、接口、迁移、单例、回归代码、逐项实际证据及失败历史。",
+  "deliverables": [
+    {
+      "path": "ENGINEERING_REPORT.md",
+      "sha256": "5a19d698bc3ddcda5e7e9480c5d84732b62f238776c9eb152332d4944702365e",
+      "bytes": 3817
+    },
+    {
+      "path": "examples/same_grade.json",
+      "sha256": "cfa6116224102cb8c8940b773653385f95cfb73a91cf6b27b149702ffebda278",
+      "bytes": 815
+    },
+    {
+      "path": "INTERFACE.md",
+      "sha256": "896a45a58fba26d8b99f744ee9e9b797e3f71f17541b6fe7fb8ef4b308fd25cf",
+      "bytes": 3722
+    },
+    {
+      "path": "MIGRATION.md",
+      "sha256": "a0dd52ca46af6f2b336dc56a53007e5e1b2eeff7b20d989386f6ba68c23fd9d7",
+      "bytes": 1564
+    },
+    {
+      "path": "rc3/__init__.py",
+      "sha256": "1dbdc905b1e2785a9f37e4a6142cc2660f2e2099df44ef4da4a87265ab2636ef",
+      "bytes": 47
+    },
+    {
+      "path": "rc3/__main__.py",
+      "sha256": "907f2599a4360aa3be20c724b991357eda2b4ae9eccabd37e602615bd6a0094f",
+      "bytes": 4409
+    },
+    {
+      "path": "rc3/engine.py",
+      "sha256": "8aa30616f53bde42fe460a3494fae97589bce8bf77549a4fe580e4d90a162f39",
+      "bytes": 28515
+    },
+    {
+      "path": "rc3/migrate.py",
+      "sha256": "47e503851018df9f0db0db2d4e60ec3dbaaa44692d2fec3ff45087278a640e67",
+      "bytes": 7851
+    },
+    {
+      "path": "rc3/sources.py",
+      "sha256": "0a461973e43f187b46484c349b0d1f44df54cf2eb459d38d5d4b2b8d9a203a40",
+      "bytes": 2500
+    },
+    {
+      "path": "README.md",
+      "sha256": "ab437c756e3f9dd2dc73d5745f8f4e250b7dc3f54bd5754c38a221aa37276e89",
+      "bytes": 1683
+    },
+    {
+      "path": "tests/check_boundaries.py",
+      "sha256": "a76cfd0b1e32d60eb782a932d122fc618266d4eaf929ce7babcf48475c4d4fab",
+      "bytes": 11854
+    },
+    {
+      "path": "tests/check_inherited.py",
+      "sha256": "ad8731c25e7808160c0ab1f8364c471ece7c6038546fe431efc43838d6153906",
+      "bytes": 3149
+    },
+    {
+      "path": "tests/prepare_inputs.py",
+      "sha256": "aec84414dd9aee0d4f27d4979c61b2ae901f87bb1ff335a3e99016cf96caf55e",
+      "bytes": 3428
+    },
+    {
+      "path": "tests/replay.py",
+      "sha256": "6eca215ba1f41924b4b82edcd8877059e3b5bf5cbd369a79efbe0bdb5f391c2e",
+      "bytes": 23944
+    }
+  ],
+  "evidence_refs": [
+    "evidence/clean/clean_run.json",
+    "evidence/clean/vectors/summary.json",
+    "evidence/clean/controls/summary.json",
+    "evidence/rc27-replay-comparison.json",
+    "evidence/rc26-original-assertions.json",
+    "evidence/rc27-output-hashes.json",
+    "evidence/windows-wrapper/replay_comparison.json",
+    "evidence/engineering_findings.json",
+    "evidence/attempts/"
+  ],
+  "checks": [
+    {
+      "name": "Revision 11接续与冻结绑定",
+      "status": "PASS",
+      "main_files": 3344,
+      "frozen_entries": 21
+    },
+    {
+      "name": "W2实际行为",
+      "status": "PASS",
+      "exit_code": 0,
+      "vectors": 24,
+      "directed_subcases": 35,
+      "automatic_assertions": 233,
+      "validated_W1_pair_adapters": 31,
+      "validated_W1_candidate_adapters": 12
+    },
+    {
+      "name": "预算与定向兼容",
+      "status": "PASS",
+      "exit_code": 0,
+      "budget_cases": 11,
+      "extra_controls": 10
+    },
+    {
+      "name": "RC2.7原入口WSL双重完整回归",
+      "status": "PASS",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "checks_per_run": 29997,
+      "original_effective_assertions": 429,
+      "original_matches": 421,
+      "explicit_corrections": 8,
+      "corrected_cases": 4,
+      "baseline_files_preserved": 8886,
+      "package_files_verified": 11695
+    },
+    {
+      "name": "Windows干净解包与C2入口",
+      "status": "PASS",
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "python": "3.12.8"
+    },
+    {
+      "name": "Windows原生RC2.7",
+      "status": "FAIL",
+      "exit_code": 2,
+      "scope": "C1已知待办复现，C2包装器传播第一失败及退出码，原移植待办另存"
+    }
+  ],
+  "disagreements": [],
+  "evidence_results": {
+    "W3": "NOT_RUN",
+    "W4": "NOT_RUN",
+    "real_domain_effectiveness": {
+      "V1": "NOT_VERIFIED",
+      "V2": "NOT_VERIFIED",
+      "V5": "NOT_VERIFIED"
+    }
+  },
+  "next_action": "CTRL-E1-001 从交付ZIP解包，复核清单、行为及原回归证据，作出C2验收决定。",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-03T12:30:03.261973+00:00"
+}

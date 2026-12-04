@@ -1,0 +1,26 @@
+name: E1 Engineering
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: E1 Engineering Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: G1 tracked files, versions and scope
+        run: python3 -B infra/pipeline.py tree
+      - name: G2 state, dependencies and semantically frozen bindings
+        run: PYTHONPATH=infra python3 -B -c "from pipeline import semantic; semantic(); print('G2 state validated')"
+      - name: G4 public C2 module integration
+        run: python3 -B infra/pipeline.py integration --output "$RUNNER_TEMP/e1-public"

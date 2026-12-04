@@ -1,0 +1,21 @@
+{
+  "frozen_master_sha256": "f9717079e04438a646918e62658995c946277b197998213e45c3d20218a974e7",
+  "baseline_inner_sha256": "822e5bf328bd8efedf005ea5669f47a150bba0ecbe5533db6d4a1885ed2392de",
+  "windows_native_rc27": {
+    "result": "FAIL",
+    "exit_code": 2,
+    "first_failure": "03_rc21_29_scoring",
+    "fixture": "v2_legal_y_na",
+    "earliest_failure": "Fixture file coverage changed",
+    "cause": "复算工具/run_rc21_acceptance.py:72-73 比较 Windows 路径字符串与冻结 POSIX 路径",
+    "follow_on": "verify_rc27.py 读取原失败子回执中未提供的 baseline 键",
+    "engineering_disposition": "WRAPPER_PROPAGATES_ORIGINAL_FAILURE_FULL_REPLAY_WSL",
+    "upstream_windows_port": "NOT_STARTED"
+  },
+  "windows_clean_unpack_C2": {
+    "first_failure": "FileNotFoundError",
+    "native_path_length_chars": 261,
+    "repair": "prepare_inputs.py 使用扩展路径",
+    "clean_revalidation": "PASS"
+  }
+}

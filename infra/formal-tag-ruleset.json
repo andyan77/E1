@@ -1,0 +1,10 @@
+{
+  "name": "E1 controlled formal tags",
+  "target": "tag",
+  "enforcement": "active",
+  "bypass_actors": [
+    {"actor_id": 15368, "actor_type": "Integration", "bypass_mode": "always"}
+  ],
+  "conditions": {"ref_name": {"include": ["refs/tags/e1-v*", "refs/tags/e1-probe/*"], "exclude": []}},
+  "rules": [{"type": "creation"}, {"type": "update"}, {"type": "deletion"}]
+}

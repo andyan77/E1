@@ -1,0 +1,16 @@
+{
+  "schema": "E1_CI_ASSETS_V1",
+  "source_authority": "D017/D018 original C2 prepare_inputs",
+  "files": {
+    "revision11.zip": {
+      "sha256": "f9717079e04438a646918e62658995c946277b197998213e45c3d20218a974e7",
+      "bytes": 61681657,
+      "seed_env": "E1_REV11_INPUT_URL"
+    },
+    "w2-r001.zip": {
+      "sha256": "6847550d08c4aff3c2252cf490ea05effbac9ebfae0d1a4f25b22b08f4645964",
+      "bytes": 76730302,
+      "seed_env": "E1_W2_INPUT_URL"
+    }
+  }
+}
