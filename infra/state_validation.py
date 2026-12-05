@@ -6,6 +6,7 @@ digest from outside the candidate tree. An authority label or a candidate-suppli
 digest is not an authorization. Private evidence is bound by digest, not published
 or required to exist in this public repository.
 """
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import PurePosixPath
@@ -13,6 +14,12 @@ import re
 
 
 AUTHORITY = "CTRL-E1-003"
+# The user owns the project directly once the commander protocol is cancelled.
+# Until a separately authorized cutover, the legacy authority remains valid.
+OWNER = "E1_USER_OWNER"
+PUBLISHERS = {AUTHORITY: ("DRIVE_CTRL-E1-003", False), OWNER: ("GITHUB_MAIN", True)}
+DISPOSITION_AUTHORITIES = {AUTHORITY: ("COMMAND", "COMMAND_ACCEPTANCE"), OWNER: ("USER_OWNER",)}
+MAX_AUTHORIZATION_VALIDITY = timedelta(days=14)
 STATES = {"QUEUED", "READY", "WORKING", "SUBMITTED", "REVISION", "ACCEPTED"}
 TRANSITIONS = {
     "QUEUED": {"READY"}, "READY": {"WORKING"},
@@ -32,6 +39,15 @@ command_document_url collaboration_folder_url commander_session current_phase
 baseline tasks next_tasks decisions evidence_results pending_submissions
 resume_rule updated_at semantic_addendum_version commander_handoffs
 execution_model""".split())
+TASK_KEYS = ("task_id", "owner_role", "status", "depends_on", "accepted_submission", "next_action")
+# Task records dropped by the engineering projection and restored by migration (P1a mapping).
+RESTORED_TASK_KEYS = set("""acceptance_record accepted_batches all12_coverage_index progress
+archive_reference author_delivery_status closed_revision frozen_spec_index independent_review
+intake_record revision_checklist revision_decision revision_submission submitted_receipt
+accepted_spec_index execution_handoff anonymization blind_review_status engineering_stage1
+execution_base_revision execution_basis_decision execution_window material_authoring
+professional_review review_dispatch targeted_revision unblinding_checkpoint
+execution_model_reference""".split())
 BOOTSTRAP_PROJECTION = {
     "schema": "E1_STATE_PROJECTION_V1",
     "state_revision": 24,
@@ -108,8 +124,7 @@ def validate_state(state):
     require(state["project_id"] == "E1_RC3", "Unsupported project")
     require(type(state["state_revision"]) is int and state["state_revision"] > 0, "Invalid state revision")
     require(all(state[key] == value for key, value in SUPPORTED_VERSIONS.items()), "Unsupported semantic or interface version")
-    require(isinstance(state["commander_session"], str)
-            and re.split(r"[:：]", state["commander_session"])[0] == AUTHORITY, "Unsupported commander")
+    require(state_authority(state) in PUBLISHERS, "Unsupported commander")
     for key in ("release_id", "current_phase", "updated_at", "resume_rule", "repository_url",
                 "command_document_url", "collaboration_folder_url"):
         require(isinstance(state[key], str) and bool(state[key].strip()), "Missing state text")
@@ -118,7 +133,7 @@ def validate_state(state):
         require(isinstance(state[key], list), "Invalid state collection")
     tasks = {}
     for task in state["tasks"]:
-        _keys(task, ("task_id", "owner_role", "status", "depends_on", "accepted_submission", "next_action"))
+        _keys(task, TASK_KEYS, RESTORED_TASK_KEYS)
         task_id = task["task_id"]
         require(isinstance(task_id, str) and task_id in TASK_IDS and task_id not in tasks, "Invalid or duplicate task")
         require(isinstance(task["status"], str) and task["status"] in STATES, "Unknown task state")
@@ -155,14 +170,35 @@ def validate_state(state):
     return tasks
 
 
+def state_authority(state):
+    session = state.get("commander_session")
+    return re.split(r"[:：]", session)[0] if isinstance(session, str) else None
+
+
+def _instant(value):
+    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value),
+            "Authorization time must be UTC seconds (YYYY-MM-DDTHH:MM:SSZ)")
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def validate_validity(record, now=None):
+    """Owner authorizations are short-lived: issued, not expired, bounded window."""
+    issued, expires = _instant(record.get("issued_at")), _instant(record.get("expires_at"))
+    now = now or datetime.now(timezone.utc)
+    require(issued < expires <= issued + MAX_AUTHORIZATION_VALIDITY, "Authorization validity window is invalid")
+    require(issued <= now < expires, "Authorization is not yet valid or has expired")
+
+
 def validate_projection_binding(state_raw, projection_raw):
     """Public self-consistency only. This result does not authorize a state change."""
     state, projection = _read(state_raw), _read(projection_raw)
     validate_state(state)
     _keys(projection, BOOTSTRAP_PROJECTION.keys())
     require(projection["schema"] == "E1_STATE_PROJECTION_V1", "Unsupported state projection schema")
-    require(projection["authority"] == AUTHORITY and projection["formal_publisher"] == "DRIVE_CTRL-E1-003"
-            and projection["formal_cutover_authorized"] is False, "Formal publisher or cutover requires separate authorization")
+    require(projection["authority"] in PUBLISHERS
+            and (projection["formal_publisher"], projection["formal_cutover_authorized"]) == PUBLISHERS[projection["authority"]],
+            "Formal publisher or cutover requires separate authorization")
+    require(state_authority(state) == projection["authority"], "State commander does not match projection authority")
     require(type(projection["state_revision"]) is int and projection["state_revision"] == state["state_revision"]
             and projection["decision_id"] == state["decisions"][-1]["decision_id"], "Projection revision or decision mismatch")
     require(all(_hash(projection[k]) for k in ("source_master_sha256", "source_state_sha256", "projected_state_sha256")),
@@ -172,7 +208,7 @@ def validate_projection_binding(state_raw, projection_raw):
 
 
 def validate_projection(candidate_state_raw, candidate_projection_raw, *, trusted_state_raw=None,
-                        trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None):
+                        trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None, now=None):
     """Validate independently authorized advancement from a trusted base snapshot.
 
     The caller supplies trust: use protected verifier Git objects and an externally
@@ -215,14 +251,32 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
                 if t["status"] == "ACCEPTED"), "Historical accepted submission changed")
     require(all(projection[k] != base_projection[k] for k in ("source_master_sha256", "source_state_sha256")),
             "New formal state requires new source snapshot digests")
+    base_authority, authority = base_projection["authority"], projection["authority"]
+    require(base_authority == authority or (base_authority, authority) == (AUTHORITY, OWNER),
+            "Authority can only move from the commander to the user owner")
+    if authority == OWNER:
+        # Git is the formal source: the state is its own source and chains to the base state.
+        require(projection["source_state_sha256"] == projection["projected_state_sha256"]
+                and projection["source_master_sha256"] == sha256(trusted_state_raw).hexdigest(),
+                "Owner projection must chain to the trusted base state")
     require(isinstance(authorization_raw, bytes) and _hash(authorization_sha256), "Missing independently registered state authorization")
     require(sha256(authorization_raw).hexdigest() == authorization_sha256, "State authorization digest mismatch")
     authorization = _read(authorization_raw)
-    _keys(authorization, ("schema", "status", "authority", "base_revision", "base_state_sha256",
-                          "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions"))
-    require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V1"
-            and authorization["status"] == "STATE_PROJECTION_AUTHORIZED"
-            and authorization["authority"] == base_projection["authority"], "Invalid state authorization")
+    common = ("schema", "status", "authority", "base_revision", "base_state_sha256",
+              "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions")
+    if authority == OWNER:
+        _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction"))
+        require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V2" and authorization["authority"] == OWNER,
+                "Invalid state authorization")
+        require(authorization["cutover"] is (base_authority != OWNER), "Cutover flag does not match the authority change")
+        require(isinstance(authorization["user_instruction"], str) and authorization["user_instruction"].strip(),
+                "Owner authorization must quote the user instruction")
+        validate_validity(authorization, now)
+    else:
+        _keys(authorization, common)
+        require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V1" and authorization["authority"] == AUTHORITY,
+                "Invalid state authorization")
+    require(authorization["status"] == "STATE_PROJECTION_AUTHORIZED", "Invalid state authorization")
     expected = {"base_revision": base["state_revision"], "base_state_sha256": sha256(trusted_state_raw).hexdigest(),
                 "state_revision": state["state_revision"], "projected_state_sha256": sha256(candidate_state_raw).hexdigest(),
                 "projection_sha256": sha256(candidate_projection_raw).hexdigest(), "decision_id": projection["decision_id"]}
@@ -249,7 +303,7 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
         require(_hash(transition["record_sha256"]), "Transition lacks evidence digest")
         if end in ("ACCEPTED", "REVISION"):
             require(transition["decision_id"] in new_decisions, "Disposition requires a new commander decision")
-            require(decision["authority"] in ("COMMAND", "COMMAND_ACCEPTANCE")
+            require(decision["authority"] in DISPOSITION_AUTHORITIES[authority]
                     and decision.get("source") == transition["record_ref"], "Disposition lacks a commander decision")
         if end == "ACCEPTED":
             require(transition.get("submission_ref") == tasks[task_id]["accepted_submission"]
