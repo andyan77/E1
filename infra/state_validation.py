@@ -57,7 +57,10 @@ WITHHELD_ONLY = {("W3", "review_dispatch")}
 WITHHELD_KEYS = {"withheld", "asset_ref", "json_pointer", "sha256"}
 PRIVATE_KEYS = {"sealed_rounds", "anonymous_mapping", "reference_judgments", "raw_answers", "sealed_round_attempts",
                 "answers", "original_answer", "answer_text", "mapping", "package_id", "case_id", "anonymous_case_id"}
-ANONYMOUS_ID = re.compile(r"\b[A-Z]-[0-9A-F]{16}\b")
+# No word boundaries: IDs embedded in file names or CJK text must still match.
+ANONYMOUS_ID = re.compile(r"[A-Z]-[0-9A-F]{16}")
+# Locators with or without a scheme: "//host", known storage hosts, or a bare host/path.
+LOCATOR = re.compile(r"//|(?:drive|docs)\.google\.|[A-Za-z0-9-]+\.(?:com|net|org|io|cn|dev|app|ai|co)(?:[/:]|$|[^A-Za-z0-9])")
 MAX_RESTORED_FIELD_BYTES = 4096
 BOOTSTRAP_PROJECTION = {
     "schema": "E1_STATE_PROJECTION_V1",
@@ -188,12 +191,12 @@ def _restored_value(task_id, key, value):
     if (task_id, key) in WITHHELD_ONLY:
         require(isinstance(value, dict) and value.keys() == WITHHELD_KEYS
                 and value["withheld"] == "BLIND_OR_PRIVATE_STRUCTURED_DATA" and _hash(value["sha256"])
-                and isinstance(value["asset_ref"], str) and value["asset_ref"].startswith("asset:")
-                and isinstance(value["json_pointer"], str) and value["json_pointer"].startswith("/"),
+                and isinstance(value["asset_ref"], str) and re.fullmatch(r"asset:[A-Z0-9-]+#[^\s#]+", value["asset_ref"])
+                and isinstance(value["json_pointer"], str) and re.fullmatch(r"/tasks/\d+/" + key, value["json_pointer"]),
                 "Blind-review field must be a withheld pointer")
     raw = json.dumps(value, ensure_ascii=False, allow_nan=False)
     require(len(raw.encode("utf8")) <= MAX_RESTORED_FIELD_BYTES, "Restored field exceeds the supported bound")
-    require("://" not in raw and not ANONYMOUS_ID.search(raw), "Restored field carries a locator or anonymous ID")
+    require(not LOCATOR.search(raw) and not ANONYMOUS_ID.search(raw), "Restored field carries a locator or anonymous ID")
     def keys(item):
         if isinstance(item, dict):
             require(not item.keys() & PRIVATE_KEYS, "Restored field carries private review structure")

@@ -306,8 +306,8 @@
     },
     {
       "path": "infra/state_validation.py",
-      "sha256": "2686f8d60eee0f6aaaf083c3b672014bbdb202008d6ec987b8558a837df5b629",
-      "bytes": 22288
+      "sha256": "3bb03b73715d1db29434014226fd1df7d3a9a32ebce30d101ba5ac3a37435791",
+      "bytes": 22628
     },
     {
       "path": "infra/tests/fixtures/bootstrap/README.md",
@@ -331,8 +331,8 @@
     },
     {
       "path": "infra/tests/test_owner_authority.py",
-      "sha256": "bd025f3f92c818343dd012fb95bcd421e7d3ce76bfaa791d981c0cd622224654",
-      "bytes": 15736
+      "sha256": "a5f153281f9508c6998cea8c1aee051b4473dab3e46ffb37b4f823258036db26",
+      "bytes": 16515
     },
     {
       "path": "infra/tests/test_release_gate.py",

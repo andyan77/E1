@@ -187,7 +187,14 @@ class OwnerAuthorityTests(unittest.TestCase):
                  ("W3", "professional_review", {"record": "https://private.example/x"}, "locator"),
                  ("W2", "independent_review", {"raw_" + "answers": []}, "private review structure"),
                  ("W2", "independent_review", {"nested": [{"original_answer": "x"}]}, "private review structure"),
-                 ("W1", "progress", "x" * 5000, "supported bound")]
+                 ("W1", "progress", "x" * 5000, "supported bound"),
+                 ("W3", "professional_review", {"record": "asset:SYNTHETIC#review_R-" + "0123456789ABCDEF.json"}, "anonymous ID"),
+                 ("W3", "professional_review", {"record": "匿名R-" + "0123456789ABCDEF原答"}, "anonymous ID"),
+                 ("W2", "independent_review", {"A_url": "//" + "drive.google.com/file/d/SYNTHETIC/view"}, "locator"),
+                 ("W2", "independent_review", {"A_url": "drive" + ".google.com/file/d/SYNTHETIC"}, "locator"),
+                 ("W2", "independent_review", {"A_url": "private" + ".example.com/answer"}, "locator"),
+                 ("W3", "review_dispatch", {**withheld, "asset_ref": "asset:"}, "withheld pointer"),
+                 ("W3", "review_dispatch", {**withheld, "json_pointer": "/"}, "withheld pointer")]
         for task_id, key, value, error in cases:
             state = deepcopy(self.base)
             next(t for t in state["tasks"] if t["task_id"] == task_id)[key] = value
