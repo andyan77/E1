@@ -74,39 +74,53 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Runtime sources come from the candidate; everything else is trusted main.
-          # Historical replay is mandatory only when those registered sources change.
-          changed="$(python3 -B - <<'PY'
+          python3 -B - <<'PY'
           import json, os, subprocess
-          binding = json.loads(open(os.environ["RUNNER_TEMP"] + "/e1-run/infra/trusted_binding.json", "rb").read())
+          from pathlib import PurePosixPath
+          env = os.environ
+          binding = json.loads(open(env["RUNNER_TEMP"] + "/e1-run/infra/trusted_binding.json", "rb").read())
+          assert binding["candidate_sha"] == env["E1_TARGET_SHA"] and binding["verifier_sha"] == env["GITHUB_SHA"]
+          # Runtime sources are the only candidate bytes that execute; everything else uses trusted main.
           paths = sorted({p for m in binding["modules"] if m["required"] for p in m["source_paths"]})
-          if not paths:
-              print("true")
-          else:
-              code = subprocess.run(["git", "diff", "--quiet", os.environ["GITHUB_SHA"], os.environ["E1_TARGET_SHA"],
-                                     "--", *paths]).returncode
-              if code not in (0, 1):
-                  raise SystemExit("Cannot compare registered runtime sources")
-              print("true" if code else "false")
+          code = subprocess.run(["git", "diff", "--quiet", env["GITHUB_SHA"], env["E1_TARGET_SHA"], "--", *paths]).returncode
+          if not paths or code not in (0, 1):
+              raise SystemExit("Cannot compare registered runtime sources")
+          runtime_changed = code == 1
+          def category(path):
+              item = PurePosixPath(path)
+              if path in ("infra/modules.json", "infra/assets.json"):
+                  return "registry or asset index"
+              if path.startswith("deliveries/"):
+                  return "frozen input or contract"
+              if path.startswith(".github/workflows/"):
+                  return "workflow"
+              if "tests" in item.parts or path.startswith("infra/checks/"):
+                  return "assertion or check"
+              if item.suffix == ".md":
+                  return "documentation or contract"
+              return "trusted control"
+          controls = [(p, category(p)) for p in binding["ignored_control_changes"]]
+          proposals = binding["proposed_control_changes"]
+          links = bool(env["E1_REV11_INPUT_URL"]) and bool(env["E1_W2_INPUT_URL"])
+          if runtime_changed and not links:
+              raise SystemExit("Registered runtime sources changed; provide both private historical replay inputs")
+          lines = ["## Trusted verification evidence", "",
+                   f"Candidate `{env['E1_TARGET_SHA']}`; verifier (protected main) `{env['GITHUB_SHA']}`.",
+                   "Required controls, trusted assembly and state authorization verified from protected main.",
+                   f"Runtime source paths compared with main: {', '.join(paths)} "
+                   f"({'changed' if runtime_changed else 'unchanged'}).",
+                   "Private historical replay: "
+                   + ("RUN" if links else "NOT RUN (runtime sources unchanged; inputs not provided)") + "."]
+          if controls or proposals:
+              lines += ["", "Control and baseline changes NOT exercised in this run (trusted main bytes were used);",
+                        "they are proposals for the next trusted baseline and need independent review before merge:"]
+              lines += [f"- `{p}` ({c})" for p, c in controls]
+              lines += [f"- trust-scope proposal: `{json.dumps(p, sort_keys=True)}`" for p in proposals]
+          with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+              summary.write("\n".join(lines) + "\n\n")
+          with open(env["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+              output.write(f"run={'true' if links else 'false'}\n")
           PY
-          )"
-          if [[ -n "$E1_REV11_INPUT_URL" && -n "$E1_W2_INPUT_URL" ]]; then
-            run=true
-          elif [[ "$changed" == true ]]; then
-            echo "Registered runtime sources changed; provide both private historical replay inputs" >&2
-            exit 1
-          else
-            run=false
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-      - name: Record that private historical replay was not required
-        if: steps.replay.outputs.run == 'false'
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '%s\n' "## Trusted verification evidence" "" \
-            "Required controls, trusted assembly and state authorization verified from protected main." \
-            "Private historical replay NOT RUN: registered runtime sources are unchanged from main." >> "$GITHUB_STEP_SUMMARY"
       - name: Download bounded, authenticated Drive input bytes
         if: steps.replay.outputs.run == 'true'
         env:

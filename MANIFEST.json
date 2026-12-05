@@ -21,8 +21,8 @@
     },
     {
       "path": ".github/workflows/trusted-regression.yml",
-      "sha256": "8deb1e8044c5311c62858839deb8d5923c788397156a84d45fe344cdd31be6fa",
-      "bytes": 9860
+      "sha256": "e95179290e6894f0b52dc71a74b1e646f6b00879bf29ea7cc7a54747c1d63c7b",
+      "bytes": 11318
     },
     {
       "path": ".gitignore",
