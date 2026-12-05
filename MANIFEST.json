@@ -21,8 +21,8 @@
     },
     {
       "path": ".github/workflows/trusted-regression.yml",
-      "sha256": "44a80e0498bf73b249eca74e21e621a8a554939dc476b24e4b50a425917943de",
-      "bytes": 7686
+      "sha256": "e95179290e6894f0b52dc71a74b1e646f6b00879bf29ea7cc7a54747c1d63c7b",
+      "bytes": 11318
     },
     {
       "path": ".gitignore",
@@ -226,8 +226,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "0606f1f44ccdb918ad6c4c65766edc2a620dbebb63436a341f9e2e93713a75b3",
-      "bytes": 10001
+      "sha256": "46e568ff6035842f47ff5e3ab6f58af81bd4d3b8a2644f8e535a2b4eb6b65f2b",
+      "bytes": 10226
     },
     {
       "path": "infra/assets.json",

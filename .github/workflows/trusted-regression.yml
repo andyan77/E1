@@ -66,12 +66,69 @@ jobs:
           python3 -B infra/trusted_workspace.py --repository . \
             --candidate-sha "$E1_TARGET_SHA" --verifier-sha "$GITHUB_SHA" \
             --verifier-source PROTECTED_MAIN --output "$RUNNER_TEMP/e1-run"
+      - name: Decide whether private historical replay is required
+        id: replay
+        env:
+          E1_REV11_INPUT_URL: ${{ secrets.E1_REV11_INPUT_URL }}
+          E1_W2_INPUT_URL: ${{ secrets.E1_W2_INPUT_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os, subprocess
+          from pathlib import PurePosixPath
+          env = os.environ
+          binding = json.loads(open(env["RUNNER_TEMP"] + "/e1-run/infra/trusted_binding.json", "rb").read())
+          assert binding["candidate_sha"] == env["E1_TARGET_SHA"] and binding["verifier_sha"] == env["GITHUB_SHA"]
+          # Runtime sources are the only candidate bytes that execute; everything else uses trusted main.
+          paths = sorted({p for m in binding["modules"] if m["required"] for p in m["source_paths"]})
+          code = subprocess.run(["git", "diff", "--quiet", env["GITHUB_SHA"], env["E1_TARGET_SHA"], "--", *paths]).returncode
+          if not paths or code not in (0, 1):
+              raise SystemExit("Cannot compare registered runtime sources")
+          runtime_changed = code == 1
+          def category(path):
+              item = PurePosixPath(path)
+              if path in ("infra/modules.json", "infra/assets.json"):
+                  return "registry or asset index"
+              if path.startswith("deliveries/"):
+                  return "frozen input or contract"
+              if path.startswith(".github/workflows/"):
+                  return "workflow"
+              if "tests" in item.parts or path.startswith("infra/checks/"):
+                  return "assertion or check"
+              if item.suffix == ".md":
+                  return "documentation or contract"
+              return "trusted control"
+          controls = [(p, category(p)) for p in binding["ignored_control_changes"]]
+          proposals = binding["proposed_control_changes"]
+          links = bool(env["E1_REV11_INPUT_URL"]) and bool(env["E1_W2_INPUT_URL"])
+          if runtime_changed and not links:
+              raise SystemExit("Registered runtime sources changed; provide both private historical replay inputs")
+          lines = ["## Trusted verification evidence", "",
+                   f"Candidate `{env['E1_TARGET_SHA']}`; verifier (protected main) `{env['GITHUB_SHA']}`.",
+                   "Required controls, trusted assembly and state authorization verified from protected main.",
+                   f"Runtime source paths compared with main: {', '.join(paths)} "
+                   f"({'changed' if runtime_changed else 'unchanged'}).",
+                   "Private historical replay: "
+                   + ("RUN" if links else "NOT RUN (runtime sources unchanged; inputs not provided)") + "."]
+          if controls or proposals:
+              lines += ["", "Control and baseline changes NOT exercised in this run (trusted main bytes were used);",
+                        "they are proposals for the next trusted baseline and need independent review before merge:"]
+              lines += [f"- `{p}` ({c})" for p, c in controls]
+              lines += [f"- trust-scope proposal: `{json.dumps(p, sort_keys=True)}`" for p in proposals]
+          with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+              summary.write("\n".join(lines) + "\n\n")
+          with open(env["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+              output.write(f"run={'true' if links else 'false'}\n")
+          PY
       - name: Download bounded, authenticated Drive input bytes
+        if: steps.replay.outputs.run == 'true'
         env:
           E1_REV11_INPUT_URL: ${{ secrets.E1_REV11_INPUT_URL }}
           E1_W2_INPUT_URL: ${{ secrets.E1_W2_INPUT_URL }}
         run: python3 -B infra/pipeline.py seed --assets "$RUNNER_TEMP/e1-private-input"
       - name: Execute original G1–G4 in a network-isolated process
+        if: steps.replay.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -85,6 +142,7 @@ jobs:
             "$E1_MINIMAL_TEST_IMAGE" sh /project/infra/runner_regression.sh > "$RUNNER_TEMP/e1-restricted.log" 2>&1
           printf '%s\n' 'Trusted G1 original input restoration; G2 original 11+10 controls; G3 29,997 RC2.7 checks, 429 effective assertions and 24/35 C2 replay; G4 all required registered modules verified against frozen assertions.'
       - name: Preserve the public-safe verification summary
+        if: steps.replay.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
