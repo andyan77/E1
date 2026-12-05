@@ -66,12 +66,55 @@ jobs:
           python3 -B infra/trusted_workspace.py --repository . \
             --candidate-sha "$E1_TARGET_SHA" --verifier-sha "$GITHUB_SHA" \
             --verifier-source PROTECTED_MAIN --output "$RUNNER_TEMP/e1-run"
+      - name: Decide whether private historical replay is required
+        id: replay
+        env:
+          E1_REV11_INPUT_URL: ${{ secrets.E1_REV11_INPUT_URL }}
+          E1_W2_INPUT_URL: ${{ secrets.E1_W2_INPUT_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Runtime sources come from the candidate; everything else is trusted main.
+          # Historical replay is mandatory only when those registered sources change.
+          changed="$(python3 -B - <<'PY'
+          import json, os, subprocess
+          binding = json.loads(open(os.environ["RUNNER_TEMP"] + "/e1-run/infra/trusted_binding.json", "rb").read())
+          paths = sorted({p for m in binding["modules"] if m["required"] for p in m["source_paths"]})
+          if not paths:
+              print("true")
+          else:
+              code = subprocess.run(["git", "diff", "--quiet", os.environ["GITHUB_SHA"], os.environ["E1_TARGET_SHA"],
+                                     "--", *paths]).returncode
+              if code not in (0, 1):
+                  raise SystemExit("Cannot compare registered runtime sources")
+              print("true" if code else "false")
+          PY
+          )"
+          if [[ -n "$E1_REV11_INPUT_URL" && -n "$E1_W2_INPUT_URL" ]]; then
+            run=true
+          elif [[ "$changed" == true ]]; then
+            echo "Registered runtime sources changed; provide both private historical replay inputs" >&2
+            exit 1
+          else
+            run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - name: Record that private historical replay was not required
+        if: steps.replay.outputs.run == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' "## Trusted verification evidence" "" \
+            "Required controls, trusted assembly and state authorization verified from protected main." \
+            "Private historical replay NOT RUN: registered runtime sources are unchanged from main." >> "$GITHUB_STEP_SUMMARY"
       - name: Download bounded, authenticated Drive input bytes
+        if: steps.replay.outputs.run == 'true'
         env:
           E1_REV11_INPUT_URL: ${{ secrets.E1_REV11_INPUT_URL }}
           E1_W2_INPUT_URL: ${{ secrets.E1_W2_INPUT_URL }}
         run: python3 -B infra/pipeline.py seed --assets "$RUNNER_TEMP/e1-private-input"
       - name: Execute original G1–G4 in a network-isolated process
+        if: steps.replay.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -85,6 +128,7 @@ jobs:
             "$E1_MINIMAL_TEST_IMAGE" sh /project/infra/runner_regression.sh > "$RUNNER_TEMP/e1-restricted.log" 2>&1
           printf '%s\n' 'Trusted G1 original input restoration; G2 original 11+10 controls; G3 29,997 RC2.7 checks, 429 effective assertions and 24/35 C2 replay; G4 all required registered modules verified against frozen assertions.'
       - name: Preserve the public-safe verification summary
+        if: steps.replay.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
