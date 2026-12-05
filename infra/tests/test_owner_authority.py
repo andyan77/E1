@@ -11,7 +11,7 @@ import sys
 import unittest
 
 from infra.state_validation import (
-    BOOTSTRAP_PROJECTION, OWNER, validate_projection, validate_projection_binding, validate_state,
+    BOOTSTRAP_PROJECTION, OWNER, RESTORED_FIELD_SHA256, validate_projection, validate_projection_binding, validate_state,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -169,41 +169,30 @@ class OwnerAuthorityTests(unittest.TestCase):
     def test_restored_task_fields_allowed_unknown_fields_rejected(self):
         state = deepcopy(self.base)
         w3 = next(t for t in state["tasks"] if t["task_id"] == "W3")
-        w3["professional_review"] = "asset:E1-REV24-MAIN#deliveries/W3/synthetic.json"
+        w3.update(execution_window="W3-CODEX-01", execution_base_revision=24)
         validate_state(state)
         w3["not_in_mapping"] = 1
         with self.assertRaisesRegex(ValueError, "Unknown required schema fields"):
             validate_state(state)
 
-    def test_restored_fields_are_bound_to_task_and_public_content(self):
+    def test_restored_fields_accept_only_reviewed_historical_values(self):
+        self.assertEqual(sum(len(v) for v in RESTORED_FIELD_SHA256.values()), 36)
         withheld = {"withheld": "BLIND_OR_PRIVATE_STRUCTURED_DATA", "asset_ref": "asset:E1-REV24-MAIN#03_STATE.json",
                     "json_pointer": "/tasks/5/review_dispatch", "sha256": proof("dispatch")}
-        cases = [("W3", "review_dispatch", withheld, None),
-                 ("W3", "review_dispatch", {"reviewer": "05", "package_id": "R-" + "0123456789ABCDEF"}, "withheld pointer"),
-                 ("W3", "review_dispatch", {"reviewer": "05", "original_answer": "SYNTHETIC PRIVATE ANSWER",
-                                            "private_locator": "https://private.example/answer"}, "withheld pointer"),
-                 ("W1", "review_dispatch", withheld, "Unknown required schema fields"),
-                 ("W3", "professional_review", {"note": "R-" + "0123456789ABCDEF"}, "anonymous ID"),
-                 ("W3", "professional_review", {"record": "https://private.example/x"}, "locator"),
-                 ("W2", "independent_review", {"raw_" + "answers": []}, "private review structure"),
-                 ("W2", "independent_review", {"nested": [{"original_answer": "x"}]}, "private review structure"),
-                 ("W1", "progress", "x" * 5000, "supported bound"),
-                 ("W3", "professional_review", {"record": "asset:SYNTHETIC#review_R-" + "0123456789ABCDEF.json"}, "anonymous ID"),
-                 ("W3", "professional_review", {"record": "匿名R-" + "0123456789ABCDEF原答"}, "anonymous ID"),
-                 ("W2", "independent_review", {"A_url": "//" + "drive.google.com/file/d/SYNTHETIC/view"}, "locator"),
-                 ("W2", "independent_review", {"A_url": "drive" + ".google.com/file/d/SYNTHETIC"}, "locator"),
-                 ("W2", "independent_review", {"A_url": "private" + ".example.com/answer"}, "locator"),
-                 ("W3", "review_dispatch", {**withheld, "asset_ref": "asset:"}, "withheld pointer"),
-                 ("W3", "review_dispatch", {**withheld, "json_pointer": "/"}, "withheld pointer")]
-        for task_id, key, value, error in cases:
+        cases = [("W3", "execution_base_revision", 24.0), ("W3", "execution_base_revision", True),
+                 ("W3", "execution_window", "W3-CODEX-01 "), ("W3", "review_dispatch", withheld),
+                 ("W3", "review_dispatch", {"reviewer": "05", "package_id": "R-" + "0123456789ABCDEF"}),
+                 ("W3", "professional_review", {"reviewer": "05", "anonymous_id": {"prefix": "R-", "hex": "0123456789ABCDEF"}}),
+                 ("W3", "professional_review", {"reviewer": "05", "responses": [{"question": 1, "answer": "SYNTHETIC"}]}),
+                 ("W2", "independent_review", {"A_url": "Drive" + ".Google.Com/file/d/SYNTHETIC/view"}),
+                 ("W2", "independent_review", {"A_url": "/mnt/private/reviews/05/SYNTHETIC.json"}),
+                 ("W2", "independent_review", {"A_url": "C:\\private\\reviews\\05\\SYNTHETIC.json"}),
+                 ("W1", "review_dispatch", "W3-CODEX-01")]
+        for task_id, key, value in cases:
             state = deepcopy(self.base)
             next(t for t in state["tasks"] if t["task_id"] == task_id)[key] = value
-            with self.subTest(task=task_id, key=key, error=error):
-                if error is None:
-                    validate_state(state)
-                else:
-                    with self.assertRaisesRegex(ValueError, error):
-                        validate_state(state)
+            with self.subTest(task=task_id, key=key, value=value), self.assertRaises(ValueError):
+                validate_state(state)
 
     def test_projection_cutover_flag_must_be_strict_boolean(self):
         state_raw = self.base_raw

@@ -40,28 +40,64 @@ baseline tasks next_tasks decisions evidence_results pending_submissions
 resume_rule updated_at semantic_addendum_version commander_handoffs
 execution_model""".split())
 TASK_KEYS = ("task_id", "owner_role", "status", "depends_on", "accepted_submission", "next_action")
-# Task records dropped by the engineering projection and restored by migration (P1a mapping).
-RESTORED_TASK_KEYS = {
-    "W1": set("acceptance_record accepted_batches all12_coverage_index progress".split()),
-    "C1": {"acceptance_record"},
-    "W2": set("""acceptance_record archive_reference author_delivery_status closed_revision frozen_spec_index
-independent_review intake_record revision_checklist revision_decision revision_submission submitted_receipt""".split()),
-    "C2": set("acceptance_record accepted_spec_index archive_reference execution_handoff".split()),
-    "W3": set("""anonymization blind_review_status engineering_stage1 execution_base_revision execution_basis_decision
-execution_handoff execution_window material_authoring professional_review review_dispatch revision_decision
-targeted_revision unblinding_checkpoint""".split()),
-    "W4": {"execution_model_reference"}, "M1": {"execution_model_reference"}, "R1": {"execution_model_reference"},
+# Historical task records dropped by the engineering projection and restored by migration.
+# They are frozen history: only the exact values reviewed in P1b (canonical-JSON SHA-256 per
+# task and field) may appear. Any other content, including new structures that could carry
+# reviewer mappings, answers or private locators, needs an approved contract update.
+RESTORED_FIELD_SHA256 = {
+    "W1": {
+        "accepted_batches": "eace2ea15d3cde3a81a33b438a64a105dc676a47e1a109b9cd6f5413aae90ca9",
+        "progress": "1cf631cf9aba3864f6b3392f7f358b4bd46a411cb2161b8c8dc715a8b4b0c4aa",
+        "acceptance_record": "a1d8cbb066191ea63f540355843b40ab52f1001ffd94a671fe3e851649072ec9",
+        "all12_coverage_index": "fd9719b40870d28a8d13fe03b130ad9e831edcf65b55561a810c67e9864f0f3a",
+    },
+    "C1": {
+        "acceptance_record": "682ab4accf3fb66a2aa6f469d97ae5d3ee621216e31b0a2749658fc43f7c4b2d",
+    },
+    "W2": {
+        "submitted_receipt": "c44cd00a7162d2f1fd32c97631981e24c70fc9faaa90499455819f5b85e0e421",
+        "intake_record": "899cf12f53ae21c3ba27380568e05797d42b26c72f7dde173048d699c9225059",
+        "archive_reference": "8d41810b5aa419d706def952800ab24e7224778fb9037da0847461fa65f9f96f",
+        "author_delivery_status": "727e9bd17b077ba162e13ba877135cc6fbc6b30f83da0b34b3e20233f1cc885f",
+        "independent_review": "6cc94635a4d1742a30e15b1d54e929db241f4278f1c83fb66b36f9b5c69ed978",
+        "revision_decision": "5c5d022e30e6c79aca81b5cbdb95934c8c162814266bf1b4c3b8e804c8311452",
+        "revision_checklist": "eedbe802fa62fd7bf94856e0e67396ebce71719681afb17f6fcc68f57711ff11",
+        "revision_submission": "264799835c82c68343a6aa05a84507bb7dff6168ef72f57b278def444ac35e4a",
+        "acceptance_record": "2d2a88ef646e3e6450cc5b45f73b255dd2dd65bac0bd41f907a67aec8db93ee0",
+        "frozen_spec_index": "c35bd5d98e0b27b07b732c1c62e47afaaaf89f9d1fe814115b97a1631094b021",
+        "closed_revision": "56ef67009c5bec3a6945a5ce73c5451684dedb78a84605a7d5fe514b28999637",
+    },
+    "C2": {
+        "execution_handoff": "98ed9f8146a2d1dee7a2c405489d9c315f9efa5e198d35fcfe2ed6c5b96a3ab1",
+        "accepted_spec_index": "c35bd5d98e0b27b07b732c1c62e47afaaaf89f9d1fe814115b97a1631094b021",
+        "acceptance_record": "d2c92a6250fb90603e254c3dd951ae991bdf18f27a626ffa4ed38b694a0dc9d6",
+        "archive_reference": "6319f48ddcd0b97baf3c4080c9cf25f32493051d528d391e255c8ed0dd7767c4",
+    },
+    "W3": {
+        "execution_handoff": "8fdfa01e982a663d88bec3c8fb2eb00528b2e1539f43ea1a68b7523a9558aeba",
+        "execution_window": "d996f4ea076de9805ab49deb7b4618fa4def8beb3b5794a9842ecc80549863bc",
+        "execution_base_revision": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db",
+        "execution_basis_decision": "735ed14827cba17e72178cdfe3ed84a10fcc49f5f61fd8b8289c9f4cedaf625a",
+        "material_authoring": "7c787c16583cc8450746b316e4dce543e5bb2c887992327a7e6a8e21aa341c6e",
+        "blind_review_status": "d147cdc8bef77c369d4b9f25f9e4610a3c6c0f40b8f59cc0a4ca01f4df73db57",
+        "anonymization": "bc5cbfe415ad93d7ac21df7295017eda64caa5ee703cce3cd6b218b90083cbc2",
+        "review_dispatch": "773e76bdeba0bc28edd3ff2dd36af0a4ad8d8ffe4e73e4a73913b00a39d5f6e5",
+        "unblinding_checkpoint": "e235f42fbf44653fd4fd012cc9ecde14a9aabed0cec8bac17020617dd6ca169d",
+        "revision_decision": "8fdfa01e982a663d88bec3c8fb2eb00528b2e1539f43ea1a68b7523a9558aeba",
+        "professional_review": "29d33c7c5bef6ac97465b449fb695475d32765597f3457dd788f5614d92d6740",
+        "engineering_stage1": "9a0a9063d66faf1297a017c859ee640a16ed4fe0909ff35c80a8279728d5ffe6",
+        "targeted_revision": "04b2e9ced2d22d8a529b5f08752f8a3313d77c365ce0383c46b9313d8ad0da17",
+    },
+    "W4": {
+        "execution_model_reference": "02acd3671b295802f63dc3cdf184c646fc8c61a4f2705370ae0a26d458e20787",
+    },
+    "M1": {
+        "execution_model_reference": "02acd3671b295802f63dc3cdf184c646fc8c61a4f2705370ae0a26d458e20787",
+    },
+    "R1": {
+        "execution_model_reference": "02acd3671b295802f63dc3cdf184c646fc8c61a4f2705370ae0a26d458e20787",
+    },
 }
-# Fields whose content is blind-review structure: only a withheld pointer may be public.
-WITHHELD_ONLY = {("W3", "review_dispatch")}
-WITHHELD_KEYS = {"withheld", "asset_ref", "json_pointer", "sha256"}
-PRIVATE_KEYS = {"sealed_rounds", "anonymous_mapping", "reference_judgments", "raw_answers", "sealed_round_attempts",
-                "answers", "original_answer", "answer_text", "mapping", "package_id", "case_id", "anonymous_case_id"}
-# No word boundaries: IDs embedded in file names or CJK text must still match.
-ANONYMOUS_ID = re.compile(r"[A-Z]-[0-9A-F]{16}")
-# Locators with or without a scheme: "//host", known storage hosts, or a bare host/path.
-LOCATOR = re.compile(r"//|(?:drive|docs)\.google\.|[A-Za-z0-9-]+\.(?:com|net|org|io|cn|dev|app|ai|co)(?:[/:]|$|[^A-Za-z0-9])")
-MAX_RESTORED_FIELD_BYTES = 4096
 BOOTSTRAP_PROJECTION = {
     "schema": "E1_STATE_PROJECTION_V1",
     "state_revision": 24,
@@ -111,12 +147,14 @@ def _hash(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
+def _canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":")).encode("utf8")
+
+
 def _same_json(left, right):
     """Compare frozen JSON without Python's bool/int/float equality coercion."""
-    def canonical(value):
-        return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
-                          separators=(",", ":")).encode("utf8")
-    return canonical(left) == canonical(right)
+    return _canonical(left) == _canonical(right)
 
 
 def _reference(value):
@@ -149,9 +187,11 @@ def validate_state(state):
     for task in state["tasks"]:
         task_id = task.get("task_id")
         require(isinstance(task_id, str) and task_id in TASK_IDS and task_id not in tasks, "Invalid or duplicate task")
-        _keys(task, TASK_KEYS, RESTORED_TASK_KEYS.get(task_id, ()))
-        for key in task.keys() - set(TASK_KEYS) - {"metadata"}:
-            _restored_value(task_id, key, task[key])
+        restored = RESTORED_FIELD_SHA256.get(task_id, {})
+        _keys(task, TASK_KEYS, restored)
+        for key in task.keys() & restored.keys():
+            require(sha256(_canonical(task[key])).hexdigest() == restored[key],
+                    "Restored field differs from the reviewed historical value")
         require(isinstance(task["status"], str) and task["status"] in STATES, "Unknown task state")
         deps = task["depends_on"]
         require(isinstance(deps, list) and all(isinstance(d, str) for d in deps)
@@ -184,28 +224,6 @@ def validate_state(state):
         require(isinstance(affected, list) and all(isinstance(k, str) and k in tasks for k in affected)
                 and len(set(affected)) == len(affected), "Invalid decision task binding")
     return tasks
-
-
-def _restored_value(task_id, key, value):
-    """Restored history is public: bounded, no locators, anonymous IDs or private answer structures."""
-    if (task_id, key) in WITHHELD_ONLY:
-        require(isinstance(value, dict) and value.keys() == WITHHELD_KEYS
-                and value["withheld"] == "BLIND_OR_PRIVATE_STRUCTURED_DATA" and _hash(value["sha256"])
-                and isinstance(value["asset_ref"], str) and re.fullmatch(r"asset:[A-Z0-9-]+#[^\s#]+", value["asset_ref"])
-                and isinstance(value["json_pointer"], str) and re.fullmatch(r"/tasks/\d+/" + key, value["json_pointer"]),
-                "Blind-review field must be a withheld pointer")
-    raw = json.dumps(value, ensure_ascii=False, allow_nan=False)
-    require(len(raw.encode("utf8")) <= MAX_RESTORED_FIELD_BYTES, "Restored field exceeds the supported bound")
-    require(not LOCATOR.search(raw) and not ANONYMOUS_ID.search(raw), "Restored field carries a locator or anonymous ID")
-    def keys(item):
-        if isinstance(item, dict):
-            require(not item.keys() & PRIVATE_KEYS, "Restored field carries private review structure")
-            for child in item.values():
-                keys(child)
-        elif isinstance(item, list):
-            for child in item:
-                keys(child)
-    keys(value)
 
 
 def state_authority(state):
