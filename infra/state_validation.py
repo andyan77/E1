@@ -41,13 +41,24 @@ resume_rule updated_at semantic_addendum_version commander_handoffs
 execution_model""".split())
 TASK_KEYS = ("task_id", "owner_role", "status", "depends_on", "accepted_submission", "next_action")
 # Task records dropped by the engineering projection and restored by migration (P1a mapping).
-RESTORED_TASK_KEYS = set("""acceptance_record accepted_batches all12_coverage_index progress
-archive_reference author_delivery_status closed_revision frozen_spec_index independent_review
-intake_record revision_checklist revision_decision revision_submission submitted_receipt
-accepted_spec_index execution_handoff anonymization blind_review_status engineering_stage1
-execution_base_revision execution_basis_decision execution_window material_authoring
-professional_review review_dispatch targeted_revision unblinding_checkpoint
-execution_model_reference""".split())
+RESTORED_TASK_KEYS = {
+    "W1": set("acceptance_record accepted_batches all12_coverage_index progress".split()),
+    "C1": {"acceptance_record"},
+    "W2": set("""acceptance_record archive_reference author_delivery_status closed_revision frozen_spec_index
+independent_review intake_record revision_checklist revision_decision revision_submission submitted_receipt""".split()),
+    "C2": set("acceptance_record accepted_spec_index archive_reference execution_handoff".split()),
+    "W3": set("""anonymization blind_review_status engineering_stage1 execution_base_revision execution_basis_decision
+execution_handoff execution_window material_authoring professional_review review_dispatch revision_decision
+targeted_revision unblinding_checkpoint""".split()),
+    "W4": {"execution_model_reference"}, "M1": {"execution_model_reference"}, "R1": {"execution_model_reference"},
+}
+# Fields whose content is blind-review structure: only a withheld pointer may be public.
+WITHHELD_ONLY = {("W3", "review_dispatch")}
+WITHHELD_KEYS = {"withheld", "asset_ref", "json_pointer", "sha256"}
+PRIVATE_KEYS = {"sealed_rounds", "anonymous_mapping", "reference_judgments", "raw_answers", "sealed_round_attempts",
+                "answers", "original_answer", "answer_text", "mapping", "package_id", "case_id", "anonymous_case_id"}
+ANONYMOUS_ID = re.compile(r"\b[A-Z]-[0-9A-F]{16}\b")
+MAX_RESTORED_FIELD_BYTES = 4096
 BOOTSTRAP_PROJECTION = {
     "schema": "E1_STATE_PROJECTION_V1",
     "state_revision": 24,
@@ -133,9 +144,11 @@ def validate_state(state):
         require(isinstance(state[key], list), "Invalid state collection")
     tasks = {}
     for task in state["tasks"]:
-        _keys(task, TASK_KEYS, RESTORED_TASK_KEYS)
-        task_id = task["task_id"]
+        task_id = task.get("task_id")
         require(isinstance(task_id, str) and task_id in TASK_IDS and task_id not in tasks, "Invalid or duplicate task")
+        _keys(task, TASK_KEYS, RESTORED_TASK_KEYS.get(task_id, ()))
+        for key in task.keys() - set(TASK_KEYS) - {"metadata"}:
+            _restored_value(task_id, key, task[key])
         require(isinstance(task["status"], str) and task["status"] in STATES, "Unknown task state")
         deps = task["depends_on"]
         require(isinstance(deps, list) and all(isinstance(d, str) for d in deps)
@@ -170,6 +183,28 @@ def validate_state(state):
     return tasks
 
 
+def _restored_value(task_id, key, value):
+    """Restored history is public: bounded, no locators, anonymous IDs or private answer structures."""
+    if (task_id, key) in WITHHELD_ONLY:
+        require(isinstance(value, dict) and value.keys() == WITHHELD_KEYS
+                and value["withheld"] == "BLIND_OR_PRIVATE_STRUCTURED_DATA" and _hash(value["sha256"])
+                and isinstance(value["asset_ref"], str) and value["asset_ref"].startswith("asset:")
+                and isinstance(value["json_pointer"], str) and value["json_pointer"].startswith("/"),
+                "Blind-review field must be a withheld pointer")
+    raw = json.dumps(value, ensure_ascii=False, allow_nan=False)
+    require(len(raw.encode("utf8")) <= MAX_RESTORED_FIELD_BYTES, "Restored field exceeds the supported bound")
+    require("://" not in raw and not ANONYMOUS_ID.search(raw), "Restored field carries a locator or anonymous ID")
+    def keys(item):
+        if isinstance(item, dict):
+            require(not item.keys() & PRIVATE_KEYS, "Restored field carries private review structure")
+            for child in item.values():
+                keys(child)
+        elif isinstance(item, list):
+            for child in item:
+                keys(child)
+    keys(value)
+
+
 def state_authority(state):
     session = state.get("commander_session")
     return re.split(r"[:：]", session)[0] if isinstance(session, str) else None
@@ -196,7 +231,8 @@ def validate_projection_binding(state_raw, projection_raw):
     _keys(projection, BOOTSTRAP_PROJECTION.keys())
     require(projection["schema"] == "E1_STATE_PROJECTION_V1", "Unsupported state projection schema")
     require(projection["authority"] in PUBLISHERS
-            and (projection["formal_publisher"], projection["formal_cutover_authorized"]) == PUBLISHERS[projection["authority"]],
+            and projection["formal_publisher"] == PUBLISHERS[projection["authority"]][0]
+            and projection["formal_cutover_authorized"] is PUBLISHERS[projection["authority"]][1],
             "Formal publisher or cutover requires separate authorization")
     require(state_authority(state) == projection["authority"], "State commander does not match projection authority")
     require(type(projection["state_revision"]) is int and projection["state_revision"] == state["state_revision"]

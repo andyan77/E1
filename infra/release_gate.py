@@ -43,6 +43,8 @@ def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, au
     record=json.loads(raw)
     if authority==OWNER:
         validate_validity(record, now)
+        require(isinstance(record.get("user_instruction"),str) and record["user_instruction"].strip(),
+                "Owner release authorization must quote the user instruction")
     require(record["authority"]==authority and record["status"]=="FORMAL_RELEASE_AUTHORIZED"
             and record["decision_id"] and record["release_tag"]==tag and record["commit_sha"]==sha
             and record["state_revision"]==state["state_revision"] and record["semantic_version"]==state["semantic_version"],

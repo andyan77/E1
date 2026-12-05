@@ -125,6 +125,8 @@
         "test_owner_authority.OwnerAuthorityTests.test_owner_continuation_requires_non_cutover_owner_authorization",
         "test_owner_authority.OwnerAuthorityTests.test_owner_disposition_requires_user_owner_decision",
         "test_owner_authority.OwnerAuthorityTests.test_owner_projection_must_chain_to_base_state",
+        "test_owner_authority.OwnerAuthorityTests.test_projection_cutover_flag_must_be_strict_boolean",
+        "test_owner_authority.OwnerAuthorityTests.test_restored_fields_are_bound_to_task_and_public_content",
         "test_owner_authority.OwnerAuthorityTests.test_restored_task_fields_allowed_unknown_fields_rejected",
         "test_owner_authority.OwnerReleaseGateTests.test_owner_release_authorization_within_validity_passes",
         "test_owner_authority.OwnerReleaseGateTests.test_owner_release_rejects_expired_missing_window_or_wrong_authority"

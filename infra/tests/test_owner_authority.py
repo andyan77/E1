@@ -175,6 +175,44 @@ class OwnerAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown required schema fields"):
             validate_state(state)
 
+    def test_restored_fields_are_bound_to_task_and_public_content(self):
+        withheld = {"withheld": "BLIND_OR_PRIVATE_STRUCTURED_DATA", "asset_ref": "asset:E1-REV24-MAIN#03_STATE.json",
+                    "json_pointer": "/tasks/5/review_dispatch", "sha256": proof("dispatch")}
+        cases = [("W3", "review_dispatch", withheld, None),
+                 ("W3", "review_dispatch", {"reviewer": "05", "package_id": "R-" + "0123456789ABCDEF"}, "withheld pointer"),
+                 ("W3", "review_dispatch", {"reviewer": "05", "original_answer": "SYNTHETIC PRIVATE ANSWER",
+                                            "private_locator": "https://private.example/answer"}, "withheld pointer"),
+                 ("W1", "review_dispatch", withheld, "Unknown required schema fields"),
+                 ("W3", "professional_review", {"note": "R-" + "0123456789ABCDEF"}, "anonymous ID"),
+                 ("W3", "professional_review", {"record": "https://private.example/x"}, "locator"),
+                 ("W2", "independent_review", {"raw_" + "answers": []}, "private review structure"),
+                 ("W2", "independent_review", {"nested": [{"original_answer": "x"}]}, "private review structure"),
+                 ("W1", "progress", "x" * 5000, "supported bound")]
+        for task_id, key, value, error in cases:
+            state = deepcopy(self.base)
+            next(t for t in state["tasks"] if t["task_id"] == task_id)[key] = value
+            with self.subTest(task=task_id, key=key, error=error):
+                if error is None:
+                    validate_state(state)
+                else:
+                    with self.assertRaisesRegex(ValueError, error):
+                        validate_state(state)
+
+    def test_projection_cutover_flag_must_be_strict_boolean(self):
+        state_raw = self.base_raw
+        for value in (0, 0.0, None, "false"):
+            legacy = json.loads((FIXTURE_ROOT / "projection.json").read_bytes())
+            legacy["formal_cutover_authorized"] = value
+            with self.subTest(legacy=value), self.assertRaisesRegex(ValueError, "cutover requires separate"):
+                validate_projection_binding(state_raw, encode(legacy))
+        state = self.cutover_state()
+        raw = encode(state)
+        for value in (1, 1.0, "true"):
+            projection = owner_projection(raw, state, self.base_raw)
+            projection["formal_cutover_authorized"] = value
+            with self.subTest(owner=value), self.assertRaisesRegex(ValueError, "cutover requires separate"):
+                validate_projection_binding(raw, encode(projection))
+
     def test_commander_must_match_projection_authority(self):
         state = self.cutover_state()
         state_raw = encode(state)
@@ -199,7 +237,8 @@ class OwnerReleaseGateTests(unittest.TestCase):
         receipt_raw = json.dumps(receipt, sort_keys=True).encode("utf8")
         self.record = {"authority": OWNER, "status": "FORMAL_RELEASE_AUTHORIZED", "decision_id": "SYNTHETIC_TEST_ONLY",
                        "commit_sha": sha, "semantic_version": "0.2.0", **receipt,
-                       "release_bundle_manifest_sha256": digest(receipt_raw), "issued_at": ISSUED, "expires_at": EXPIRES}
+                       "release_bundle_manifest_sha256": digest(receipt_raw), "issued_at": ISSUED, "expires_at": EXPIRES,
+                       "user_instruction": "合成测试：用户指示发布 e1-v0.1.0"}
         self.arguments = dict(tag="e1-v0.1.0", sha=sha, ref="refs/heads/main", state=self.state,
                               receipt_raw=receipt_raw, authority=OWNER, now=NOW)
 
@@ -215,10 +254,13 @@ class OwnerReleaseGateTests(unittest.TestCase):
                        {"authority": "CTRL-E1-003"}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.run_gate({**self.record, **change})
-        record = dict(self.record)
-        del record["expires_at"]
-        with self.assertRaises(ValueError):
-            self.run_gate(record)
+        for field in ("expires_at", "issued_at", "user_instruction"):
+            record = dict(self.record)
+            del record[field]
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                self.run_gate(record)
+        with self.assertRaisesRegex(ValueError, "quote the user instruction"):
+            self.run_gate({**self.record, "user_instruction": " "})
         with self.assertRaisesRegex(ValueError, "Unknown release authority"):
             self.run_gate(self.record, authority="SOMEONE")
 
