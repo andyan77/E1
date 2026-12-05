@@ -8,6 +8,9 @@ import sys
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from state_validation import AUTHORITY, OWNER, PUBLISHERS, validate_validity  # noqa: E402
+
 
 def require(ok, detail):
     if not ok:
@@ -25,7 +28,7 @@ def api(relative, params=None):
         return json.load(result)
 
 
-def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw):
+def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, authority=AUTHORITY, now=None):
     """Check local bindings; callers supply an independently registered anchor.
 
     This function has no publishing or network side effects, so the allow path
@@ -35,9 +38,14 @@ def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw):
     require(re.fullmatch(r"e1-v[0-9]+\.[0-9]+\.[0-9]+",tag),"Version tag syntax")
     require(re.fullmatch(r"[0-9a-f]{40}",sha),"Exact commit SHA required")
     require(ref=="refs/heads/main","Formal release only runs on main")
-    require(anchor and sha256(raw).hexdigest()==anchor,"No independently registered CTRL-E1-003 authorization for this release")
+    require(authority in PUBLISHERS,"Unknown release authority")
+    require(anchor and sha256(raw).hexdigest()==anchor,"No independently registered release authorization")
     record=json.loads(raw)
-    require(record["authority"]=="CTRL-E1-003" and record["status"]=="FORMAL_RELEASE_AUTHORIZED"
+    if authority==OWNER:
+        validate_validity(record, now)
+        require(isinstance(record.get("user_instruction"),str) and record["user_instruction"].strip(),
+                "Owner release authorization must quote the user instruction")
+    require(record["authority"]==authority and record["status"]=="FORMAL_RELEASE_AUTHORIZED"
             and record["decision_id"] and record["release_tag"]==tag and record["commit_sha"]==sha
             and record["state_revision"]==state["state_revision"] and record["semantic_version"]==state["semantic_version"],
             "Authorization is out of scope")
@@ -85,10 +93,11 @@ def main():
     raw=os.environ.get("E1_CONTROLLER_AUTHORIZATION","").encode("utf8")
     anchor=os.environ.get("E1_CONTROLLER_AUTHORIZATION_SHA256","")
     # Reject absent authorization before trying to read a not-yet-issued receipt.
-    require(anchor and sha256(raw).hexdigest()==anchor,"No independently registered CTRL-E1-003 authorization for this release")
+    require(anchor and sha256(raw).hexdigest()==anchor,"No independently registered release authorization")
+    authority=json.loads(Path("infra/state_projection.json").read_bytes())["authority"]
     validate_authorization(tag=tag,sha=sha,ref=os.environ["GITHUB_REF"],raw=raw,anchor=anchor,
                            state=json.loads(Path("03_STATE.json").read_bytes()),
-                           receipt_raw=Path("infra/formal_release_receipt.json").read_bytes())
+                           receipt_raw=Path("infra/formal_release_receipt.json").read_bytes(),authority=authority)
     statuses=api(f"commits/{sha}/statuses", {"per_page":100})
     trusted=next((s for s in statuses if s["context"]=="E1 Trusted Regression"),None)
     prefix=os.environ["GITHUB_SERVER_URL"]+"/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"

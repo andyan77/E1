@@ -246,8 +246,8 @@
     },
     {
       "path": "infra/control_inventory.json",
-      "sha256": "d46eee601dc7dd3e1d04185d419abb6bca02fc9bf785f47c91a283a1193bb12f",
-      "bytes": 9549
+      "sha256": "cc1837ec45144d5fa5462164c9b016ead87ffab405246b2b5efca98d7972fee9",
+      "bytes": 11107
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/release_gate.py",
-      "sha256": "c24534e9153c56738be7ab5a7c9caa02c92a5ec7a1efffd3b1dda07f1ea85af1",
-      "bytes": 6246
+      "sha256": "54e999117fd1cc8efd2ddd0824259631ae7fc50b25d7e7633cae8eeeb6827d50",
+      "bytes": 6799
     },
     {
       "path": "infra/run_controls.py",
@@ -306,13 +306,13 @@
     },
     {
       "path": "infra/state_validation.py",
-      "sha256": "d66cc5fa0567862d72d389c147941ea5289d8ef8c845d8a82090bcfaee5cffc1",
-      "bytes": 16561
+      "sha256": "550ec147e0333443ef04ccb073cfb090f04f218420f78f45d89cfdcf6415ac7b",
+      "bytes": 23725
     },
     {
       "path": "infra/tests/fixtures/bootstrap/README.md",
-      "bytes": 318,
-      "sha256": "f9e724bcb65dc8a8ef631ac781a0307bebb59d6d17998c8b84f50a13f95a50de"
+      "sha256": "f9e724bcb65dc8a8ef631ac781a0307bebb59d6d17998c8b84f50a13f95a50de",
+      "bytes": 318
     },
     {
       "path": "infra/tests/fixtures/bootstrap/projection.json",
@@ -330,19 +330,24 @@
       "bytes": 1368
     },
     {
+      "path": "infra/tests/test_owner_authority.py",
+      "sha256": "4f5e38fa37d92686fae813ba320547c96b967d022398e4118d8cc74b8cb1d711",
+      "bytes": 15618
+    },
+    {
       "path": "infra/tests/test_release_gate.py",
       "sha256": "e9952753154627c30dae6782101d9977de7aa25f07500a075eab12be663fdf44",
       "bytes": 7347
     },
     {
       "path": "infra/tests/test_state_validation.py",
-      "bytes": 19543,
-      "sha256": "190d15060eb150f2b6ff1d995fe3d75c5dde591ee0ed50e34c9d04dbd9ecc21d"
+      "sha256": "190d15060eb150f2b6ff1d995fe3d75c5dde591ee0ed50e34c9d04dbd9ecc21d",
+      "bytes": 19543
     },
     {
       "path": "infra/tests/test_trusted_workspace.py",
-      "bytes": 18888,
-      "sha256": "7118a22fe419bea0066f9f3d2d0526226efbf4cc4f5c25920ce57e8a24cc9133"
+      "sha256": "7118a22fe419bea0066f9f3d2d0526226efbf4cc4f5c25920ce57e8a24cc9133",
+      "bytes": 18888
     },
     {
       "path": "infra/tests/test_verification.py",

@@ -6,6 +6,7 @@ digest from outside the candidate tree. An authority label or a candidate-suppli
 digest is not an authorization. Private evidence is bound by digest, not published
 or required to exist in this public repository.
 """
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import PurePosixPath
@@ -13,6 +14,12 @@ import re
 
 
 AUTHORITY = "CTRL-E1-003"
+# The user owns the project directly once the commander protocol is cancelled.
+# Until a separately authorized cutover, the legacy authority remains valid.
+OWNER = "E1_USER_OWNER"
+PUBLISHERS = {AUTHORITY: ("DRIVE_CTRL-E1-003", False), OWNER: ("GITHUB_MAIN", True)}
+DISPOSITION_AUTHORITIES = {AUTHORITY: ("COMMAND", "COMMAND_ACCEPTANCE"), OWNER: ("USER_OWNER",)}
+MAX_AUTHORIZATION_VALIDITY = timedelta(days=14)
 STATES = {"QUEUED", "READY", "WORKING", "SUBMITTED", "REVISION", "ACCEPTED"}
 TRANSITIONS = {
     "QUEUED": {"READY"}, "READY": {"WORKING"},
@@ -32,6 +39,65 @@ command_document_url collaboration_folder_url commander_session current_phase
 baseline tasks next_tasks decisions evidence_results pending_submissions
 resume_rule updated_at semantic_addendum_version commander_handoffs
 execution_model""".split())
+TASK_KEYS = ("task_id", "owner_role", "status", "depends_on", "accepted_submission", "next_action")
+# Historical task records dropped by the engineering projection and restored by migration.
+# They are frozen history: only the exact values reviewed in P1b (canonical-JSON SHA-256 per
+# task and field) may appear. Any other content, including new structures that could carry
+# reviewer mappings, answers or private locators, needs an approved contract update.
+RESTORED_FIELD_SHA256 = {
+    "W1": {
+        "accepted_batches": "eace2ea15d3cde3a81a33b438a64a105dc676a47e1a109b9cd6f5413aae90ca9",
+        "progress": "1cf631cf9aba3864f6b3392f7f358b4bd46a411cb2161b8c8dc715a8b4b0c4aa",
+        "acceptance_record": "a1d8cbb066191ea63f540355843b40ab52f1001ffd94a671fe3e851649072ec9",
+        "all12_coverage_index": "fd9719b40870d28a8d13fe03b130ad9e831edcf65b55561a810c67e9864f0f3a",
+    },
+    "C1": {
+        "acceptance_record": "682ab4accf3fb66a2aa6f469d97ae5d3ee621216e31b0a2749658fc43f7c4b2d",
+    },
+    "W2": {
+        "submitted_receipt": "c44cd00a7162d2f1fd32c97631981e24c70fc9faaa90499455819f5b85e0e421",
+        "intake_record": "899cf12f53ae21c3ba27380568e05797d42b26c72f7dde173048d699c9225059",
+        "archive_reference": "8d41810b5aa419d706def952800ab24e7224778fb9037da0847461fa65f9f96f",
+        "author_delivery_status": "727e9bd17b077ba162e13ba877135cc6fbc6b30f83da0b34b3e20233f1cc885f",
+        "independent_review": "6cc94635a4d1742a30e15b1d54e929db241f4278f1c83fb66b36f9b5c69ed978",
+        "revision_decision": "5c5d022e30e6c79aca81b5cbdb95934c8c162814266bf1b4c3b8e804c8311452",
+        "revision_checklist": "eedbe802fa62fd7bf94856e0e67396ebce71719681afb17f6fcc68f57711ff11",
+        "revision_submission": "264799835c82c68343a6aa05a84507bb7dff6168ef72f57b278def444ac35e4a",
+        "acceptance_record": "2d2a88ef646e3e6450cc5b45f73b255dd2dd65bac0bd41f907a67aec8db93ee0",
+        "frozen_spec_index": "c35bd5d98e0b27b07b732c1c62e47afaaaf89f9d1fe814115b97a1631094b021",
+        "closed_revision": "56ef67009c5bec3a6945a5ce73c5451684dedb78a84605a7d5fe514b28999637",
+    },
+    "C2": {
+        "execution_handoff": "98ed9f8146a2d1dee7a2c405489d9c315f9efa5e198d35fcfe2ed6c5b96a3ab1",
+        "accepted_spec_index": "c35bd5d98e0b27b07b732c1c62e47afaaaf89f9d1fe814115b97a1631094b021",
+        "acceptance_record": "d2c92a6250fb90603e254c3dd951ae991bdf18f27a626ffa4ed38b694a0dc9d6",
+        "archive_reference": "6319f48ddcd0b97baf3c4080c9cf25f32493051d528d391e255c8ed0dd7767c4",
+    },
+    "W3": {
+        "execution_handoff": "8fdfa01e982a663d88bec3c8fb2eb00528b2e1539f43ea1a68b7523a9558aeba",
+        "execution_window": "d996f4ea076de9805ab49deb7b4618fa4def8beb3b5794a9842ecc80549863bc",
+        "execution_base_revision": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db",
+        "execution_basis_decision": "735ed14827cba17e72178cdfe3ed84a10fcc49f5f61fd8b8289c9f4cedaf625a",
+        "material_authoring": "7c787c16583cc8450746b316e4dce543e5bb2c887992327a7e6a8e21aa341c6e",
+        "blind_review_status": "d147cdc8bef77c369d4b9f25f9e4610a3c6c0f40b8f59cc0a4ca01f4df73db57",
+        "anonymization": "bc5cbfe415ad93d7ac21df7295017eda64caa5ee703cce3cd6b218b90083cbc2",
+        "review_dispatch": "773e76bdeba0bc28edd3ff2dd36af0a4ad8d8ffe4e73e4a73913b00a39d5f6e5",
+        "unblinding_checkpoint": "e235f42fbf44653fd4fd012cc9ecde14a9aabed0cec8bac17020617dd6ca169d",
+        "revision_decision": "8fdfa01e982a663d88bec3c8fb2eb00528b2e1539f43ea1a68b7523a9558aeba",
+        "professional_review": "29d33c7c5bef6ac97465b449fb695475d32765597f3457dd788f5614d92d6740",
+        "engineering_stage1": "9a0a9063d66faf1297a017c859ee640a16ed4fe0909ff35c80a8279728d5ffe6",
+        "targeted_revision": "04b2e9ced2d22d8a529b5f08752f8a3313d77c365ce0383c46b9313d8ad0da17",
+    },
+    "W4": {
+        "execution_model_reference": "02acd3671b295802f63dc3cdf184c646fc8c61a4f2705370ae0a26d458e20787",
+    },
+    "M1": {
+        "execution_model_reference": "02acd3671b295802f63dc3cdf184c646fc8c61a4f2705370ae0a26d458e20787",
+    },
+    "R1": {
+        "execution_model_reference": "02acd3671b295802f63dc3cdf184c646fc8c61a4f2705370ae0a26d458e20787",
+    },
+}
 BOOTSTRAP_PROJECTION = {
     "schema": "E1_STATE_PROJECTION_V1",
     "state_revision": 24,
@@ -81,12 +147,14 @@ def _hash(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
+def _canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":")).encode("utf8")
+
+
 def _same_json(left, right):
     """Compare frozen JSON without Python's bool/int/float equality coercion."""
-    def canonical(value):
-        return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
-                          separators=(",", ":")).encode("utf8")
-    return canonical(left) == canonical(right)
+    return _canonical(left) == _canonical(right)
 
 
 def _reference(value):
@@ -108,8 +176,7 @@ def validate_state(state):
     require(state["project_id"] == "E1_RC3", "Unsupported project")
     require(type(state["state_revision"]) is int and state["state_revision"] > 0, "Invalid state revision")
     require(all(state[key] == value for key, value in SUPPORTED_VERSIONS.items()), "Unsupported semantic or interface version")
-    require(isinstance(state["commander_session"], str)
-            and re.split(r"[:：]", state["commander_session"])[0] == AUTHORITY, "Unsupported commander")
+    require(state_authority(state) in PUBLISHERS, "Unsupported commander")
     for key in ("release_id", "current_phase", "updated_at", "resume_rule", "repository_url",
                 "command_document_url", "collaboration_folder_url"):
         require(isinstance(state[key], str) and bool(state[key].strip()), "Missing state text")
@@ -118,9 +185,13 @@ def validate_state(state):
         require(isinstance(state[key], list), "Invalid state collection")
     tasks = {}
     for task in state["tasks"]:
-        _keys(task, ("task_id", "owner_role", "status", "depends_on", "accepted_submission", "next_action"))
-        task_id = task["task_id"]
+        task_id = task.get("task_id")
         require(isinstance(task_id, str) and task_id in TASK_IDS and task_id not in tasks, "Invalid or duplicate task")
+        restored = RESTORED_FIELD_SHA256.get(task_id, {})
+        _keys(task, TASK_KEYS, restored)
+        for key in task.keys() & restored.keys():
+            require(sha256(_canonical(task[key])).hexdigest() == restored[key],
+                    "Restored field differs from the reviewed historical value")
         require(isinstance(task["status"], str) and task["status"] in STATES, "Unknown task state")
         deps = task["depends_on"]
         require(isinstance(deps, list) and all(isinstance(d, str) for d in deps)
@@ -155,14 +226,36 @@ def validate_state(state):
     return tasks
 
 
+def state_authority(state):
+    session = state.get("commander_session")
+    return re.split(r"[:：]", session)[0] if isinstance(session, str) else None
+
+
+def _instant(value):
+    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value),
+            "Authorization time must be UTC seconds (YYYY-MM-DDTHH:MM:SSZ)")
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def validate_validity(record, now=None):
+    """Owner authorizations are short-lived: issued, not expired, bounded window."""
+    issued, expires = _instant(record.get("issued_at")), _instant(record.get("expires_at"))
+    now = now or datetime.now(timezone.utc)
+    require(issued < expires <= issued + MAX_AUTHORIZATION_VALIDITY, "Authorization validity window is invalid")
+    require(issued <= now < expires, "Authorization is not yet valid or has expired")
+
+
 def validate_projection_binding(state_raw, projection_raw):
     """Public self-consistency only. This result does not authorize a state change."""
     state, projection = _read(state_raw), _read(projection_raw)
     validate_state(state)
     _keys(projection, BOOTSTRAP_PROJECTION.keys())
     require(projection["schema"] == "E1_STATE_PROJECTION_V1", "Unsupported state projection schema")
-    require(projection["authority"] == AUTHORITY and projection["formal_publisher"] == "DRIVE_CTRL-E1-003"
-            and projection["formal_cutover_authorized"] is False, "Formal publisher or cutover requires separate authorization")
+    require(projection["authority"] in PUBLISHERS
+            and projection["formal_publisher"] == PUBLISHERS[projection["authority"]][0]
+            and projection["formal_cutover_authorized"] is PUBLISHERS[projection["authority"]][1],
+            "Formal publisher or cutover requires separate authorization")
+    require(state_authority(state) == projection["authority"], "State commander does not match projection authority")
     require(type(projection["state_revision"]) is int and projection["state_revision"] == state["state_revision"]
             and projection["decision_id"] == state["decisions"][-1]["decision_id"], "Projection revision or decision mismatch")
     require(all(_hash(projection[k]) for k in ("source_master_sha256", "source_state_sha256", "projected_state_sha256")),
@@ -172,7 +265,7 @@ def validate_projection_binding(state_raw, projection_raw):
 
 
 def validate_projection(candidate_state_raw, candidate_projection_raw, *, trusted_state_raw=None,
-                        trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None):
+                        trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None, now=None):
     """Validate independently authorized advancement from a trusted base snapshot.
 
     The caller supplies trust: use protected verifier Git objects and an externally
@@ -215,14 +308,32 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
                 if t["status"] == "ACCEPTED"), "Historical accepted submission changed")
     require(all(projection[k] != base_projection[k] for k in ("source_master_sha256", "source_state_sha256")),
             "New formal state requires new source snapshot digests")
+    base_authority, authority = base_projection["authority"], projection["authority"]
+    require(base_authority == authority or (base_authority, authority) == (AUTHORITY, OWNER),
+            "Authority can only move from the commander to the user owner")
+    if authority == OWNER:
+        # Git is the formal source: the state is its own source and chains to the base state.
+        require(projection["source_state_sha256"] == projection["projected_state_sha256"]
+                and projection["source_master_sha256"] == sha256(trusted_state_raw).hexdigest(),
+                "Owner projection must chain to the trusted base state")
     require(isinstance(authorization_raw, bytes) and _hash(authorization_sha256), "Missing independently registered state authorization")
     require(sha256(authorization_raw).hexdigest() == authorization_sha256, "State authorization digest mismatch")
     authorization = _read(authorization_raw)
-    _keys(authorization, ("schema", "status", "authority", "base_revision", "base_state_sha256",
-                          "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions"))
-    require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V1"
-            and authorization["status"] == "STATE_PROJECTION_AUTHORIZED"
-            and authorization["authority"] == base_projection["authority"], "Invalid state authorization")
+    common = ("schema", "status", "authority", "base_revision", "base_state_sha256",
+              "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions")
+    if authority == OWNER:
+        _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction"))
+        require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V2" and authorization["authority"] == OWNER,
+                "Invalid state authorization")
+        require(authorization["cutover"] is (base_authority != OWNER), "Cutover flag does not match the authority change")
+        require(isinstance(authorization["user_instruction"], str) and authorization["user_instruction"].strip(),
+                "Owner authorization must quote the user instruction")
+        validate_validity(authorization, now)
+    else:
+        _keys(authorization, common)
+        require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V1" and authorization["authority"] == AUTHORITY,
+                "Invalid state authorization")
+    require(authorization["status"] == "STATE_PROJECTION_AUTHORIZED", "Invalid state authorization")
     expected = {"base_revision": base["state_revision"], "base_state_sha256": sha256(trusted_state_raw).hexdigest(),
                 "state_revision": state["state_revision"], "projected_state_sha256": sha256(candidate_state_raw).hexdigest(),
                 "projection_sha256": sha256(candidate_projection_raw).hexdigest(), "decision_id": projection["decision_id"]}
@@ -249,7 +360,7 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
         require(_hash(transition["record_sha256"]), "Transition lacks evidence digest")
         if end in ("ACCEPTED", "REVISION"):
             require(transition["decision_id"] in new_decisions, "Disposition requires a new commander decision")
-            require(decision["authority"] in ("COMMAND", "COMMAND_ACCEPTANCE")
+            require(decision["authority"] in DISPOSITION_AUTHORITIES[authority]
                     and decision.get("source") == transition["record_ref"], "Disposition lacks a commander decision")
         if end == "ACCEPTED":
             require(transition.get("submission_ref") == tasks[task_id]["accepted_submission"]
