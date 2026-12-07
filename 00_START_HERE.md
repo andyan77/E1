@@ -17,6 +17,7 @@
 
 - 当前已实跑开发候选：[E1-JF-DEV-0.1](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/receipt.json)
 - E1 审查试用：[专业补充入口](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md)
+- [Issue #12 开工实跑、交审与 G1 开发证据](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/ISSUE12-START.md)。
 
 ## 当前执行动作
 
