@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "0c54ee4c1ceb94c7a69108669e0dbc20f6dcb4519a89ca9eb8a8f32163e5ac39",
-      "bytes": 1782
+      "sha256": "a471eaf3e4fab155aebaabeb9aa391f85a295d0314e41191dc940524817cb54b",
+      "bytes": 6374
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
