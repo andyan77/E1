@@ -36,7 +36,7 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 
 同一决定下的执行检查点可继续引用已有决定；新 ACCEPTED/REVISION 处置须有相应正式决定。跨快照推进提供有序迁移记录，检查每一步的前置依赖。私有回执只绑定路径和摘要，不要求公开原件。`infra/tests/fixtures/bootstrap/` 固定迁移原字节，仅作历史兼容与合成推进的独立测试输入；不得随正式状态更新刷新。状态及可信装配测试从夹具派生修订、决定与连续迁移，合成样例不构成生产授权。
 
-正式新状态由有权主体依有效投影独立登记授权正文和摘要。仓库维护者把 `E1_STATE_AUTHORIZATION` 写入 Actions Secret，把 `E1_STATE_AUTHORIZATION_SHA256` 写入受控仓库 Variable。记录绑定基础/候选状态和投影摘要、修订、决定及迁移证据；用户所有者（V2）授权另绑定确切候选提交 SHA 与有效期，合并须在有效期内完成。这两个值仅供可信装配步骤读取，不进入候选运行容器；候选自行填写 authority 或摘要不能批准自身。
+正式新状态由有权主体依有效投影独立登记授权正文和摘要。仓库维护者把 `E1_STATE_AUTHORIZATION` 写入 Actions Secret，把 `E1_STATE_AUTHORIZATION_SHA256` 写入受控仓库 Variable。记录绑定基础/候选状态和投影摘要、修订、决定及迁移证据；用户所有者（V2）授权另绑定确切候选提交 SHA 与有效期，合并须在有效期内完成。这两个值仅供可信装配步骤读取，不进入候选运行容器；候选自行填写 authority 或摘要不能批准自身。D032 使用合并提交，合并前核有效期，合并后记录 GitHub 的 PR head、合并提交与时间。保留最近一次状态授权的 Secret 与摘要 Variable。超期或无法确认时按 [D032 第 6 节](contracts/P1D_CUTOVER_DECISION.md#6-回滚)处理。
 
 模块接入顺序：
 
@@ -70,7 +70,7 @@ E1 采用仓库管理与独立审查分离。main 的分支保护要求通过 Pu
 
 `engineering.yml` 的 `E1 Engineering Gate` 与 `E1 Trusted Regression` 是两项独立合并条件。仓库计划必须支持且实际启用 `infra/branch-protection.json` 对应的保护，本库的维护者应在远端读回规则和反例证据。
 
-G5 从受控渠道读取正式授权正文与独立登记摘要，核对 tag、main commit、状态修订、语义、专业验收及清单。历史 Revision 24 的发布投影按其原门禁保留；未完成获准迁移时仍依该投影运作。普通 PR、开发候选和范围交审不产生发布授权。
+G5 从受控渠道读取正式授权正文与独立登记摘要，核对 tag、main commit、状态修订、语义、专业验收及清单。GitHub 受保护 main 为正式状态源，历史 Revision 24 冻结保存在 Drive，按 [D032 第 3 节](contracts/P1D_CUTOVER_DECISION.md#3-路径解析规则)恢复。普通 PR、开发候选和范围交审不产生发布授权。
 
 发布门禁核对最新 main push 结果，并回读可信状态对应的真实 workflow run，检查工作流、实际目标 SHA、main SHA、事件和完成结果；不以同名 bot 状态代替可信运行。`test_release_gate.py` 以隔离合成记录验证允许/拒绝逻辑，不创建生产授权或标签。R1 实际发布前还须核对受控发布主体的建 tag 权限，再完成真实发布及回读；逻辑正例不等于平台发布闭环。
 

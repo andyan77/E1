@@ -1,15 +1,17 @@
 # E1 RC3 项目与接续入口
 
+> **D032（修订 25）起指挥中枢协作协议已取消**：项目由用户直接持有，GitHub 受保护 main 为唯一正式来源；Drive 主仓冻结于修订 24 并停写。历史证据路径按 [D032 切换决定](infra/contracts/P1D_CUTOVER_DECISION.md) 第 3 节解析。
+
 发布版本：E1_RC3_BOOTSTRAP_0.1.0
 
-状态修订：24
+状态修订：25
 
 语义版本：0.2.0
 
 ## 当前契约、任务和下一动作
 
 1. [唯一有效项目契约](02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10)给出使命、交付、知识效力、验收与双 Agent 职责。项目范围标识 JF-1.0 与语义数据版本分别登记。
-2. [正式状态](03_STATE.json)与[投影绑定](infra/state_projection.json)显示 Revision 24 / D031。P0、C1、W1、W2、C2 已接收。W3 继续 REVISION，W4 QUEUED。依据 [实施计划](01_IMPLEMENTATION_PLAN.md)执行 W3 原冻结口径。旧状态中的中枢字段对应其历史发布及证据身份。
+2. [正式状态](03_STATE.json)与[投影绑定](infra/state_projection.json)显示 Revision 25 / D032。P0、C1、W1、W2、C2 已接收。W3 继续 REVISION，W4 QUEUED。依据 [实施计划](01_IMPLEMENTATION_PLAN.md)执行 W3 原冻结口径。D031 的中枢字段对应历史发布及证据身份。
 3. [W3 原身份核对](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-IDENTITY.md)与[原判据回放摘要](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)保存原 FAIL 及身份边界。[首次开发调用](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/README.md)归档该次运行。当前可调用的开发候选见下方登记。
 4. [W2 冻结规格索引](deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json)、[C2 运行接口](deliveries/C2/C2_CODEX_ENGINEER_001/INTERFACE.md)和[工程覆盖](infra/CONTRACT_COVERAGE.md)供核适用验收依据。旧公开投影及获准私有档案身份见[迁移索引](infra/migration_baseline.json)。
 
