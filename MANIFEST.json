@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "80f31cdd5b9b96e8d274a94e6ba7943d69008390b0a2dc214ed68e23e7f4ccb8",
-      "bytes": 1247
+      "sha256": "d9dc27308da5dd1e5d1b122be3e2fe840804f8b31650b4f3124867991dd5e494",
+      "bytes": 1507
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "5ba1fe08b8ec63a06de8dfb91abf963a72dc8ccb25ca7a14dc710c77cd086f46",
-      "bytes": 14335
+      "sha256": "2fed02afe853f3dbb94a8a10671a12408f5d233dcaf8c27f3cf80f66eeb2dd49",
+      "bytes": 14414
     },
     {
       "path": "infra/assets.json",
