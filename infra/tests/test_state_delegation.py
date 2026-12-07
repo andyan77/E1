@@ -117,7 +117,7 @@ class StateDelegationTests(unittest.TestCase):
                       "evidence_sha256": "2" * 64}
         self.assertEqual(self.verify(self.build(state=target, transition=transition))[1]["action"], "SUBMITTED>ACCEPTED")
 
-    def w3_action(self, start, end, function="7"*64, evidence=None, verdict="PASS"):
+    def w3_action(self, start, end, function="7"*64, evidence=None, verdict="PASS", edit_submission=None):
         target = deepcopy(self.base)
         ref = "deliveries/W3/new-round/review.json"
         decision = f'D{len(target["decisions"]) + 1:03d}'
@@ -132,13 +132,18 @@ class StateDelegationTests(unittest.TestCase):
         review = {"verdict": verdict}
         entry = {}
         if end == "SUBMITTED":
-            review["w3"] = {"function_sha256": function}
-            entry["w3_submission"] = {"decision_id": decision, "function_sha256": function}
+            manifest = {"function_sha256": function, "submission_ref": f"deliveries/W3/new-{decision}/submission.json",
+                        "submission_sha256": digest(decision.encode()), **(edit_submission or {})}
+            review["w3"] = manifest
+            entry["w3_submission"] = {"decision_id": decision, **manifest}
         if end == "ACCEPTED":
-            task["accepted_submission"] = "deliveries/W3/new-round/submission.json"
+            prior = next(row["w3_submission"] for row in reversed(self.base["evidence_results"])
+                         if "w3_submission" in row)
+            manifest = {key: prior[key] for key in ("submission_ref", "submission_sha256")}
+            manifest.update(edit_submission or {})
+            task["accepted_submission"] = manifest["submission_ref"]
             review["w3"] = evidence
-            transition.update(submission_ref=task["accepted_submission"], submission_sha256="1"*64,
-                              evidence_sha256=digest(_canonical(evidence)))
+            transition.update(manifest, evidence_sha256=digest(_canonical(evidence)))
         return self.build(state=target, transition=transition, edit_review=review, edit_entry=entry)
 
     def consume_w3(self, target):
@@ -184,7 +189,18 @@ class StateDelegationTests(unittest.TestCase):
             with self.subTest(evidence=evidence), self.assertRaises(ValueError):
                 self.verify(self.w3_action("SUBMITTED", "ACCEPTED", evidence=evidence))
         self.consume_w3(self.w3_action("SUBMITTED", "REVISION", verdict="FAIL"))
+        prior = next(row["w3_submission"] for row in reversed(self.base["evidence_results"])
+                     if "w3_submission" in row)
+        for key in ("submission_ref", "submission_sha256"):
+            with self.subTest(replay=key), self.assertRaisesRegex(ValueError, "fresh manifest"):
+                self.verify(self.w3_action("REVISION", "SUBMITTED", edit_submission={key: prior[key]}))
+        historical_ref = next(row["source"] for row in self.base["decisions"] if row.get("source"))
+        with self.assertRaisesRegex(ValueError, "historical decision"):
+            self.verify(self.w3_action("REVISION", "SUBMITTED", edit_submission={"submission_ref": historical_ref}))
         self.consume_w3(self.w3_action("REVISION", "SUBMITTED"))
+        for substitution in ({"submission_sha256": "1"*64}, {"submission_ref": prior["submission_ref"]}):
+            with self.subTest(substitution=substitution), self.assertRaisesRegex(ValueError, "exact submitted manifest"):
+                self.verify(self.w3_action("SUBMITTED", "ACCEPTED", evidence=self.w3_scores(), edit_submission=substitution))
         for changes in ({"answers": 91}, {"clear": 16}, {"stable": 17}, {"changed": 15}, {"goal": 6}, {"boundary": 3},
                         {"critical_errors": 1}, {"hard_violations": 1}, {"contexts_sha256": "1"*64}):
             evidence = self.w3_scores()
@@ -279,7 +295,7 @@ class StateDelegationTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 make_payload(intent, *build_proof(changes), NOW)
 
-        correction = self.w3_action("SUBMITTED", "REVISION", 0)
+        correction = self.w3_action("SUBMITTED", "REVISION")
         correction_intent = _read(correction["review_raw"])["payload"]
         correction_intent["review_project"] = "/review"
         scope = {"level": "stage", "stage": "E1.issue12.G2.SUBMITTED-REVISION", "stage_status": "FAIL"}

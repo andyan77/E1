@@ -8,9 +8,9 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 if __package__:
-    from .state_validation import OWNER, TRANSITIONS, _canonical, _hash, _instant, _read, _same_json, require
+    from .state_validation import OWNER, TRANSITIONS, _canonical, _hash, _instant, _read, _reference, _same_json, require
 else:
-    from state_validation import OWNER, TRANSITIONS, _canonical, _hash, _instant, _read, _same_json, require
+    from state_validation import OWNER, TRANSITIONS, _canonical, _hash, _instant, _read, _reference, _same_json, require
 
 
 CONFIG = "infra/state_delegation.json"
@@ -119,21 +119,34 @@ def verify_w3_candidate(base, review, entry):
         return
     transition = review["transition"]
     if action.endswith(">SUBMITTED"):
-        fields(review.get("w3"), "function_sha256")
-        function = review["w3"]["function_sha256"]
-        require(_hash(function) and _same_json(entry.get("w3_submission"), {
-            "decision_id": transition["decision_id"], "function_sha256": function,
-        }), "W3 submission must record the exact fresh function")
+        submission = review.get("w3")
+        fields(submission, "function_sha256 submission_ref submission_sha256")
+        _reference(submission["submission_ref"])
+        require(_hash(submission["function_sha256"]) and _hash(submission["submission_sha256"])
+                and _same_json(entry.get("w3_submission"), {"decision_id": transition["decision_id"], **submission}),
+                "W3 submission must record the exact fresh function and manifest")
+        require(submission["submission_ref"] not in {row.get("source") for row in base["decisions"]},
+                "W3 cannot submit a historical decision as a new object")
+        for prior in base["evidence_results"]:
+            if not isinstance(prior, dict) or prior.get("schema") != LEDGER or "w3_submission" not in prior:
+                continue
+            previous = prior["w3_submission"]
+            require(submission["submission_ref"] != previous["submission_ref"]
+                    and submission["submission_sha256"] != previous["submission_sha256"],
+                    "W3 must submit a fresh manifest without replacing a previous one")
         return
     require("w3_submission" not in entry, "Acceptance cannot register a replacement submission")
     decision = next((row for row in reversed(base["decisions"]) if "W3" in row["affected_tasks"]), None)
-    require(decision is not None and decision["authority"] == AUTHORITY,
+    require(decision is not None and decision.get("authority") == AUTHORITY,
             "W3 delegation requires a fresh recorded submission, separate from historical W3")
     submission = next((row["w3_submission"] for row in reversed(base["evidence_results"])
                        if isinstance(row, dict) and row.get("schema") == LEDGER and row.get("stage") == "G2"
                        and isinstance(row.get("w3_submission"), dict)
                        and row["w3_submission"].get("decision_id") == decision["decision_id"]), None)
     require(submission is not None, "W3 acceptance has no current submitted function")
+    require(transition.get("submission_ref") == submission["submission_ref"]
+            and transition.get("submission_sha256") == submission["submission_sha256"],
+            "W3 acceptance must record the exact submitted manifest and reference")
     verify_w3_scores(review.get("w3"), submission["function_sha256"])
     require(transition.get("evidence_sha256") == sha256(_canonical(review["w3"])).hexdigest(),
             "W3 acceptance must bind the exact sealed evaluation summary")
