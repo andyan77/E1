@@ -21,7 +21,7 @@ LEDGER = "E1_DELEGATED_STATE_EVIDENCE_V1"
 AUTHORITY = "USER_DELEGATED_REVIEW"
 ED25519_SPKI = bytes.fromhex("302a300506032b6570032100")
 MODELS = {"gpt-6.2-sol", "claude-opus-5-5"}
-STAGES = {"G1.1": None, "G1.2": None, "G2": None, "GR": None, "G3": "W4", "G4": "M1", "G5": "R1"}
+STAGES = {"G1.1": None, "G1.2": None, "G2": "W3", "GR": None, "G3": "W4", "G4": "M1", "G5": "R1"}
 CRITERIA = ("01_IMPLEMENTATION_PLAN.md", "02_SEMANTIC_CONTRACT.md",
             "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md",
             "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md")
@@ -77,7 +77,66 @@ def permitted(stage, action):
     if STAGES.get(stage) is None or not isinstance(action, str) or action.count(">") != 1:
         return False
     start, end = action.split(">")
-    return end in TRANSITIONS.get(start, ()) and end != "REVISION" and (stage, end) != ("G3", "READY")
+    if stage == "G2" and start in ("QUEUED", "READY"):
+        return False
+    return end in TRANSITIONS.get(start, ()) and (stage, end) != ("G3", "READY")
+
+
+def required_verdict(action):
+    return "FAIL" if action == "SUBMITTED>REVISION" else "PASS"
+
+
+def verify_w3_scores(evidence, function_sha256):
+    fields(evidence, "function_sha256 families_sha256 reference_sha256 lineage_sha256 assessors")
+    require(evidence["function_sha256"] == function_sha256
+            and all(_hash(evidence[k]) for k in ("function_sha256", "families_sha256", "reference_sha256", "lineage_sha256")),
+            "W3 evidence must bind the submitted function and sealed reference")
+    assessors = evidence["assessors"]
+    require(isinstance(assessors, list) and len(assessors) == 2, "W3 needs two independent assessors")
+    models, contexts, originals = set(), set(), set()
+    for assessor in assessors:
+        fields(assessor, "model effort contexts_sha256 originals_sha256 answers clear stable changed goal boundary "
+                         "critical_errors hard_violations")
+        require(isinstance(assessor["model"], str) and assessor["model"] in MODELS and assessor["effort"] == "medium",
+                "W3 assessor profile does not match the frozen requirement")
+        require(_hash(assessor["contexts_sha256"]) and _hash(assessor["originals_sha256"]),
+                "W3 assessor context or original answer is unbound")
+        models.add(assessor["model"])
+        contexts.add(assessor["contexts_sha256"])
+        originals.add(assessor["originals_sha256"])
+        limits = {"answers": (92, 92), "clear": (17, 20), "stable": (18, 20), "changed": (16, 20),
+                  "goal": (7, 8), "boundary": (4, 4), "critical_errors": (0, 0), "hard_violations": (0, 0)}
+        require(all(type(assessor[k]) is int and low <= assessor[k] <= high for k, (low, high) in limits.items()),
+                "W3 does not meet the original per-assessor denominators and thresholds")
+    require(models == MODELS and len(contexts) == len(originals) == 2,
+            "W3 assessor profiles, sealed contexts and originals must be distinct")
+
+
+def verify_w3_candidate(base, review, entry):
+    action = review["action"]
+    if review["stage"] != "G2" or action not in ("WORKING>SUBMITTED", "REVISION>SUBMITTED", "SUBMITTED>ACCEPTED"):
+        require("w3" not in review and "w3_submission" not in entry, "Unexpected W3 candidate evidence")
+        return
+    transition = review["transition"]
+    if action.endswith(">SUBMITTED"):
+        fields(review.get("w3"), "function_sha256")
+        function = review["w3"]["function_sha256"]
+        require(_hash(function) and _same_json(entry.get("w3_submission"), {
+            "decision_id": transition["decision_id"], "function_sha256": function,
+        }), "W3 submission must record the exact fresh function")
+        return
+    require("w3_submission" not in entry, "Acceptance cannot register a replacement submission")
+    decision = next((row for row in reversed(base["decisions"]) if "W3" in row["affected_tasks"]), None)
+    require(decision is not None and decision["authority"] == AUTHORITY,
+            "W3 delegation requires a fresh recorded submission, separate from historical W3")
+    submission = next((row["w3_submission"] for row in reversed(base["evidence_results"])
+                       if isinstance(row, dict) and row.get("schema") == LEDGER and row.get("stage") == "G2"
+                       and isinstance(row.get("w3_submission"), dict)
+                       and row["w3_submission"].get("decision_id") == decision["decision_id"]), None)
+    require(submission is not None, "W3 acceptance has no current submitted function")
+    verify_w3_scores(review.get("w3"), submission["function_sha256"])
+    require(transition.get("evidence_sha256") == sha256(_canonical(review["w3"])).hexdigest(),
+            "W3 acceptance must bind the exact sealed evaluation summary")
 
 
 def verify_mandate(config_raw, grant_raw, registered_digest, now):
@@ -116,15 +175,16 @@ def verify_mandate(config_raw, grant_raw, registered_digest, now):
 
 def verify_review(grant, review_raw, issued, expires, now, identities):
     review = signature_payload(review_raw, grant["reviewer_key"], REVIEW)
-    fields(review, "schema grant_sha256 base_sha candidate_sha state_sha256 projection_sha256 stage action "
+    fields({k: v for k, v in review.items() if k != "w3"},
+           "schema grant_sha256 base_sha candidate_sha state_sha256 projection_sha256 stage action "
            "reviewer_id model effort verdict reviewed_at receipt_sha256 report_sha256 transition")
     require(all(review[k] == v for k, v in identities.items()), "Review does not bind the exact candidate and base")
     checked = _instant(review["reviewed_at"])
     require(issued <= checked <= now < expires, "Review is outside the active mandate")
     require(review["reviewer_id"] == grant["reviewer_id"] and review["model"] == grant["reviewer_model"]
-            and review["effort"] == "medium" and review["verdict"] == "PASS"
+            and review["effort"] == "medium" and review["verdict"] == required_verdict(review["action"])
             and _hash(review["receipt_sha256"]) and _hash(review["report_sha256"]),
-            "A signed independent stage PASS is required")
+            "A signed independent stage verdict appropriate to this action is required")
     stage, action = review["stage"], review["action"]
     require(isinstance(stage, str) and isinstance(action, str) and action in grant["scopes"].get(stage, ()),
             "Review action is outside the mandate")
@@ -139,7 +199,8 @@ def verify_delta(base, target, review, grant):
     before, after = base["evidence_results"], target["evidence_results"]
     require(len(after) == len(before) + 1 and _same_json(before, after[:-1]), "Delegation must append one evidence record")
     entry = after[-1]
-    fields(entry, "schema grant_sha256 stage criteria_sha256 evidence_sha256 resource_sha256 increment_microusd")
+    fields({k: v for k, v in entry.items() if k != "w3_submission"},
+           "schema grant_sha256 stage criteria_sha256 evidence_sha256 resource_sha256 increment_microusd")
     require(entry["schema"] == LEDGER and entry["grant_sha256"] == review["grant_sha256"]
             and entry["stage"] == stage and entry["criteria_sha256"] == grant["criteria_sha256"]
             and _hash(entry["evidence_sha256"]) and _hash(entry["resource_sha256"])
@@ -178,6 +239,7 @@ def verify_delta(base, target, review, grant):
                 and decision.get("source") == transition.get("record_ref"),
                 "Delegation decision is not bound to its reviewer and task")
         ignored.update(("tasks", "next_tasks", "decisions"))
+    verify_w3_candidate(base, review, entry)
     require(_same_json({k: v for k, v in base.items() if k not in ignored},
                        {k: v for k, v in target.items() if k not in ignored}),
             "Delegation changed reserved state fields")

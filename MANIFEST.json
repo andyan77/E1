@@ -306,8 +306,8 @@
     },
     {
       "path": "infra/contracts/P0_BOUNDED_DELEGATION.md",
-      "sha256": "a90139bb73ddd25d352a1d2d77ef689c41b20ef08a61d259bdbd354c69bd8918",
-      "bytes": 4301
+      "sha256": "dbb67095ec7f3d0567c57428cc4790f68b717022dc012de64a0550fc8a8ada01",
+      "bytes": 5003
     },
     {
       "path": "infra/contracts/P1A_MIGRATION_BASELINE.md",
@@ -406,8 +406,8 @@
     },
     {
       "path": "infra/control_inventory.json",
-      "sha256": "fe9c87b80559a96bbf5f452a43b93f30a237637555d95e62b320964c7ce38529",
-      "bytes": 14786
+      "sha256": "750218070ff7500fcb90cabda239c368c21315a93b8ca5a5f495faf3459f6b79",
+      "bytes": 15016
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -476,8 +476,8 @@
     },
     {
       "path": "infra/sign_state_review.py",
-      "sha256": "786299669dff27522106d0867dba5cfaa4643d8dada39e407cb51bf802860f69",
-      "bytes": 5172
+      "sha256": "d81d1165d9e32193f4d1b67e3f0072b07bc4baf99292a777e365059e9476f6b2",
+      "bytes": 5350
     },
     {
       "path": "infra/state_delegation.json",
@@ -486,8 +486,8 @@
     },
     {
       "path": "infra/state_delegation.py",
-      "sha256": "94738dc62633990aaea508b9129d3eaa113a03e8836fd8a0d18a61f270cb4b30",
-      "bytes": 13026
+      "sha256": "e51ff42c76e9e555b52e8fae2e714517dd0dcf0c4a4b54b7d8aae82f27696e30",
+      "bytes": 17076
     },
     {
       "path": "infra/state_projection.json",
@@ -541,8 +541,8 @@
     },
     {
       "path": "infra/tests/test_state_delegation.py",
-      "sha256": "28f518ec6a7f14db519534d71f5d7eca11402934dbc8e790831fbd309ffb4230",
-      "bytes": 12653
+      "sha256": "5bb98e8d70351974d2ee6672b567bcd3083b826559d4a3e07a17fda22e4cf9ec",
+      "bytes": 18109
     },
     {
       "path": "infra/tests/test_state_validation.py",

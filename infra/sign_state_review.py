@@ -1,4 +1,4 @@
-"""Sign an archived stage PASS on the independent reviewer's enrolled host."""
+"""Sign an archived stage verdict on the independent reviewer's enrolled host."""
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -9,9 +9,9 @@ import subprocess
 from tempfile import NamedTemporaryFile
 
 if __package__:
-    from .state_delegation import CRITERIA, MODELS, REVIEW, _canonical, _read, permitted, require
+    from .state_delegation import CRITERIA, MODELS, REVIEW, _canonical, _read, permitted, require, required_verdict
 else:
-    from state_delegation import CRITERIA, MODELS, REVIEW, _canonical, _read, permitted, require
+    from state_delegation import CRITERIA, MODELS, REVIEW, _canonical, _read, permitted, require, required_verdict
 
 
 def make_payload(intent, receipt_raw, report_raw, now):
@@ -27,9 +27,10 @@ def make_payload(intent, receipt_raw, report_raw, now):
     review_stage = "E1.issue12." + stage
     if action != "CHECKPOINT":
         review_stage += "." + action.replace(">", "-")
-    require(receipt["status"] == "PASS" and receipt["conclusion_scope"] ==
-            {"level": "stage", "stage": review_stage, "stage_status": "PASS"},
-            "Target stage lacks an independent PASS")
+    verdict = required_verdict(action)
+    require(receipt["status"] == verdict and receipt["conclusion_scope"] ==
+            {"level": "stage", "stage": review_stage, "stage_status": verdict},
+            "Target stage lacks the independent verdict required for this action")
     reviewed = report["identity"]
     require(reviewed.get("kind") == "git_commit" and reviewed.get("commit") == intent["candidate_sha"]
             and report["project"] == intent["review_project"], "Review was not against the exact Git candidate")
@@ -47,7 +48,8 @@ def make_payload(intent, receipt_raw, report_raw, now):
     require(completed.tzinfo is not None and completed <= now, "The review must already have been completed")
     keys = ("grant_sha256", "base_sha", "candidate_sha", "state_sha256", "projection_sha256",
             "stage", "action", "reviewer_id", "transition")
-    return {**{k: intent[k] for k in keys}, "schema": REVIEW, "model": model, "effort": "medium", "verdict": "PASS",
+    proof = {"w3": intent["w3"]} if "w3" in intent else {}
+    return {**{k: intent[k] for k in keys}, **proof, "schema": REVIEW, "model": model, "effort": "medium", "verdict": verdict,
             "reviewed_at": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "receipt_sha256": sha256(receipt_raw).hexdigest(), "report_sha256": claimed}
 
