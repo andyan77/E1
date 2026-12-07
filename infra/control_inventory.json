@@ -121,6 +121,7 @@
         "test_owner_authority.OwnerAuthorityTests.test_commander_must_match_projection_authority",
         "test_owner_authority.OwnerAuthorityTests.test_cutover_requires_owner_v2_authorization",
         "test_owner_authority.OwnerAuthorityTests.test_expired_future_and_overlong_authorizations_rejected",
+        "test_owner_authority.OwnerAuthorityTests.test_owner_authorization_binds_the_exact_candidate_commit",
         "test_owner_authority.OwnerAuthorityTests.test_owner_cannot_revert_to_commander",
         "test_owner_authority.OwnerAuthorityTests.test_owner_continuation_requires_non_cutover_owner_authorization",
         "test_owner_authority.OwnerAuthorityTests.test_owner_disposition_requires_user_owner_decision",
@@ -130,6 +131,21 @@
         "test_owner_authority.OwnerAuthorityTests.test_restored_task_fields_allowed_unknown_fields_rejected",
         "test_owner_authority.OwnerReleaseGateTests.test_owner_release_authorization_within_validity_passes",
         "test_owner_authority.OwnerReleaseGateTests.test_owner_release_rejects_expired_missing_window_or_wrong_authority"
+      ]
+    },
+    {
+      "path": "infra/tests/test_project_context.py",
+      "tests": [
+        "test_project_context.ProjectContextTests.test_current_project_context_resolves",
+        "test_project_context.ProjectContextTests.test_drift_of_role_consumer_link_is_rejected",
+        "test_project_context.ProjectContextTests.test_actual_executed_evaluator_source_drift_is_rejected",
+        "test_project_context.ProjectContextTests.test_incomplete_actual_submission_is_rejected",
+        "test_project_context.ProjectContextTests.test_declared_source_mismatch_rejected",
+        "test_project_context.ProjectContextTests.test_answer_and_session_mismatch_rejected",
+        "test_project_context.ProjectContextTests.test_missing_actual_work_rejected_even_when_all_records_agree",
+        "test_project_context.ProjectContextTests.test_current_action_must_agree_with_formal_state",
+        "test_project_context.ProjectContextTests.test_replacement_uses_its_own_directory_materials_and_resources",
+        "test_project_context.ProjectContextTests.test_duplicate_development_candidate_entry_is_rejected"
       ]
     }
   ]

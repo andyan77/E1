@@ -1,11 +1,11 @@
 {
   "schema": "E1_STATE_PROJECTION_V1",
-  "state_revision": 24,
-  "decision_id": "D031",
-  "authority": "CTRL-E1-003",
-  "formal_publisher": "DRIVE_CTRL-E1-003",
-  "formal_cutover_authorized": false,
-  "source_master_sha256": "fc037c99a4cf93ba10a6a3aaf78508ddb3152ea9fe9969733e9e9b43780ada7a",
-  "source_state_sha256": "545c221fcd06b9b6b0b30307e25305dcfd36085156ce362fe21070eb48a7be81",
-  "projected_state_sha256": "be84b7095d39278fccd8bc404a89b72e8d2abda97c7fe9153a0d0840ddf45128"
+  "state_revision": 25,
+  "decision_id": "D032",
+  "authority": "E1_USER_OWNER",
+  "formal_publisher": "GITHUB_MAIN",
+  "formal_cutover_authorized": true,
+  "source_master_sha256": "be84b7095d39278fccd8bc404a89b72e8d2abda97c7fe9153a0d0840ddf45128",
+  "source_state_sha256": "3e29fb97aa4a730601b02a2548ff1f84def7241dced286b471eae1769f8b5dda",
+  "projected_state_sha256": "3e29fb97aa4a730601b02a2548ff1f84def7241dced286b471eae1769f8b5dda"
 }
