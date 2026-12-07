@@ -11,7 +11,8 @@ import sys
 import unittest
 
 from infra.state_validation import (
-    BOOTSTRAP_PROJECTION, OWNER, RESTORED_FIELD_SHA256, validate_projection, validate_projection_binding, validate_state,
+    BOOTSTRAP_PROJECTION, OWNER, RESTORED_FIELD_SHA256, W4_ROUTE_B,
+    validate_projection, validate_projection_binding, validate_state,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -154,6 +155,79 @@ class OwnerAuthorityTests(unittest.TestCase):
         for updates in ({"cutover": True}, {"schema": "E1_STATE_AUTHORIZATION_V1"}):
             with self.subTest(updates=updates), self.assertRaises(ValueError):
                 self.check(second, base_raw=first_raw, base_projection_raw=first_projection_raw, **updates)
+
+    def route_b_registration(self):
+        owner = self.cutover_state()
+        owner_raw, owner_projection_raw, _ = self.options(owner, self.base_raw)
+        registration = deepcopy(owner)
+        registration["state_revision"] += 1
+        approval = {**W4_ROUTE_B, "approval_ref": "private/W4/owner-contract-approval.json",
+                    "approval_sha256": proof("contract approval")}
+        decision = f'D{len(registration["decisions"]) + 1:03d}'
+        registration["decisions"].append({"decision_id": decision, "authority": "USER_OWNER",
+                                          "decision": "Synthetic W4 route B contract adoption", "affected_tasks": ["W4"],
+                                          "source": approval["approval_ref"]})
+        w4 = next(t for t in registration["tasks"] if t["task_id"] == "W4")
+        w4["depends_on"] = ["C2"]
+        w4["metadata"] = {"route_b": {**W4_ROUTE_B, "approval_decision": decision,
+                                      "approval_sha256": approval["approval_sha256"]}}
+        return registration, owner_raw, owner_projection_raw, approval
+
+    def test_route_b_registration_requires_exact_owner_approval_and_keeps_w4_queued(self):
+        state, base_raw, base_projection, approval = self.route_b_registration()
+        self.assertTrue(self.check(state, base_raw, base_projection_raw=base_projection, w4_dependency=approval)["changed"])
+        for changed in (None, {**approval, "contract_sha256": proof("wrong contract")},
+                        {**approval, "d1_sha256": proof("wrong D1")},
+                        {**approval, "approval_ref": W4_ROUTE_B["d1_ref"]},
+                        {**approval, "approval_ref": W4_ROUTE_B["contract_ref"]},
+                        {**approval, "approval_sha256": W4_ROUTE_B["contract_sha256"]},
+                        {**approval, "approval_sha256": W4_ROUTE_B["d1_sha256"]}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                self.check(state, base_raw, base_projection_raw=base_projection, w4_dependency=changed)
+        for task_id, changes in (("W4", {"status": "READY"}), ("M1", {"depends_on": ["C2"]}),
+                                 ("W3", {"status": "ACCEPTED", "accepted_submission": "fake/W3.json"})):
+            candidate = deepcopy(state)
+            next(t for t in candidate["tasks"] if t["task_id"] == task_id).update(changes)
+            if task_id == "W3":
+                candidate["next_tasks"].remove("W3")
+            with self.subTest(task=task_id), self.assertRaisesRegex(ValueError, "dependency (registration|contract changed)"):
+                self.check(candidate, base_raw, base_projection_raw=base_projection, w4_dependency=approval)
+        for candidate in ({**state, "current_phase": "unrelated formal change"}, {**state, "next_tasks": []}):
+            with self.subTest(candidate=candidate["next_tasks"]), self.assertRaisesRegex(ValueError, "cannot mix another disposition"):
+                self.check(candidate, base_raw, base_projection_raw=base_projection, w4_dependency=approval)
+
+    def test_route_b_readiness_requires_separate_decision_and_bound_evidence(self):
+        registration, owner_raw, owner_projection, approval = self.route_b_registration()
+        registration_raw, registration_projection, options = self.options(
+            registration, owner_raw, base_projection_raw=owner_projection, w4_dependency=approval)
+        self.assertTrue(validate_projection(registration_raw, registration_projection, **options)["changed"])
+        state = deepcopy(registration)
+        state["state_revision"] += 1
+        w4 = next(t for t in state["tasks"] if t["task_id"] == "W4")
+        w4["status"] = "READY"
+        decision = f'D{len(state["decisions"]) + 1:03d}'
+        record_ref = "private/W4/readiness.json"
+        state["decisions"].append({"decision_id": decision, "authority": "USER_OWNER", "decision": "Synthetic W4 readiness",
+                                   "affected_tasks": ["W4"], "source": record_ref})
+        transition = {"task_id": "W4", "from": "QUEUED", "to": "READY", "decision_id": decision,
+                      "record_ref": record_ref, "record_sha256": proof("readiness")}
+        readiness = {"contract_sha256": W4_ROUTE_B["contract_sha256"], "readiness_record_sha256": proof("readiness"),
+                     "coverage_and_budget_sha256": proof("budget"), "pilot_and_control_sha256": proof("control"),
+                     "independent_facts_sha256": proof("facts"), "reviewer_reliability_sha256": proof("reliability"),
+                     "owner_resource_approval_sha256": proof("resource approval"),
+                     "blind_review_sha256": [proof("first"), proof("second")]}
+        args = {"base_projection_raw": registration_projection, "transitions": [transition]}
+        self.assertTrue(self.check(state, registration_raw, **args, w4_readiness=readiness)["changed"])
+        for changed in (None, {**readiness, "contract_sha256": proof("unapproved")},
+                        {k: v for k, v in readiness.items() if k != "reviewer_reliability_sha256"},
+                        {**readiness, "owner_resource_approval_sha256": None},
+                        {**readiness, "blind_review_sha256": [proof("first")] * 2},
+                        {**readiness, "readiness_record_sha256": proof("wrong readiness")}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                self.check(state, registration_raw, **args, w4_readiness=changed)
+        del w4["metadata"]
+        with self.assertRaisesRegex(ValueError, "route approval changed"):
+            self.check(state, registration_raw, **args, w4_readiness=readiness)
 
     def test_owner_disposition_requires_user_owner_decision(self):
         first = self.cutover_state()

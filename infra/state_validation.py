@@ -20,6 +20,19 @@ OWNER = "E1_USER_OWNER"
 PUBLISHERS = {AUTHORITY: ("DRIVE_CTRL-E1-003", False), OWNER: ("GITHUB_MAIN", True)}
 DISPOSITION_AUTHORITIES = {AUTHORITY: ("COMMAND", "COMMAND_ACCEPTANCE"), OWNER: ("USER_OWNER",)}
 MAX_AUTHORIZATION_VALIDITY = timedelta(days=14)
+W4_ROUTE_B_CONTRACT = "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md"
+W4_ROUTE_B_DECISION = "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/D1_OWNER_DECISION.json"
+W4_ROUTE_B = {
+    "route": "B",
+    "contract_ref": W4_ROUTE_B_CONTRACT,
+    "contract_sha256": "86821d4c8eb62ffedf73b50602a53d194f052df5082bbb9a614c386d722ee0b7",
+    "d1_ref": W4_ROUTE_B_DECISION,
+    "d1_sha256": "2b9c5bfd802db1c33cdad05a12b20d9e65d6366217ca9213ca1f5f77556a9c58",
+}
+W4_READINESS_PROOFS = (
+    "coverage_and_budget_sha256", "owner_resource_approval_sha256", "pilot_and_control_sha256",
+    "independent_facts_sha256", "reviewer_reliability_sha256",
+)
 STATES = {"QUEUED", "READY", "WORKING", "SUBMITTED", "REVISION", "ACCEPTED"}
 TRANSITIONS = {
     "QUEUED": {"READY"}, "READY": {"WORKING"},
@@ -245,6 +258,64 @@ def validate_validity(record, now=None):
     require(issued <= now < expires, "Authorization is not yet valid or has expired")
 
 
+def w4_route_binding(tasks):
+    return tasks["W4"].get("metadata", {}).get("route_b")
+
+
+def validate_dependency_contract(base_tasks, tasks, base_authority, authority, authorization, projection, new_decisions):
+    """Permit the single owner-approved W4 migration; freeze its recorded identity."""
+    changed = {k for k, task in base_tasks.items() if not _same_json(task["depends_on"], tasks[k]["depends_on"])}
+    before, after = w4_route_binding(base_tasks), w4_route_binding(tasks)
+    approval = authorization.get("w4_dependency")
+    if not changed:
+        require(approval is None and _same_json(before, after), "W4 route approval changed without its dependency")
+        return
+    require(changed == {"W4"} and base_authority == authority == OWNER
+            and base_tasks["W4"]["depends_on"] == ["W3"] and tasks["W4"]["depends_on"] == ["C2"],
+            "Task dependency contract changed")
+    require(before is None and base_tasks["W4"]["status"] == tasks["W4"]["status"] == "QUEUED"
+            and base_tasks["W3"]["status"] == "REVISION" and base_tasks["C2"]["status"] == "ACCEPTED"
+            and all(_same_json(old, tasks[k]) for k, old in base_tasks.items() if k != "W4")
+            and authorization["transitions"] == [], "W4 dependency registration must preserve task dispositions")
+    prior = base_tasks["W4"]
+    updated = tasks["W4"]
+    require(all(_same_json(prior.get(key), updated.get(key))
+                for key in (prior.keys() | updated.keys()) - {"depends_on", "metadata", "next_action"})
+            and _same_json(prior.get("metadata", {}),
+                           {key: value for key, value in updated.get("metadata", {}).items() if key != "route_b"}),
+            "W4 dependency registration must retain existing task fields")
+    _keys(approval, (*W4_ROUTE_B, "approval_ref", "approval_sha256"))
+    _reference(approval["approval_ref"])
+    archived = {PurePosixPath(path).parent for path in (W4_ROUTE_B_CONTRACT, W4_ROUTE_B_DECISION)}
+    approval_path = PurePosixPath(approval["approval_ref"])
+    require(_hash(approval["approval_sha256"]) and not archived.intersection((*approval_path.parents, approval_path))
+            and approval["approval_sha256"] not in {W4_ROUTE_B["d1_sha256"], W4_ROUTE_B["contract_sha256"]}
+            and all(approval[key] == value for key, value in W4_ROUTE_B.items()),
+            "W4 dependency approval must bind the exact D1 and contract evidence")
+    decision = new_decisions.get(projection["decision_id"])
+    require(decision is not None and decision["authority"] == "USER_OWNER" and decision["affected_tasks"] == ["W4"]
+            and decision.get("source") == approval["approval_ref"], "W4 dependency registration lacks its owner decision")
+    require(_same_json(after, {**W4_ROUTE_B, "approval_decision": projection["decision_id"],
+                              "approval_sha256": approval["approval_sha256"]}),
+            "W4 route evidence is not retained in the state")
+
+
+def validate_w4_readiness(authorization, transition, decisions, new_decisions, tasks):
+    readiness = authorization.get("w4_readiness")
+    _keys(readiness, ("contract_sha256", "readiness_record_sha256", *W4_READINESS_PROOFS, "blind_review_sha256"))
+    decision = decisions.get(transition["decision_id"])
+    require(tasks["W4"]["status"] == "READY" and transition["decision_id"] in new_decisions
+            and decision is not None and decision["authority"] == "USER_OWNER"
+            and decision.get("source") == transition["record_ref"], "W4 readiness requires a separate owner decision")
+    require(readiness["contract_sha256"] == w4_route_binding(tasks)["contract_sha256"]
+            and readiness["readiness_record_sha256"] == transition["record_sha256"]
+            and all(_hash(readiness[key]) for key in W4_READINESS_PROOFS),
+            "W4 readiness must bind the approved contract and its practical evidence")
+    reviews = readiness["blind_review_sha256"]
+    require(isinstance(reviews, list) and len(reviews) == 2 and all(_hash(item) for item in reviews)
+            and reviews[0] != reviews[1], "W4 readiness requires two distinct blind review evidence identities")
+
+
 def validate_projection_binding(state_raw, projection_raw):
     """Public self-consistency only. This result does not authorize a state change."""
     state, projection = _read(state_raw), _read(projection_raw)
@@ -306,7 +377,6 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
             "Commander handoff history must remain an unchanged prefix")
     require(_same_json(state["baseline"], base["baseline"]), "Historical baseline changed")
     tasks = {t["task_id"]: t for t in state["tasks"]}
-    require(all(_same_json(tasks[k]["depends_on"], t["depends_on"]) for k, t in base_tasks.items()), "Task dependency contract changed")
     require(all(_same_json(tasks[k]["accepted_submission"], t["accepted_submission"]) for k, t in base_tasks.items()
                 if t["status"] == "ACCEPTED"), "Historical accepted submission changed")
     require(all(projection[k] != base_projection[k] for k in ("source_master_sha256", "source_state_sha256")),
@@ -325,7 +395,8 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
     common = ("schema", "status", "authority", "base_revision", "base_state_sha256",
               "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions")
     if authority == OWNER:
-        _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction", "candidate_sha"))
+        _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction", "candidate_sha"),
+              ("w4_dependency", "w4_readiness"))
         require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V2" and authorization["authority"] == OWNER,
                 "Invalid state authorization")
         require(authorization["cutover"] is (base_authority != OWNER), "Cutover flag does not match the authority change")
@@ -348,10 +419,16 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
     # Execution checkpoints can continue an existing mandate. New dispositions
     # still need a new commander decision, with evidence bound by this approval.
     decisions = {d["decision_id"]: d for d in state["decisions"]}
-    new_decisions = {d["decision_id"] for d in state["decisions"][len(base["decisions"]):]}
+    new_decisions = {d["decision_id"]: d for d in state["decisions"][len(base["decisions"]):]}
     transitions = authorization["transitions"]
     require(isinstance(transitions, list), "Invalid transition records")
+    validate_dependency_contract(base_tasks, tasks, base_authority, authority, authorization, projection, new_decisions)
+    if "w4_dependency" in authorization:
+        changed_fields = {key for key in state.keys() | base.keys() if not _same_json(state.get(key), base.get(key))}
+        require(len(new_decisions) == 1 and changed_fields <= {"state_revision", "updated_at", "tasks", "decisions"},
+                "W4 dependency registration cannot mix another disposition or dispatch tasks")
     current = {k: task["status"] for k, task in base_tasks.items()}
+    used_w4_readiness = False
     for transition in transitions:
         _keys(transition, ("task_id", "from", "to", "decision_id", "record_ref", "record_sha256"),
               ("submission_ref", "submission_sha256", "evidence_sha256"))
@@ -364,6 +441,9 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
         require(decision is not None and task_id in decision["affected_tasks"], "Transition lacks an applicable decision binding")
         _reference(transition["record_ref"])
         require(_hash(transition["record_sha256"]), "Transition lacks evidence digest")
+        if task_id == "W4" and end == "READY" and w4_route_binding(tasks) is not None:
+            validate_w4_readiness(authorization, transition, decisions, new_decisions, tasks)
+            used_w4_readiness = True
         if end in ("ACCEPTED", "REVISION"):
             require(transition["decision_id"] in new_decisions, "Disposition requires a new commander decision")
             require(decision["authority"] in DISPOSITION_AUTHORITIES[authority]
@@ -377,4 +457,5 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
                     "Acceptance evidence attached to a non-acceptance transition")
         current[task_id] = end
     require(current == {k: task["status"] for k, task in tasks.items()}, "Task progression lacks a complete recorded path")
+    require(used_w4_readiness == ("w4_readiness" in authorization), "Unused W4 readiness approval")
     return result
