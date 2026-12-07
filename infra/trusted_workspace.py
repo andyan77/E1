@@ -5,6 +5,7 @@ come from candidate_sha; deleted candidate files never fall back to verifier cod
 No candidate code is executed while preparing this workspace.
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -245,7 +246,8 @@ def sha256_file(repository, tree, path):
 
 
 def assemble(repository, candidate_sha, verifier_sha, output, *, verifier_source="LOCAL_REVIEW",
-             authorization_raw=None, authorization_sha256=None):
+             authorization_raw=None, authorization_sha256=None,
+             delegation_grant_raw=None, delegation_grant_sha256=None, delegation_review_raw=None, now=None):
     repository, output = Path(repository).resolve(), Path(output).absolute()
     require(not output.exists() and not output.is_symlink(), "Trusted workspace must be a new directory")
     require(not any(p.is_symlink() for p in output.parents), "Trusted workspace has a symlink ancestor")
@@ -262,11 +264,37 @@ def assemble(repository, candidate_sha, verifier_sha, output, *, verifier_source
     else:
         from state_validation import W4_ROUTE_B, validate_projection, w4_route_binding
     candidate_state = blob(repository, candidate_tree, STATE)
+    candidate_projection = blob(repository, candidate_tree, PROJECTION)
+    base_state = blob(repository, trusted_tree, STATE)
+    now = now or datetime.now(timezone.utc)
+    delegation = None
+    if delegation_review_raw is not None:
+        if __package__:
+            from .state_delegation import CONFIG, CRITERIA, REPOSITORY, authorize, criteria_digest
+        else:
+            from state_delegation import CONFIG, CRITERIA, REPOSITORY, authorize, criteria_digest
+        if verifier_source == "PROTECTED_MAIN":
+            require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Wrong protected repository for delegation")
+        headers = git(repository, "cat-file", "commit", candidate_sha).split(b"\n\n", 1)[0].splitlines()
+        require([line for line in headers if line.startswith(b"parent ")] == [b"parent " + verifier_sha.encode("ascii")],
+                "A delegated candidate must be a single commit directly on the protected verifier")
+        changed = {p for p in trusted_tree.keys() | candidate_tree.keys() if trusted_tree.get(p) != candidate_tree.get(p)}
+        require({STATE, PROJECTION} <= changed <= {STATE, PROJECTION, "MANIFEST.json"},
+                "A delegated PR may change only state, projection and their manifest")
+        authorization_raw, delegation = authorize(
+            config_raw=blob(repository, trusted_tree, CONFIG), grant_raw=delegation_grant_raw,
+            registered_digest=delegation_grant_sha256, review_raw=delegation_review_raw,
+            now=now, base_sha=verifier_sha, candidate_sha=candidate_sha, base_raw=base_state,
+            state_raw=candidate_state, projection_raw=candidate_projection,
+            frozen_criteria_sha256=criteria_digest({p: blob(repository, trusted_tree, p) for p in CRITERIA}))
+        authorization_sha256 = hashlib.sha256(authorization_raw).hexdigest()
     state_result = validate_projection(
-        candidate_state, blob(repository, candidate_tree, PROJECTION),
-        trusted_state_raw=blob(repository, trusted_tree, STATE),
+        candidate_state, candidate_projection, trusted_state_raw=base_state,
         trusted_projection_raw=blob(repository, trusted_tree, PROJECTION) if PROJECTION in trusted_tree else None,
-        authorization_raw=authorization_raw, authorization_sha256=authorization_sha256, candidate_sha=candidate_sha)
+        authorization_raw=authorization_raw, authorization_sha256=authorization_sha256, candidate_sha=candidate_sha,
+        verified_delegation=delegation is not None, now=now)
+    if delegation is not None:
+        state_result["delegation"] = delegation
     tasks = {task["task_id"]: task for task in json.loads(candidate_state)["tasks"]}
     if w4_route_binding(tasks) is not None:
         for key in ("contract", "d1"):
@@ -319,10 +347,15 @@ def main():
     args = parser.parse_args()
     try:
         authorization = os.environ.get("E1_STATE_AUTHORIZATION")
+        grant = os.environ.get("E1_STATE_DELEGATION_GRANT")
+        review = os.environ.get("E1_STATE_DELEGATION_REVIEW")
         binding = assemble(args.repository, args.candidate_sha, args.verifier_sha, args.output,
                            verifier_source=args.verifier_source,
                            authorization_raw=authorization.encode("utf8") if authorization else None,
-                           authorization_sha256=os.environ.get("E1_STATE_AUTHORIZATION_SHA256"))
+                           authorization_sha256=os.environ.get("E1_STATE_AUTHORIZATION_SHA256"),
+                           delegation_grant_raw=grant.encode("utf8") if grant else None,
+                           delegation_grant_sha256=os.environ.get("E1_STATE_DELEGATION_GRANT_SHA256"),
+                           delegation_review_raw=review.encode("utf8") if review else None)
         print(f"Trusted runtime snapshot prepared: {len(binding['required_modules'])} required modules; "
               f"candidate {binding['candidate_sha']}; verifier {binding['verifier_sha']} ({binding['verifier_source']})")
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:

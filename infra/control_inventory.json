@@ -150,6 +150,32 @@
         "test_project_context.ProjectContextTests.test_replacement_uses_its_own_directory_materials_and_resources",
         "test_project_context.ProjectContextTests.test_duplicate_development_candidate_entry_is_rejected"
       ]
+    },
+    {
+      "path": "infra/tests/test_state_delegation.py",
+      "tests": [
+        "test_state_delegation.StateDelegationTests.test_exact_checkpoint_works_while_w4_is_queued",
+        "test_state_delegation.StateDelegationTests.test_independent_approved_post_admission_acceptance",
+        "test_state_delegation.StateDelegationTests.test_missing_or_disabled_current_grant_fails",
+        "test_state_delegation.StateDelegationTests.test_candidate_or_builder_cannot_issue_owner_mandate_or_review",
+        "test_state_delegation.StateDelegationTests.test_protected_revocation_rejects_old_signed_mandate",
+        "test_state_delegation.StateDelegationTests.test_signed_grant_cannot_be_reserialized_to_evade_its_identity",
+        "test_state_delegation.StateDelegationTests.test_wrong_head_base_snapshot_source_and_review_prefix_fail",
+        "test_state_delegation.StateDelegationTests.test_reserved_readiness_w3_and_release_cannot_be_delegated",
+        "test_state_delegation.StateDelegationTests.test_inactive_expired_cross_repo_or_wrong_criterion_fail",
+        "test_state_delegation.StateDelegationTests.test_cumulative_cost_and_state_changes_outside_scope_fail",
+        "test_state_delegation.StateDelegationTests.test_nonpass_unpinned_profile_and_unlisted_stage_fail",
+        "test_state_delegation.StateDelegationTests.test_signer_requires_original_exact_independent_stage_and_actual_reads"
+      ]
+    },
+    {
+      "path": "infra/tests/test_delegated_merge.py",
+      "tests": [
+        "test_delegated_merge.DelegatedMergeTests.test_positive_uses_exact_candidate_and_reads_back_both_state_files",
+        "test_delegated_merge.DelegatedMergeTests.test_withdrawn_mandate_or_old_workflow_proof_blocks_before_mutation",
+        "test_delegated_merge.DelegatedMergeTests.test_dirty_verifier_checkout_cannot_consume_an_approval",
+        "test_delegated_merge.DelegatedMergeTests.test_runtime_or_protected_anchor_change_cannot_be_in_same_pr"
+      ]
     }
   ]
 }
