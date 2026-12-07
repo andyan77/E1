@@ -2,7 +2,7 @@
   "template_status": "TEMPLATE",
   "task_id": null,
   "submission_id": null,
-  "base_revision": 11,
+  "base_revision": null,
   "semantic_version": "0.2.0",
   "role": null,
   "runtime_model": null,
@@ -22,6 +22,13 @@
     "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
     "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
     "runtime_model": "填写实际执行窗口的模型名称及来源；工程工具另列于checks。",
-    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。"
-  }
+    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。",
+    "base_revision": "填本次实际接续的状态修订。",
+    "candidate_identity": "函数验证绑定候选原文、资源、实际模型及配置的确切字节或可核标识。",
+    "condition_refs": "按该任务列实际装载、观看、原件、过程、成本和独立回执依据。",
+    "acceptance_scope": "依项目契约 F07 记录本次实际核验的范围，保留负结果。"
+  },
+  "candidate_identity": null,
+  "condition_refs": [],
+  "acceptance_scope": []
 }

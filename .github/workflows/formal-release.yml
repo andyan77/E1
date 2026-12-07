@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Formal version tag assigned by CTRL-E1-003
+        description: Formal version tag bound to the current publication authorization
         required: true
         type: string
 

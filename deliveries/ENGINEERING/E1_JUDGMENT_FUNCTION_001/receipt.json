@@ -1,0 +1,106 @@
+{
+  "task_id": "W3",
+  "submission_id": "W3_CODEX_JUDGMENT_FUNCTION_001",
+  "status": "SUBMITTED",
+  "base_revision": 24,
+  "basis_decision": "D031",
+  "semantic_version": "0.2.0",
+  "candidate": "E1-JF-DEV-0.1",
+  "professional_rubric": "E1_RC2",
+  "delivery_scope": [
+    "evaluator_source",
+    "optional_editorial_resource",
+    "independent_call",
+    "actual_development_call",
+    "historical_W3_replay",
+    "review_adapter_candidate"
+  ],
+  "historical_result": "FAIL",
+  "fixed_d031_result": "FAIL",
+  "professional_gain": "NOT_VERIFIED",
+  "formal_state_modified": false,
+  "template_status": "FILLED",
+  "role": "EXECUTION_AGENT",
+  "runtime_model": "claude-sonnet-5-5",
+  "session_label": "84c9ea62-a3fd-4212-a2a8-76d2dfc3d9b8",
+  "reviewer_type": "MODEL",
+  "reference_source_type": null,
+  "materials_read": [
+    {
+      "file": "KERNEL.md",
+      "sha256": "c697695ccb8b24df7b1b0b59fa68745efdd79738202cd9170403c16f50aceab8",
+      "image_response": false
+    },
+    {
+      "file": "TASK.md",
+      "sha256": "85496d68a7108bec5bc5ad1a82827b010df6c5902ec73469ee50c3fbf2b412bb",
+      "image_response": false
+    },
+    {
+      "file": "EDITORIAL-RESOURCE.md",
+      "sha256": "10a33713a38263d9eac1e7b0086cdce10d6775b70f87f953677a5ce15f7c8ade",
+      "image_response": false
+    },
+    {
+      "file": "L08.jpg",
+      "sha256": "5116b2541076d5a3c1f2ebecfc2b4026c39de984002cbda25c12c9265172aa57",
+      "image_response": true
+    },
+    {
+      "file": "L04.jpg",
+      "sha256": "3bd0299a9970da77a0a7da497ad1c1f7b9befc1da43ac518cb74958916d1dcc8",
+      "image_response": true
+    },
+    {
+      "file": "L11.jpg",
+      "sha256": "854f4a6a18397c0ab8e29b566f6848a02faf99c4826375f5cc7e4a7ea07d5342",
+      "image_response": true
+    }
+  ],
+  "candidate_identity": {
+    "id": "E1-JF-DEV-0.1",
+    "contract_scope": "JF-1.0",
+    "core_sha256": "c697695ccb8b24df7b1b0b59fa68745efdd79738202cd9170403c16f50aceab8",
+    "editorial_resource_sha256": "10a33713a38263d9eac1e7b0086cdce10d6775b70f87f953677a5ce15f7c8ade"
+  },
+  "condition_refs": [
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-READBACK.md",
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-IDENTITY.md"
+  ],
+  "runtime_conditions": {
+    "surface": "Claude 原生 CLI，独立新会话，限定 Read",
+    "requested_effort": "medium",
+    "technical_output": "stream-json",
+    "materials": "W1 F04 已知开发三原图；用途一和用途二，原图未剪裁；任务、原文、知识及三图见实际读件",
+    "trace_sha256": "0a2bbf82b923505f66250c04d1519f7ddcdbf2849cf0ca60426075f8ae1bda40",
+    "answer_sha256": "5f3fac313c5dc3787f8a0fa40027f5593b9e77a639661805116db1d3c627ea91",
+    "duration_ms": 66121,
+    "cli_estimated_usd": 0.13204559999999999
+  },
+  "acceptance_scope": [
+    "函数候选可调用性的实际施工记录",
+    "W3 原冻结历史与补证复算",
+    "独立审查及知识增益、泛化、采用另按契约"
+  ],
+  "deliverables": [
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/KERNEL.md",
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/EDITORIAL-RESOURCE.md",
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/CALL.md",
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md"
+  ],
+  "evidence_refs": [
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-READBACK.md",
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-IDENTITY.md",
+    "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md"
+  ],
+  "completed": "实际调用开发候选消费 F04 三原图；按原 D031 准据复算历史及补证，两者均保留 FAIL。",
+  "checks": [
+    "F04 六份实际读件含三次原图响应",
+    "三份关键 W3 输出与原归档逐字节一致"
+  ],
+  "disagreements": [
+    "F04 购物优先时本次推荐 D，W1 开发分析推荐 B；两者的用途边界与代价由 README 保留。"
+  ],
+  "next_action": "按 F07 核本交付与真实性。W3 正式状态沿 D031，后续能力验证依原计划。",
+  "submitted_at": "2026-12-07T16:30:48.629705+00:00"
+}

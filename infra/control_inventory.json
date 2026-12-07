@@ -131,6 +131,15 @@
         "test_owner_authority.OwnerReleaseGateTests.test_owner_release_authorization_within_validity_passes",
         "test_owner_authority.OwnerReleaseGateTests.test_owner_release_rejects_expired_missing_window_or_wrong_authority"
       ]
+    },
+    {
+      "path": "infra/tests/test_project_context.py",
+      "tests": [
+        "test_project_context.ProjectContextTests.test_current_project_context_resolves",
+        "test_project_context.ProjectContextTests.test_drift_of_role_consumer_link_is_rejected",
+        "test_project_context.ProjectContextTests.test_actual_executed_evaluator_source_drift_is_rejected",
+        "test_project_context.ProjectContextTests.test_incomplete_actual_submission_is_rejected"
+      ]
     }
   ]
 }

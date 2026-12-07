@@ -138,9 +138,69 @@ def restore_inputs(directory,prepared,output):
     print(f"G1 original archives verified; Revision 11 handoff entries {restored['files_checked']}")
 
 
+def project_context(root=ROOT):
+    """Resolve the current handoff against the state and canonical scope."""
+    contract = "02_SEMANTIC_CONTRACT.md"
+    scope_fragment = "6-专业判断函数模型jf-10"
+    scope_ref = f"{contract}#{scope_fragment}"
+    entry = "00_START_HERE.md"
+    candidate = Path("deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001")
+    state = read(root / "03_STATE.json")
+    text = (root / contract).read_text(encoding="utf8")
+    clauses = re.findall(r"^\| (F[0-9]{2}) ", text, re.MULTILINE)
+    require(clauses == [f"F{i:02d}" for i in range(1, 9)], "Project scope clauses are missing, out of order or duplicated")
+    require("## 6 专业判断函数模型（JF-1.0）" in text, "Project scope section is missing")
+    consumers = (
+        entry, "01_IMPLEMENTATION_PLAN.md", "AGENTS.md", "infra/OPERATIONS.md",
+        "infra/CONTRACT_COVERAGE.md", candidate / "CALL.md", candidate / "REVIEW-ADAPTER.md",
+    )
+    for name in consumers:
+        path = root / name
+        links = re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8"))
+        require(any(link.endswith(f"#{scope_fragment}") and
+                    (path.parent / link.split("#")[0]).resolve() == (root / contract).resolve()
+                    for link in links), f"Canonical scope reference missing from {name}")
+    entry_text = (root / entry).read_text(encoding="utf8")
+    for label, key in (("状态修订", "state_revision"), ("语义版本", "semantic_version"), ("发布版本", "release_id")):
+        require(f"{label}：{state[key]}" in entry_text.splitlines(), f"Current entry {label} differs from state")
+    tasks = {row["task_id"]: row for row in state["tasks"]}
+    active = {task: tasks[task]["status"] for task in state["next_tasks"]}
+    require(all(task in entry_text and status in entry_text for task, status in active.items()),
+            "Current entry does not identify all active tasks and states")
+    action = re.search(r"^## 当前执行动作\n(.*?)^## ", entry_text, re.MULTILINE | re.DOTALL)
+    require(action is not None and action.group(1).strip(), "Current execution action is missing")
+    receipt = read(root / "templates/DELIVERY_RECEIPT.json")
+    require(receipt["semantic_version"] == state["semantic_version"] and
+            receipt["base_revision"] is None and {"candidate_identity", "condition_refs", "acceptance_scope"} <= receipt.keys(),
+            "Delivery template does not support the current candidate evidence")
+    modules = read(root / "infra/modules.json")
+    require(all(m["metadata"]["professional_scope_ref"] == scope_ref for m in modules), "Module routing refers to another project scope")
+    c2 = next(m for m in modules if m["module_id"] == "C2")
+    require(any(x["path"] == contract and x["sha256"] == digest(root / contract) for x in c2["contract_refs"]),
+            "C2 canonical contract digest mismatch")
+    receipt = read(root / candidate / "receipt.json")
+    run_text = (root / candidate / "RUN-READBACK.md").read_text(encoding="utf8")
+    run = json.loads(run_text.split("\n```json\n", 1)[1].split("\n```", 1)[0])
+    require(receipt["runtime_model"] in run["model"] and receipt["materials_read"] == run["reads"]
+            and receipt["candidate_identity"]["id"] == receipt["candidate"]
+            and receipt["runtime_conditions"]["trace_sha256"] == run["trace_sha256"]
+            and receipt["condition_refs"] and receipt["acceptance_scope"],
+            "Candidate submission does not bind actual model, materials and runtime scope")
+    for name in ("KERNEL.md", "EDITORIAL-RESOURCE.md"):
+        require(any(row["file"] == name and row["sha256"] == digest(root / candidate / name) for row in run["reads"]),
+                f"Actual run source mismatch: {name}")
+    return {"contract": contract, "scope": "JF-1.0", "contract_sha256": digest(root / contract),
+            "state_revision": state["state_revision"], "active_tasks": active,
+            "current_action": action.group(1).strip(),
+            "acceptance_basis": scope_ref,
+            "execution_plan": "01_IMPLEMENTATION_PLAN.md", "candidate": receipt["candidate"],
+            "call": (candidate / "CALL.md").as_posix(), "review": (candidate / "REVIEW-ADAPTER.md").as_posix()}
+
+
 def semantic(state=None):
     state=read(ROOT/"03_STATE.json") if state is None else state
     validate_state(state)
+    project_context()
     evidence=read(ROOT/"infra/historical_evidence.json")
     require(evidence["historical_result"]=="FAIL" and evidence["engineering_submission_status"]=="SUBMITTED",
             "Historical failure or acceptance disposition changed")
@@ -226,7 +286,7 @@ def integration(module,output):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("manifest","tree","seed","restore","semantics","regression","integration"))
+    p.add_argument("command",choices=("manifest","tree","context","seed","restore","semantics","regression","integration"))
     p.add_argument("--assets",type=Path)
     p.add_argument("--prepared",type=Path)
     p.add_argument("--output",type=Path)
@@ -238,6 +298,7 @@ def main():
         {
             "manifest":make_manifest,
             "tree":integrity_tree,
+            "context":lambda: print(json.dumps(project_context(), ensure_ascii=False, indent=2)),
             "seed":lambda: seed_assets(a.assets),
             "restore":lambda:restore_inputs(a.assets,a.prepared,a.output),
             "semantics":lambda:boundaries(a.prepared,a.output),
