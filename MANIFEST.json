@@ -31,8 +31,8 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "51325624c49130c1b7af1e1b1a689dafad19a4a708c9151303f871beb996b0ec",
-      "bytes": 3043
+      "sha256": "3ab9f4d6d106c4780060ad58a477fe7fdceb1ecaa5326564a71ba6dda3425062",
+      "bytes": 3167
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
@@ -195,6 +195,11 @@
       "bytes": 1247
     },
     {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/ISSUE12-START.md",
+      "sha256": "27472b3178cb9a8ea1fce587aace1100bc733d8a17531c842ad0f33c3499bf1f",
+      "bytes": 3230
+    },
+    {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/KERNEL.md",
       "sha256": "c697695ccb8b24df7b1b0b59fa68745efdd79738202cd9170403c16f50aceab8",
       "bytes": 3480
@@ -211,8 +216,8 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md",
-      "sha256": "d356a2bcbe292dd76bcc3f6b8e56833694185436b397a6051cff8c54a878fcc6",
-      "bytes": 3099
+      "sha256": "35ef436e32917b7e248fc5ef3cc79e27a272195b878f84653a014183b1cd0cce",
+      "bytes": 3222
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-INPUTS.md",
@@ -281,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "d29996705e2654c8d3f690895108a21e22a39a2153c64a29bba12b470cd22877",
-      "bytes": 10834
+      "sha256": "b754d0351e954893ad0df99296fcb70bb4a1885b759d8ffae8d9fb263f4c1c48",
+      "bytes": 11135
     },
     {
       "path": "infra/assets.json",
