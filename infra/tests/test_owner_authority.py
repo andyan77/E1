@@ -20,6 +20,7 @@ import release_gate  # noqa: E402
 FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures/bootstrap"
 NOW = datetime(2030, 1, 2, tzinfo=timezone.utc)
 ISSUED, EXPIRES = "2030-01-01T00:00:00Z", "2030-01-03T00:00:00Z"
+CANDIDATE = "0123456789abcdef0123456789abcdef01234567"
 
 
 def encode(value):
@@ -68,14 +69,15 @@ class OwnerAuthorityTests(unittest.TestCase):
             "state_revision": state["state_revision"], "projected_state_sha256": digest(state_raw),
             "projection_sha256": digest(projection_raw), "decision_id": projection["decision_id"], "transitions": [],
             "issued_at": ISSUED, "expires_at": EXPIRES, "cutover": base_projection_raw is None,
-            "user_instruction": "合成测试：用户指示切换为用户所有者",
+            "user_instruction": "合成测试：用户指示切换为用户所有者", "candidate_sha": CANDIDATE,
         }
         authorization.update(auth_updates)
         for key in [k for k, v in auth_updates.items() if v is None]:
             del authorization[key]
         raw = encode(authorization)
         return state_raw, projection_raw, {"trusted_state_raw": base_raw, "trusted_projection_raw": base_projection_raw,
-                                           "authorization_raw": raw, "authorization_sha256": digest(raw), "now": NOW}
+                                           "authorization_raw": raw, "authorization_sha256": digest(raw), "now": NOW,
+                                           "candidate_sha": CANDIDATE}
 
     def check(self, state, base_raw=None, **kwargs):
         state_raw, projection_raw, options = self.options(state, base_raw or self.base_raw, **kwargs)
@@ -91,6 +93,17 @@ class OwnerAuthorityTests(unittest.TestCase):
                         {"cutover": False}, {"user_instruction": " "}, {"issued_at": None}):
             with self.subTest(updates=updates), self.assertRaises(ValueError):
                 self.check(self.cutover_state(), **updates)
+
+    def test_owner_authorization_binds_the_exact_candidate_commit(self):
+        state = self.cutover_state()
+        for updates in ({"candidate_sha": None}, {"candidate_sha": "f" * 40}, {"candidate_sha": CANDIDATE[:12]},
+                        {"candidate_sha": CANDIDATE.upper()}):
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                self.check(state, **updates)
+        state_raw, projection_raw, options = self.options(state, self.base_raw)
+        for other in (None, "f" * 40, CANDIDATE[:12]):
+            with self.subTest(caller=other), self.assertRaisesRegex(ValueError, "exact candidate commit"):
+                validate_projection(state_raw, projection_raw, **{**options, "candidate_sha": other})
 
     def test_expired_future_and_overlong_authorizations_rejected(self):
         for updates, message in (({"expires_at": "2030-01-01T12:00:00Z"}, "expired"),

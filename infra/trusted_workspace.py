@@ -265,7 +265,7 @@ def assemble(repository, candidate_sha, verifier_sha, output, *, verifier_source
         blob(repository, candidate_tree, STATE), blob(repository, candidate_tree, PROJECTION),
         trusted_state_raw=blob(repository, trusted_tree, STATE),
         trusted_projection_raw=blob(repository, trusted_tree, PROJECTION) if PROJECTION in trusted_tree else None,
-        authorization_raw=authorization_raw, authorization_sha256=authorization_sha256)
+        authorization_raw=authorization_raw, authorization_sha256=authorization_sha256, candidate_sha=candidate_sha)
     runtime_paths = [p for row in modules.values() for p in row["source_paths"]]
     selected = {p: (trusted_tree, "VERIFIER") for p in trusted_tree
                 if not any(within(p, root) for root in runtime_paths)}
