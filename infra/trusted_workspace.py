@@ -258,14 +258,21 @@ def assemble(repository, candidate_sha, verifier_sha, output, *, verifier_source
     modules, candidate, required, ignored, proposed = select_sources(repository, trusted_tree, candidate_tree)
     # This import is from the trusted script directory, never from candidate code.
     if __package__:
-        from .state_validation import validate_projection
+        from .state_validation import W4_ROUTE_B, validate_projection, w4_route_binding
     else:
-        from state_validation import validate_projection
+        from state_validation import W4_ROUTE_B, validate_projection, w4_route_binding
+    candidate_state = blob(repository, candidate_tree, STATE)
     state_result = validate_projection(
-        blob(repository, candidate_tree, STATE), blob(repository, candidate_tree, PROJECTION),
+        candidate_state, blob(repository, candidate_tree, PROJECTION),
         trusted_state_raw=blob(repository, trusted_tree, STATE),
         trusted_projection_raw=blob(repository, trusted_tree, PROJECTION) if PROJECTION in trusted_tree else None,
         authorization_raw=authorization_raw, authorization_sha256=authorization_sha256, candidate_sha=candidate_sha)
+    tasks = {task["task_id"]: task for task in json.loads(candidate_state)["tasks"]}
+    if w4_route_binding(tasks) is not None:
+        for key in ("contract", "d1"):
+            path, expected = W4_ROUTE_B[key + "_ref"], W4_ROUTE_B[key + "_sha256"]
+            require(sha256_file(repository, trusted_tree, path) == sha256_file(repository, candidate_tree, path) == expected,
+                    "W4 route B evidence differs from the trusted version")
     runtime_paths = [p for row in modules.values() for p in row["source_paths"]]
     selected = {p: (trusted_tree, "VERIFIER") for p in trusted_tree
                 if not any(within(p, root) for root in runtime_paths)}
