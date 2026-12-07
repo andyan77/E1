@@ -36,13 +36,13 @@
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
-      "sha256": "79573041267d2a7a4045f0202539e7545f27851178e5d08154184c08c44d6e81",
-      "bytes": 13186
+      "sha256": "f58c2871634f345ea63ede0ff5947707b39dda99484b92c39dbdb57f46b46b72",
+      "bytes": 16460
     },
     {
       "path": "02_SEMANTIC_CONTRACT.md",
-      "sha256": "bf3c04b0459d375384c5f225f6e10179adc6290f8eb88cdab90c5b6c1087171b",
-      "bytes": 9737
+      "sha256": "27a800fac091c120ff00915bd66550c1c9a352755614004e8b75eecfd30d95c6",
+      "bytes": 11132
     },
     {
       "path": "03_STATE.json",
@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "f8383c71d4c6c5607d8350de484b0057d251742b2a82cae70c152282a0539243",
-      "bytes": 1165
+      "sha256": "ac896e074c1c0015c1cd83686d44aa7b103fc2bc920f763bde974954298e7bdf",
+      "bytes": 1319
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -211,8 +211,8 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md",
-      "sha256": "435651d5f946960a5ad54395942428080e708f30352cc394765556bece136be0",
-      "bytes": 1216
+      "sha256": "d356a2bcbe292dd76bcc3f6b8e56833694185436b397a6051cff8c54a878fcc6",
+      "bytes": 3099
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-INPUTS.md",
@@ -421,7 +421,7 @@
     },
     {
       "path": "infra/modules.json",
-      "sha256": "6bffb42307e5912d9c07f78105535313e539ff8ba24c90a1c96919291ea0828f",
+      "sha256": "95dfafef2776753f202e7ed19521b93d60945d37649b756b445ab163e7d5fa9b",
       "bytes": 3175
     },
     {
