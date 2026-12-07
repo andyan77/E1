@@ -10,7 +10,7 @@
     "contract_refs": [
       {
         "path": "02_SEMANTIC_CONTRACT.md",
-        "sha256": "19b46e32067600accc67b71b4a1365fae8180cb5c6509fd41a6fe2dbdda2c5d2",
+        "sha256": "bf3c04b0459d375384c5f225f6e10179adc6290f8eb88cdab90c5b6c1087171b",
         "clauses": [
           "S03",
           "S11"
@@ -43,6 +43,9 @@
         "C2.CLI.reject_unknown_operation"
       ],
       "timeout_seconds": 15
+    },
+    "metadata": {
+      "professional_scope_ref": "02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10"
     }
   },
   {
@@ -55,8 +58,21 @@
     "depends_on": [
       "C2"
     ],
-    "contract_refs": [],
-    "verification": null
+    "contract_refs": [
+      {
+        "path": "templates/CASE_RECORD.json",
+        "sha256": "f73b62c14769aba8815786e9481458e013252c971f47a4f9e9e421df8274a296",
+        "clauses": [
+          "domain",
+          "task",
+          "evidence_stage"
+        ]
+      }
+    ],
+    "verification": null,
+    "metadata": {
+      "professional_scope_ref": "02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10"
+    }
   },
   {
     "module_id": "M1-V2",
@@ -70,7 +86,10 @@
       "W4"
     ],
     "contract_refs": [],
-    "verification": null
+    "verification": null,
+    "metadata": {
+      "professional_scope_ref": "02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10"
+    }
   },
   {
     "module_id": "M1-V1",
@@ -84,7 +103,10 @@
       "W4"
     ],
     "contract_refs": [],
-    "verification": null
+    "verification": null,
+    "metadata": {
+      "professional_scope_ref": "02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10"
+    }
   },
   {
     "module_id": "R1",
@@ -100,6 +122,9 @@
       "M1-V1"
     ],
     "contract_refs": [],
-    "verification": null
+    "verification": null,
+    "metadata": {
+      "professional_scope_ref": "02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10"
+    }
   }
 ]

@@ -3,7 +3,7 @@
   "case_id": "填写案例ID",
   "family_id": "填写原始作品题族ID",
   "partition": "DEV",
-  "domain": "V5",
+  "domain": null,
   "semantic_version": "0.2.0",
   "task": {
     "objective": "",
