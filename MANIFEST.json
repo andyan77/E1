@@ -41,8 +41,8 @@
     },
     {
       "path": "02_SEMANTIC_CONTRACT.md",
-      "sha256": "fbe0a7171dc7d61d5c7edc89c86c343d8454befb6d47db5a9daf07fcfa0df3e6",
-      "bytes": 11083
+      "sha256": "27a800fac091c120ff00915bd66550c1c9a352755614004e8b75eecfd30d95c6",
+      "bytes": 11132
     },
     {
       "path": "03_STATE.json",
