@@ -31,8 +31,8 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "ae0e1cc31e53beec1e53902d149ad3d16ceb5dcb3b50d49582ad2676e7c9e810",
-      "bytes": 3995
+      "sha256": "17b0de397ec96725baa5d13d1b8527aad552db84e63f31dbe1bcc5b3f132c677",
+      "bytes": 3967
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "22d6777396e50b98d88eecbd3c90df5dab10e1e097acdeb4f2e2ac0b794590d0",
-      "bytes": 15529
+      "sha256": "29afd8033163ae51fb12c38a368100ccb17029b3048fec3d47a1007e82d95431",
+      "bytes": 15653
     },
     {
       "path": "infra/assets.json",
