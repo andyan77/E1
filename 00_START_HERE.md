@@ -16,7 +16,8 @@
 4. [W2 冻结规格索引](deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json)、[C2 运行接口](deliveries/C2/C2_CODEX_ENGINEER_001/INTERFACE.md)和[工程覆盖](infra/CONTRACT_COVERAGE.md)供核适用验收依据。旧公开投影及获准私有档案身份见[迁移索引](infra/migration_baseline.json)。
 
 - 当前已实跑开发候选：[E1-JF-DEV-0.1](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/receipt.json)
-- [E1 v2.0 协作绑定与恢复](infra/OPERATIONS.md#e1-v20-项目绑定) · [专业审查适配试用](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md)
+- E1 审查试用：[专业补充入口](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md)
+- [E1 v2.0 协作绑定与恢复](infra/OPERATIONS.md#e1-v20-项目绑定)
 - [Issue #12 开工实跑、交审与 G1 开发证据](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/ISSUE12-START.md)。
 
 ## 当前执行动作
