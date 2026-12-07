@@ -87,3 +87,52 @@ class ProjectContextTests(unittest.TestCase):
         entry.write_text(entry.read_text().replace("当前行动绑定：W3 / REVISION", "当前行动绑定：W4 / READY"))
         with self.assertRaisesRegex(ValueError, "Current action does not match active task and state"):
             pipeline.project_context(self.root)
+
+    def test_replacement_uses_its_own_directory_materials_and_resources(self):
+        previous = "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001"
+        replacement = "deliveries/ENGINEERING/REPLACEMENT"
+        shutil.copytree(self.root / previous, self.root / replacement)
+        bundle = self.root / replacement
+        entry = self.root / "00_START_HERE.md"
+        entry.write_text(entry.read_text().replace(
+            f"[E1-JF-DEV-0.1]({previous}/receipt.json)",
+            f"[NEXT]({replacement}/receipt.json)",
+        ))
+        plan_path = bundle / "RUN-INPUTS.json"
+        plan = pipeline.read(plan_path)
+        plan["resources"] = []
+        plan["works"] = [{"file": "new.png", "image_response": True}]
+        plan_path.write_text(json.dumps(plan))
+
+        def new_reads(rows):
+            keep = {"KERNEL.md", "TASK.md", "L04.jpg"}
+            return [
+                {**row, "file": "new.png"} if row["file"] == "L04.jpg" else row
+                for row in rows if row["file"] in keep
+            ]
+
+        for name in ("RUN-READBACK.md", "OBSERVED-RUN.md"):
+            path = bundle / name
+            record = pipeline.recorded_json(path)
+            record["reads"] = new_reads(record["reads"])
+            path.write_text("```json\n" + json.dumps(record) + "\n```\n")
+        receipt_path = bundle / "receipt.json"
+        receipt = pipeline.read(receipt_path)
+        receipt["candidate"] = receipt["candidate_identity"]["id"] = "NEXT"
+        receipt["candidate_identity"].pop("editorial_resource_sha256")
+        receipt["candidate_identity"]["resources_sha256"] = {}
+        receipt["materials_read"] = new_reads(receipt["materials_read"])
+        receipt_path.write_text(json.dumps(receipt))
+
+        context = pipeline.project_context(self.root)
+        self.assertEqual(context["candidate"], "NEXT")
+        self.assertEqual(context["call"], f"{replacement}/CALL.md")
+        self.assertEqual(context["review"], f"{previous}/REVIEW-ADAPTER.md")
+
+    def test_duplicate_development_candidate_entry_is_rejected(self):
+        entry = self.root / "00_START_HERE.md"
+        text = entry.read_text()
+        pointer = next(line for line in text.splitlines() if line.startswith("- 当前已实跑开发候选"))
+        entry.write_text(text + "\n" + pointer + "\n")
+        with self.assertRaisesRegex(ValueError, "Expected one project entry"):
+            pipeline.project_context(self.root)

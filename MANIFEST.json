@@ -31,8 +31,8 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "493767337ddc6a32d350ef2a05ff7ba9a2574019fc09a6cde209757d500f0e7c",
-      "bytes": 2529
+      "sha256": "0dbfe27b10696c50d4dc5b82d6c19f0d9ddc9543a33ebfe97b7d542b5286619c",
+      "bytes": 2796
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "fd207f97bd15cbfd05c419aae4bdbac5e0bca53e36dc1516c8aa72883386beb4",
-      "bytes": 982
+      "sha256": "96d0386bd209b4b249c8d7540598c5d6874bfbae809cdeb50a780c2fe2bd3398",
+      "bytes": 983
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -215,6 +215,11 @@
       "bytes": 1216
     },
     {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-INPUTS.json",
+      "sha256": "5d7276ebcb97e867fd66f880524d0f65464a65c50837b5b42eddac924fb8f63d",
+      "bytes": 253
+    },
+    {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-READBACK.md",
       "sha256": "416905beeb467a3bdc03e62623b61d28fbf56510e308be7c3577bc38369e0ddd",
       "bytes": 1312
@@ -276,8 +281,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "db8ef5b4264e4001529e07d0e21c3c8e6f3c8e2ace53ba8de5e5247a83166ba2",
-      "bytes": 10177
+      "sha256": "1b2a5735b09aa62078ba3beab2fb6babca6e8723adb5c4004b6177ac42a2a3d0",
+      "bytes": 10392
     },
     {
       "path": "infra/assets.json",
@@ -296,8 +301,8 @@
     },
     {
       "path": "infra/control_inventory.json",
-      "sha256": "6c4b3ba7d00e67e0714f6bb1e0c94916a99df6dddc1eb8d4eadcc48ce6dc7eb7",
-      "bytes": 11990
+      "sha256": "3ebeafefe943a80fccc4123a0417492f1d295a511bc8c34c44a9697570576089",
+      "bytes": 12213
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -321,8 +326,8 @@
     },
     {
       "path": "infra/pipeline.py",
-      "sha256": "be812267da705fb82032c5676a8a6498b994c6bf4a830ebfc4901ed279183fef",
-      "bytes": 23236
+      "sha256": "92f63e8c4b8b0d8d5bd0945f52978fbf8ad7f940fdcaecf846efb9931092dc93",
+      "bytes": 24596
     },
     {
       "path": "infra/project_snapshot.py",
@@ -386,8 +391,8 @@
     },
     {
       "path": "infra/tests/test_project_context.py",
-      "sha256": "c67729b07343fd0d581db7af24fe53adbfc5b514c2c4c50f2c5740a659b16c80",
-      "bytes": 4694
+      "sha256": "412e89bdaf2ea67e1db522f4e61e3ca8d95dfd8795dcf70eb421effed8e8f940",
+      "bytes": 7125
     },
     {
       "path": "infra/tests/test_release_gate.py",

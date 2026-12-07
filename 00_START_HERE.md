@@ -13,11 +13,14 @@
 3. [W3 原身份核对](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-IDENTITY.md)与[原判据回放摘要](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)保存原 FAIL 及身份边界。[E1 评价候选](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/README.md)与其[调用入口](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/CALL.md)按开发身份登记。
 4. [W2 冻结规格索引](deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json)、[C2 运行接口](deliveries/C2/C2_CODEX_ENGINEER_001/INTERFACE.md)和[工程覆盖](infra/CONTRACT_COVERAGE.md)供核适用验收依据。旧公开投影及获准私有档案身份见[迁移索引](infra/migration_baseline.json)。
 
+- 当前已实跑开发候选：[E1-JF-DEV-0.1](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/receipt.json)
+- E1 审查试用：[专业补充入口](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md)
+
 ## 当前执行动作
 
 - 当前行动绑定：W3 / REVISION
 
-- [W3 已复算交付](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)进入原范围的独立接收核验，正式 W3 仍为 REVISION。执行方沿原冻结输入做证据核对与定点收口；已完成的历史复算和 32 条补证保留，W4 维持 QUEUED。
+- [W3 已复算交付](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)进入原范围的独立接收核验，正式 W3 仍为 REVISION。已完成的历史复算和 32 条补证保留。D1 路线 B 已授权起草及交审，W4 新依赖候选经所有者批准并正式承接后方可生效；W4 当前 QUEUED。
 - 状态原件的 next_action 及旧派发主体描述冻结时的 W3 工作。当前协作、接收和派发按 F07–F08 与所有者授权；旧 next_action 不重新派发补证或授权任何新试验。
 
 ## 新会话接续

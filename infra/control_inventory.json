@@ -142,7 +142,9 @@
         "test_project_context.ProjectContextTests.test_declared_source_mismatch_rejected",
         "test_project_context.ProjectContextTests.test_answer_and_session_mismatch_rejected",
         "test_project_context.ProjectContextTests.test_missing_actual_work_rejected_even_when_all_records_agree",
-        "test_project_context.ProjectContextTests.test_current_action_must_agree_with_formal_state"
+        "test_project_context.ProjectContextTests.test_current_action_must_agree_with_formal_state",
+        "test_project_context.ProjectContextTests.test_replacement_uses_its_own_directory_materials_and_resources",
+        "test_project_context.ProjectContextTests.test_duplicate_development_candidate_entry_is_rejected"
       ]
     }
   ]

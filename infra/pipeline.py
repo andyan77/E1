@@ -179,10 +179,10 @@ def observe_development_call(evidence):
                     source = inputs / name
                     raw = source.read_bytes()
                     content = block["content"]
-                    is_image = source.suffix.lower() == ".jpg"
+                    metadata = event.get("tool_use_result", {})
+                    is_image = metadata.get("type") == "image"
                     if is_image:
-                        metadata = event["tool_use_result"]
-                        require(metadata["type"] == "image" and metadata["file"]["originalSize"] == len(raw),
+                        require(metadata["file"]["originalSize"] == len(raw),
                                 f"Image source size differs from the native read: {name}")
                         require(isinstance(content, list) and len(content) == 1 and
                                 content[0]["type"] == "image", f"Missing image response: {name}")
@@ -205,13 +205,70 @@ def observe_development_call(evidence):
             "answer_sha256": hashlib.sha256(answer).hexdigest(), "reads": reads}
 
 
+def entry_path(root, text, label):
+    links = re.findall(rf"^- {re.escape(label)}：\[[^\]]+\]\(([^)]+)\)$", text, re.MULTILINE)
+    require(len(links) == 1, f"Expected one project entry for {label}")
+    path = Path(links[0])
+    require(not path.is_absolute() and ".." not in path.parts and
+            (root / path).resolve().is_relative_to(root.resolve()) and (root / path).is_file(),
+            f"Invalid project entry for {label}")
+    return path
+
+
+def verify_candidate_run(root, receipt_path, evidence):
+    candidate = receipt_path.parent
+    receipt = read(root / receipt_path)
+    run = recorded_json(root / candidate / "RUN-READBACK.md")
+    proof = recorded_json(root / candidate / "OBSERVED-RUN.md")
+    inputs = read(root / candidate / "RUN-INPUTS.json")
+    planned_sources = [inputs["core"], inputs["task"], *inputs["resources"]]
+    planned = [(name, False) for name in planned_sources]
+    planned.extend((row["file"], row["image_response"]) for row in inputs["works"])
+    require(all(Path(name).name == name and name not in {"", ".", ".."} and type(image) is bool
+                for name, image in planned) and len(set(name for name, _ in planned)) == len(planned)
+            and inputs["works"], "Invalid frozen run input inventory")
+    observed = {row["file"]: row for row in proof["reads"]}
+    require({name: row["image_response"] for name, row in observed.items()} == dict(planned)
+            and len(proof["reads"]) == len(planned), "Required actual work or input read is missing")
+    require([{k: v for k, v in row.items() if k != "payload_sha256"} for row in proof["reads"]] == run["reads"]
+            and receipt["materials_read"] == run["reads"], "Material receipts disagree with observed reads")
+    conditions = receipt["runtime_conditions"]
+    require(receipt["runtime_model"] == proof["model"] and proof["model"] in run["model"]
+            and receipt["session_label"] == run["session_id"] == proof["session_id"]
+            and conditions["trace_sha256"] == run["trace_sha256"] == proof["trace_sha256"]
+            and conditions["answer_sha256"] == run["answer_sha256"] == proof["answer_sha256"]
+            and receipt["condition_refs"] and receipt["acceptance_scope"],
+            "Candidate submission does not bind actual model, session, answer and runtime scope")
+    identity = receipt["candidate_identity"]
+    require(identity["id"] == receipt["candidate"], "Candidate identifier mismatch")
+    resources = identity.get("resources_sha256")
+    if resources is None:
+        resources = {}
+        if "editorial_resource_sha256" in identity:
+            resources["EDITORIAL-RESOURCE.md"] = identity["editorial_resource_sha256"]
+    require(set(resources) == set(inputs["resources"]), "Candidate resources do not match frozen run inputs")
+    sources = {inputs["core"]: identity["core_sha256"], **resources}
+    for name, expected in sources.items():
+        require(expected == observed[name]["sha256"] == digest(root / candidate / name),
+                f"Actual run source mismatch: {name}")
+    if evidence is not None:
+        for name, row in observed.items():
+            require(digest(evidence / "input" / name) == row["sha256"],
+                    f"Preserved input bytes differ from observed-run digest: {name}")
+        require(observe_development_call(evidence) == proof, "Private native evidence differs from published witness")
+    return receipt["candidate"]
+
+
 def project_context(root=ROOT, evidence=None):
     """Resolve the current handoff against the state and canonical scope."""
     contract = "02_SEMANTIC_CONTRACT.md"
     scope_fragment = "6-专业判断函数模型jf-10"
     scope_ref = f"{contract}#{scope_fragment}"
     entry = "00_START_HERE.md"
-    candidate = Path("deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001")
+    entry_text = (root / entry).read_text(encoding="utf8")
+    receipt_path = entry_path(root, entry_text, "当前已实跑开发候选")
+    review = entry_path(root, entry_text, "E1 审查试用")
+    call = receipt_path.parent / "CALL.md"
     state = read(root / "03_STATE.json")
     text = (root / contract).read_text(encoding="utf8")
     clauses = re.findall(r"^\| (F[0-9]{2}) ", text, re.MULTILINE)
@@ -219,7 +276,7 @@ def project_context(root=ROOT, evidence=None):
     require("## 6 专业判断函数模型（JF-1.0）" in text, "Project scope section is missing")
     consumers = (
         entry, "01_IMPLEMENTATION_PLAN.md", "AGENTS.md", "infra/OPERATIONS.md",
-        "infra/CONTRACT_COVERAGE.md", candidate / "CALL.md", candidate / "REVIEW-ADAPTER.md",
+        "infra/CONTRACT_COVERAGE.md", call, review,
     )
     for name in consumers:
         path = root / name
@@ -227,7 +284,6 @@ def project_context(root=ROOT, evidence=None):
         require(any(link.endswith(f"#{scope_fragment}") and
                     (path.parent / link.split("#")[0]).resolve() == (root / contract).resolve()
                     for link in links), f"Canonical scope reference missing from {name}")
-    entry_text = (root / entry).read_text(encoding="utf8")
     for label, key in (("状态修订", "state_revision"), ("语义版本", "semantic_version"), ("发布版本", "release_id")):
         require(f"{label}：{state[key]}" in entry_text.splitlines(), f"Current entry {label} differs from state")
     tasks = {row["task_id"]: row for row in state["tasks"]}
@@ -245,39 +301,13 @@ def project_context(root=ROOT, evidence=None):
     c2 = next(m for m in modules if m["module_id"] == "C2")
     require(any(x["path"] == contract and x["sha256"] == digest(root / contract) for x in c2["contract_refs"]),
             "C2 canonical contract digest mismatch")
-    receipt = read(root / candidate / "receipt.json")
-    run = recorded_json(root / candidate / "RUN-READBACK.md")
-    proof = recorded_json(root / candidate / "OBSERVED-RUN.md")
-    required = {"KERNEL.md", "TASK.md", "EDITORIAL-RESOURCE.md", "L08.jpg", "L04.jpg", "L11.jpg"}
-    observed = {row["file"]: row for row in proof["reads"]}
-    require(set(observed) == required and len(proof["reads"]) == len(required)
-            and all(row["image_response"] is name.endswith(".jpg") for name, row in observed.items()),
-            "Required actual work or input read is missing")
-    require([{k: v for k, v in row.items() if k != "payload_sha256"} for row in proof["reads"]] == run["reads"]
-            and receipt["materials_read"] == run["reads"], "Material receipts disagree with observed reads")
-    conditions = receipt["runtime_conditions"]
-    require(receipt["runtime_model"] == proof["model"] and proof["model"] in run["model"]
-            and receipt["session_label"] == run["session_id"] == proof["session_id"]
-            and conditions["trace_sha256"] == run["trace_sha256"] == proof["trace_sha256"]
-            and conditions["answer_sha256"] == run["answer_sha256"] == proof["answer_sha256"]
-            and receipt["condition_refs"] and receipt["acceptance_scope"],
-            "Candidate submission does not bind actual model, session, answer and runtime scope")
-    identity = receipt["candidate_identity"]
-    require(identity["id"] == receipt["candidate"], "Candidate identifier mismatch")
-    for name, field in (("KERNEL.md", "core_sha256"), ("EDITORIAL-RESOURCE.md", "editorial_resource_sha256")):
-        require(identity[field] == observed[name]["sha256"] == digest(root / candidate / name),
-                f"Actual run source mismatch: {name}")
-    if evidence is not None:
-        for name, row in observed.items():
-            require(digest(evidence / "input" / name) == row["sha256"],
-                    f"Preserved input bytes differ from observed-run digest: {name}")
-        require(observe_development_call(evidence) == proof, "Private native evidence differs from published witness")
+    candidate = verify_candidate_run(root, receipt_path, evidence)
     return {"contract": contract, "scope": "JF-1.0", "contract_sha256": digest(root / contract),
             "state_revision": state["state_revision"], "active_tasks": active,
             "current_action": action.group(1).strip(),
             "acceptance_basis": scope_ref,
-            "execution_plan": "01_IMPLEMENTATION_PLAN.md", "candidate": receipt["candidate"],
-            "call": (candidate / "CALL.md").as_posix(), "review": (candidate / "REVIEW-ADAPTER.md").as_posix()}
+            "execution_plan": "01_IMPLEMENTATION_PLAN.md", "candidate": candidate,
+            "call": call.as_posix(), "review": review.as_posix()}
 
 
 def semantic(state=None):
