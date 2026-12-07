@@ -10,7 +10,7 @@
     "contract_refs": [
       {
         "path": "02_SEMANTIC_CONTRACT.md",
-        "sha256": "bf3c04b0459d375384c5f225f6e10179adc6290f8eb88cdab90c5b6c1087171b",
+        "sha256": "27a800fac091c120ff00915bd66550c1c9a352755614004e8b75eecfd30d95c6",
         "clauses": [
           "S03",
           "S11"
