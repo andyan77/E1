@@ -37,7 +37,7 @@ class ReleaseGateTests(unittest.TestCase):
                       "tasks": [{"task_id": k, "status": "ACCEPTED"}
                                 for k in ("W3", "W4", "M1", "R1")]}
         self.receipt = {"state_revision": 25, "release_tag": "e1-v0.1.0",
-                        "professional_acceptance_sha256": "b" * 64,
+                        "professional_acceptance_sha256": acceptance_fixture()["deliveries"]["G5"]["receipt_sha256"],
                         "verified_results_sha256": "c" * 64, "issue12_acceptance": acceptance_fixture()}
         self.record = {"authority": release_gate.OWNER, "status": "FORMAL_RELEASE_AUTHORIZED",
                        "issued_at": "2026-12-07T00:00:00Z", "expires_at": "2026-12-08T00:00:00Z",
@@ -88,6 +88,7 @@ class ReleaseGateTests(unittest.TestCase):
             ("deliveries", "G1.2", None),
             ("deliveries", "GR", {"verdict": "NOT_VERIFIED"}),
             ("deliveries", "G5", {"subject_sha256": "a" * 64}),
+            ("deliveries", "G5", {"receipt_sha256": "b" * 64}),
             ("deliveries", "G1.2", {"receipt_sha256": matrix["deliveries"]["G1.1"]["receipt_sha256"]}),
             ("capabilities", "development_and_foresight", None),
             ("capabilities", "whole_part_tradeoffs", {"scope": "G0"}),

@@ -36,8 +36,8 @@
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
-      "sha256": "6dac99ff77e42368cd823e5dc3fb0982a028b9a4b80745625a218af2101a4a95",
-      "bytes": 17724
+      "sha256": "206a12d4bd1533135940e426661ee01ad9a454b6558623d574d06cb4a3487af8",
+      "bytes": 17760
     },
     {
       "path": "02_SEMANTIC_CONTRACT.md",
@@ -451,8 +451,8 @@
     },
     {
       "path": "infra/release_gate.py",
-      "sha256": "96e1da1d336aa0d00e3d551f7652c335aac4d34aa3e3e97738d36f3b3204c86b",
-      "bytes": 9403
+      "sha256": "129183d0620aaf492a8dcf2a0a84d00f7f26878c8602c6dcf3bf18e313e75e6f",
+      "bytes": 9634
     },
     {
       "path": "infra/run_controls.py",
@@ -496,8 +496,8 @@
     },
     {
       "path": "infra/tests/test_owner_authority.py",
-      "sha256": "663e47d83cecd1e987b0ed39b9f2aba7bf0360fe85b45100b2a0246638eab37c",
-      "bytes": 22380
+      "sha256": "b23712191c4681dd68a9dad4000cac7b5305dcefd7d67a3a00df87559ba6adca",
+      "bytes": 22440
     },
     {
       "path": "infra/tests/test_project_context.py",
@@ -506,8 +506,8 @@
     },
     {
       "path": "infra/tests/test_release_gate.py",
-      "sha256": "b3a82549fabda9043a26d910121f7c5a82c7173226ba2c912d6cfe4c074ebe05",
-      "bytes": 11627
+      "sha256": "9fbc111795cec6d98ba2354e0834ccb624efb7b2b17c864201875c5bf44f45ca",
+      "bytes": 11741
     },
     {
       "path": "infra/tests/test_state_validation.py",

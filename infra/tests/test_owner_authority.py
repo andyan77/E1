@@ -317,9 +317,10 @@ class OwnerReleaseGateTests(unittest.TestCase):
         sha = "a" * 40
         self.state = {"state_revision": 26, "semantic_version": "0.2.0",
                       "tasks": [{"task_id": k, "status": "ACCEPTED"} for k in ("W3", "W4", "M1", "R1")]}
+        matrix = acceptance_fixture()
         receipt = {"state_revision": 26, "release_tag": "e1-v0.1.0",
-                   "professional_acceptance_sha256": "b" * 64, "verified_results_sha256": "c" * 64,
-                   "issue12_acceptance": acceptance_fixture()}
+                   "professional_acceptance_sha256": matrix["deliveries"]["G5"]["receipt_sha256"],
+                   "verified_results_sha256": "c" * 64, "issue12_acceptance": matrix}
         receipt_raw = json.dumps(receipt, sort_keys=True).encode("utf8")
         self.record = {"authority": OWNER, "status": "FORMAL_RELEASE_AUTHORIZED", "decision_id": "SYNTHETIC_TEST_ONLY",
                        "commit_sha": sha, "semantic_version": "0.2.0", **receipt,

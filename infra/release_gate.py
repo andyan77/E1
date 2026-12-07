@@ -43,7 +43,7 @@ F03_EVIDENCE_SCOPES = {
 }
 
 
-def validate_issue12_acceptance(matrix):
+def validate_issue12_acceptance(matrix, professional_receipt_sha256):
     """Check coverage and evidence identities carried by the owner-bound receipt."""
     require(isinstance(matrix, dict) and matrix.get("schema") == "E1_ISSUE12_ACCEPTANCE_V1",
             "Owner release requires the Issue #12 final acceptance matrix")
@@ -61,6 +61,8 @@ def validate_issue12_acceptance(matrix):
     require(len(receipts) == len(ISSUE12_DELIVERIES), "Issue #12 delivery receipts cannot stand in for other scopes")
     require(deliveries["G5"]["subject_sha256"] == matrix["function_manifest_sha256"],
             "G5 must independently accept the exact function in the final matrix")
+    require(deliveries["G5"]["receipt_sha256"] == professional_receipt_sha256,
+            "G5 must use the exact professional receipt authorized for release")
     capabilities = matrix.get("capabilities")
     require(isinstance(capabilities, dict) and capabilities.keys() == F03_EVIDENCE_SCOPES.keys(),
             "Every JF-1.0 F03 capability must appear exactly once")
@@ -107,7 +109,7 @@ def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, au
     require(len(task_ids)==len(set(task_ids)) and scope<=tasks.keys(),"Incomplete or duplicate release task scope")
     require(all(tasks[k]["status"]=="ACCEPTED" for k in scope),
             "Release scope has open professional or integration tasks")
-    validate_issue12_acceptance(receipt.get("issue12_acceptance"))
+    validate_issue12_acceptance(receipt.get("issue12_acceptance"), record["professional_acceptance_sha256"])
     return record
 
 
