@@ -26,6 +26,8 @@
 
 上面的行动绑定供程序读取正式状态投影。W3 的[历史复算及 32 条补证](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)按原范围核验，旧 `next_action` 及派发主体只解释冻结历史。D033 登记 W4 路线 B，直接前置为已验收的 C2，W4 为 QUEUED。[W4 v0.3](infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md)仍要求事实保障、真实试点与对照、评审可靠性和预算，READY 由独立核验及确切所有者授权办理。
 
+## 实际研发接续
+
 实际研发从 [Issue #12](https://github.com/andyan77/E1/issues/12) 的[全部未交义务](01_IMPLEMENTATION_PLAN.md#10-issue-12-独立交付与接续)及当前受控 `CONTINUATION.md` 选取依赖、资源和授权均满足的下一项。每次局部签收、报告或修复后直接实施下一项；局部 `NOT_VERIFIED` 或授权阻断只影响相应范围及实际依赖它的工作。全部获准目标完成，或核实剩余授权资源下已无可继续的有效工作，才结束整个任务。阶段报告随证据保存，并接续仍可进行的工作。
 
 ## 新会话接续

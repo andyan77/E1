@@ -31,8 +31,8 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "f08085e1be947ebedbc6c244ece17f06cdf7451dfe94e86c5565dab3a50bed6d",
-      "bytes": 3829
+      "sha256": "48ae5f0d5f2d6c41754a057d378ef581376e8164675ea185b14e05c8ccc3e904",
+      "bytes": 3852
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "db9e1e5a364ae7eb2d5c011b9bf2fc9e97ed9a5373053f7fb8adc54822336ce1",
-      "bytes": 1702
+      "sha256": "0c54ee4c1ceb94c7a69108669e0dbc20f6dcb4519a89ca9eb8a8f32163e5ac39",
+      "bytes": 1782
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "8a624100e2d06e8ceab584a66b1050bb5d8dbb654874dc30da8a545eacd13e14",
-      "bytes": 15166
+      "sha256": "107b254cf033d1af45b20e5528c797d3f26208dafe2caf0705357bf462c0f16a",
+      "bytes": 15211
     },
     {
       "path": "infra/assets.json",
