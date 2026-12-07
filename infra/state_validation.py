@@ -283,8 +283,9 @@ def validate_dependency_contract(base_tasks, tasks, base_authority, authority, a
             "W4 dependency registration must retain existing task fields")
     _keys(approval, (*W4_ROUTE_B, "approval_ref", "approval_sha256"))
     _reference(approval["approval_ref"])
-    require(_hash(approval["approval_sha256"]) and approval["approval_ref"] != W4_ROUTE_B_DECISION
-            and approval["approval_sha256"] != W4_ROUTE_B["d1_sha256"]
+    archive = PurePosixPath(W4_ROUTE_B_CONTRACT).parent
+    require(_hash(approval["approval_sha256"]) and archive not in PurePosixPath(approval["approval_ref"]).parents
+            and approval["approval_sha256"] not in {W4_ROUTE_B["d1_sha256"], W4_ROUTE_B["contract_sha256"]}
             and all(approval[key] == value for key, value in W4_ROUTE_B.items()),
             "W4 dependency approval must bind the exact D1 and contract evidence")
     decision = new_decisions.get(projection["decision_id"])
@@ -419,7 +420,9 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
     require(isinstance(transitions, list), "Invalid transition records")
     validate_dependency_contract(base_tasks, tasks, base_authority, authority, authorization, projection, new_decisions)
     if "w4_dependency" in authorization:
-        require(_same_json(state["next_tasks"], base["next_tasks"]), "W4 dependency registration cannot dispatch tasks")
+        changed_fields = {key for key in state.keys() | base.keys() if not _same_json(state.get(key), base.get(key))}
+        require(len(new_decisions) == 1 and changed_fields <= {"state_revision", "updated_at", "tasks", "decisions"},
+                "W4 dependency registration cannot mix another disposition or dispatch tasks")
     current = {k: task["status"] for k, task in base_tasks.items()}
     used_w4_readiness = False
     for transition in transitions:

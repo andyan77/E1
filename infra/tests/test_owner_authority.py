@@ -178,6 +178,9 @@ class OwnerAuthorityTests(unittest.TestCase):
         self.assertTrue(self.check(state, base_raw, base_projection_raw=base_projection, w4_dependency=approval)["changed"])
         for changed in (None, {**approval, "contract_sha256": proof("wrong contract")},
                         {**approval, "d1_sha256": proof("wrong D1")},
+                        {**approval, "approval_ref": W4_ROUTE_B["d1_ref"]},
+                        {**approval, "approval_ref": W4_ROUTE_B["contract_ref"]},
+                        {**approval, "approval_sha256": W4_ROUTE_B["contract_sha256"]},
                         {**approval, "approval_sha256": W4_ROUTE_B["d1_sha256"]}):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 self.check(state, base_raw, base_projection_raw=base_projection, w4_dependency=changed)
@@ -188,6 +191,9 @@ class OwnerAuthorityTests(unittest.TestCase):
             if task_id == "W3":
                 candidate["next_tasks"].remove("W3")
             with self.subTest(task=task_id), self.assertRaisesRegex(ValueError, "dependency (registration|contract changed)"):
+                self.check(candidate, base_raw, base_projection_raw=base_projection, w4_dependency=approval)
+        for candidate in ({**state, "current_phase": "unrelated formal change"}, {**state, "next_tasks": []}):
+            with self.subTest(candidate=candidate["next_tasks"]), self.assertRaisesRegex(ValueError, "cannot mix another disposition"):
                 self.check(candidate, base_raw, base_projection_raw=base_projection, w4_dependency=approval)
 
     def test_route_b_readiness_requires_separate_decision_and_bound_evidence(self):

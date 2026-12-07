@@ -1,5 +1,6 @@
 """Exercise exact Git-object assembly, trust boundaries and deletion behavior."""
 from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import os
@@ -11,6 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from infra.state_validation import OWNER, W4_ROUTE_B
 from infra.trusted_workspace import assemble, load_registry, relative_path
 
 
@@ -88,6 +90,64 @@ class TrustedWorkspaceTests(unittest.TestCase):
         self.assertEqual(inventory["modules/core/data/new.json"]["sha256"], sha256(b'{"source":"candidate"}').hexdigest())
         self.assertEqual((binding["candidate_sha"], binding["verifier_sha"]), (candidate, self.base))
         self.assertEqual(binding["verifier_source"], "LOCAL_REVIEW")
+
+    def test_route_b_assembly_binds_owner_approval_and_original_public_bytes(self):
+        state = json.loads((FIXTURE_ROOT / "state.json").read_bytes())
+        projection = json.loads((FIXTURE_ROOT / "projection.json").read_bytes())
+        state["commander_session"] = OWNER
+        base_raw = encode(state)
+        base_hash = sha256(base_raw).hexdigest()
+        projection.update(authority=OWNER, formal_publisher="GITHUB_MAIN", formal_cutover_authorized=True,
+                          projected_state_sha256=base_hash, source_state_sha256=base_hash)
+        self.write("03_STATE.json", base_raw)
+        self.write("infra/state_projection.json", encode(projection))
+        for key in ("contract_ref", "d1_ref"):
+            path = W4_ROUTE_B[key]
+            self.write(path, (Path(__file__).resolve().parents[2] / path).read_bytes())
+        self.base = self.commit("Synthetic admitted owner baseline with frozen public records")
+
+        state["state_revision"] += 1
+        decision = f'D{len(state["decisions"]) + 1:03d}'
+        approval_path = "private/W4/approval.json"
+        approval_hash = sha256(b"synthetic additional approval").hexdigest()
+        state["decisions"].append({"decision_id": decision, "authority": "USER_OWNER", "affected_tasks": ["W4"],
+                                   "decision": "Synthetic separate approval of v0.2", "source": approval_path})
+        w4 = next(task for task in state["tasks"] if task["task_id"] == "W4")
+        w4["depends_on"] = ["C2"]
+        w4["metadata"] = {"route_b": {**W4_ROUTE_B, "approval_decision": decision, "approval_sha256": approval_hash}}
+        candidate_state = encode(state)
+        state_hash = sha256(candidate_state).hexdigest()
+        projection.update(decision_id=decision, state_revision=state["state_revision"], source_master_sha256=base_hash,
+                          source_state_sha256=state_hash, projected_state_sha256=state_hash)
+        candidate_projection = encode(projection)
+        self.write("03_STATE.json", candidate_state)
+        self.write("infra/state_projection.json", candidate_projection)
+        this_minute = datetime.now(timezone.utc)
+        authorization = {
+            "schema": "E1_STATE_AUTHORIZATION_V2", "status": "STATE_PROJECTION_AUTHORIZED", "authority": OWNER,
+            "base_revision": state["state_revision"] - 1, "base_state_sha256": base_hash,
+            "state_revision": state["state_revision"], "projected_state_sha256": state_hash,
+            "projection_sha256": sha256(candidate_projection).hexdigest(), "decision_id": decision, "transitions": [],
+            "cutover": False, "user_instruction": "Synthetic test only: approve this exact separate registration",
+            "issued_at": (this_minute - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "expires_at": (this_minute + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "w4_dependency": {**W4_ROUTE_B, "approval_ref": approval_path, "approval_sha256": approval_hash},
+        }
+
+        def candidate_authorization(candidate):
+            raw = encode({**authorization, "candidate_sha": candidate})
+            return {"authorization_raw": raw, "authorization_sha256": sha256(raw).hexdigest()}
+
+        good = self.commit("Synthetic exact W4 dependency registration")
+        report = self.build(good, **candidate_authorization(good))
+        self.assertTrue(report["state_verification"]["changed"])
+        accepted = json.loads((self.home / "assembled/03_STATE.json").read_bytes())
+        queued = next(task for task in accepted["tasks"] if task["task_id"] == "W4")
+        self.assertEqual((queued["status"], queued["depends_on"]), ("QUEUED", ["C2"]))
+        self.write(W4_ROUTE_B["contract_ref"], b"Not the original route B contract")
+        bad = self.commit("Tampered route B contract under fresh synthetic authorization")
+        with self.assertRaisesRegex(ValueError, "evidence differs from the trusted version"):
+            assemble(self.repo, bad, self.base, self.home / "rejected", **candidate_authorization(bad))
 
     def test_removed_resource_is_not_restored_from_trusted_baseline(self):
         (self.repo / "modules/core/value.txt").unlink()
