@@ -215,9 +215,9 @@
       "bytes": 1216
     },
     {
-      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-INPUTS.json",
-      "sha256": "5d7276ebcb97e867fd66f880524d0f65464a65c50837b5b42eddac924fb8f63d",
-      "bytes": 253
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-INPUTS.md",
+      "sha256": "1768ce3e5ec8f53fb15c457dd5f1837e0c8de997560421dd6f66aeb42ea5ce86",
+      "bytes": 291
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-READBACK.md",
@@ -281,8 +281,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "1b2a5735b09aa62078ba3beab2fb6babca6e8723adb5c4004b6177ac42a2a3d0",
-      "bytes": 10392
+      "sha256": "bcbe2daa4bb59240ba02eae86b30e1badc61dbc486fc9c5b0ba5627c6b0e43e5",
+      "bytes": 10390
     },
     {
       "path": "infra/assets.json",
@@ -326,8 +326,8 @@
     },
     {
       "path": "infra/pipeline.py",
-      "sha256": "92f63e8c4b8b0d8d5bd0945f52978fbf8ad7f940fdcaecf846efb9931092dc93",
-      "bytes": 24596
+      "sha256": "2606107ab1dac245808fa441db604f9ea035d1d92872712a48d3fc1bc50b1d92",
+      "bytes": 24603
     },
     {
       "path": "infra/project_snapshot.py",
@@ -391,8 +391,8 @@
     },
     {
       "path": "infra/tests/test_project_context.py",
-      "sha256": "412e89bdaf2ea67e1db522f4e61e3ca8d95dfd8795dcf70eb421effed8e8f940",
-      "bytes": 7125
+      "sha256": "ee5acc0daaf7983fe2c1b6fd62cef0972d33dcd57c4df8804ba4c517761b6485",
+      "bytes": 7181
     },
     {
       "path": "infra/tests/test_release_gate.py",

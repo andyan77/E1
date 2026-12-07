@@ -220,7 +220,7 @@ def verify_candidate_run(root, receipt_path, evidence):
     receipt = read(root / receipt_path)
     run = recorded_json(root / candidate / "RUN-READBACK.md")
     proof = recorded_json(root / candidate / "OBSERVED-RUN.md")
-    inputs = read(root / candidate / "RUN-INPUTS.json")
+    inputs = recorded_json(root / candidate / "RUN-INPUTS.md")
     planned_sources = [inputs["core"], inputs["task"], *inputs["resources"]]
     planned = [(name, False) for name in planned_sources]
     planned.extend((row["file"], row["image_response"]) for row in inputs["works"])

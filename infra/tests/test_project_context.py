@@ -98,11 +98,11 @@ class ProjectContextTests(unittest.TestCase):
             f"[E1-JF-DEV-0.1]({previous}/receipt.json)",
             f"[NEXT]({replacement}/receipt.json)",
         ))
-        plan_path = bundle / "RUN-INPUTS.json"
-        plan = pipeline.read(plan_path)
+        plan_path = bundle / "RUN-INPUTS.md"
+        plan = pipeline.recorded_json(plan_path)
         plan["resources"] = []
         plan["works"] = [{"file": "new.png", "image_response": True}]
-        plan_path.write_text(json.dumps(plan))
+        plan_path.write_text(chr(96)*3 + "json\n" + json.dumps(plan) + "\n" + chr(96)*3 + "\n")
 
         def new_reads(rows):
             keep = {"KERNEL.md", "TASK.md", "L04.jpg"}

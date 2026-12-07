@@ -1,3 +1,6 @@
+# F04 实跑冻结输入
+
+```json
 {
   "core": "KERNEL.md",
   "task": "TASK.md",
@@ -8,3 +11,4 @@
     {"file": "L11.jpg", "image_response": true}
   ]
 }
+```
