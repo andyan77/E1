@@ -1,0 +1,28 @@
+{
+  "status": "FAIL",
+  "observed_peer_model": "claude-haiku-4-5-20251001",
+  "candidate_sha256": "0e430b4cf5fcd6394f0d55e8560f3ac338b01ba5660a8d354c92f83ea7fc2e71",
+  "report_sha256": "2b2e14450d530797f35e027f99c641ca932523b9c7d504199e3dcb23fc3f820c",
+  "conclusion_scope": {
+    "level": "local",
+    "stage": null,
+    "stage_status": "NOT_VERIFIED"
+  },
+  "coverage": {
+    "read_files": [
+      "REVIEW_BASIS.md",
+      "W4_DEPENDENCY_CONTRACT.md"
+    ],
+    "unread_shared_files": [],
+    "all_selected_files_read": true
+  },
+  "summary": "Contract has blocking defects",
+  "findings": [
+    {
+      "file": "candidate/W4_DEPENDENCY_CONTRACT.md",
+      "blocking": true,
+      "message": "W3 dependency gate contradiction",
+      "evidence": "W3 FAIL cannot pass current validator gate"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "project_id": "E1_RC3",
+  "decision_id": "D1",
+  "authority": "USER_OWNER",
+  "source": "本聊天中的用户回复",
+  "user_instruction": "批准 D1 选择 B，授权起草并交审 W4 新依赖契约",
+  "adopted_route": "B",
+  "professional_opinion_receipt_sha256": "fed08486ee181d0aa0a65a213e982169c623e4d1954b98c98d964551d0e60c9a",
+  "approved_scope": [
+    "W4 新依赖契约草拟",
+    "前置独立交审"
+  ],
+  "w3_historical_and_supplement_evaluations": "FAIL",
+  "w4_contract_owner_approval": "PENDING",
+  "w4_formal_status": "QUEUED",
+  "formal_state_modified": false
+}

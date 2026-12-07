@@ -1,0 +1,81 @@
+{
+  "historical": {
+    "inputs": 184,
+    "process_exit": 0,
+    "adjudication": "FAIL",
+    "key_fact_omissions": {
+      "05": 10,
+      "06": 8
+    }
+  },
+  "supplement": {
+    "new_inputs": 32,
+    "inherited_inputs": 152,
+    "process_exit": 0,
+    "adjudication": "FAIL",
+    "key_fact_omissions": {
+      "05": 1,
+      "06": 2
+    },
+    "negative_controls_rejected": 7,
+    "frozen_blind_packages_verified": 10,
+    "rejected_earlier_rebuild": "Blind package digest",
+    "archive_audit": {
+      "manifest_entries": 691,
+      "raw_sealed_member_checks": 86,
+      "candidate_member_checks": 371,
+      "professional_evidence_refs": 541,
+      "candidate_pages": 119
+    }
+  },
+  "replay_outputs": [
+    {
+      "filename": "historical-raw.json",
+      "sha256": "41df3555824fa2a7c4f2341cd1c704fb15d7e8b0450d498cb2c99ff2cc4b3af3",
+      "matches_W3_4B_bytes": true
+    },
+    {
+      "filename": "HISTORICAL_D030.json",
+      "sha256": "b7b0e9e7b82b99df9fc8e4822fb236c832c281a58d60d793ada4eabc681c8f70",
+      "matches_W3_4B_bytes": true
+    },
+    {
+      "filename": "candidate-final.json",
+      "sha256": "37cbd2a184bd3f13a5c1a419e5d51a400de514d8c6fefe55c965b152c4da1671",
+      "matches_W3_4B_bytes": true
+    },
+    {
+      "filename": "consumption-map.json",
+      "sha256": "a8b91bb60f47b47f163d2d8f4a0c99bc9b8176f86a3181acc1816d00687cdc87",
+      "matches_W3_4B_bytes": true
+    },
+    {
+      "filename": "submitted-sensitivity.json",
+      "sha256": "a131ff2f7ad3b402caa6626a9c1a8309c3767eaaf3bb121c9f714ceba9b46351",
+      "matches_W3_4B_bytes": true
+    }
+  ],
+  "arch4": {
+    "python": "3.12.12",
+    "pillow": "13.0.0",
+    "openssl": "3.0.2",
+    "runner": "unshare -Urn",
+    "checks_as_expected": 56,
+    "process_exit": 0,
+    "controls_sha256": "4caf6f0961affeaf9aa054e09a2943cbf31e2cc5a7a0a089464f2dabc170be77",
+    "professional_trial_admission": "NOT_ESTABLISHED",
+    "professional_effectiveness": "NOT_RUN",
+    "static_independent_review": {
+      "scope": "six text files; static only",
+      "model": "claude-haiku-4-5-20251001",
+      "status": "NOT_VERIFIED",
+      "report_canonical_payload_sha256": "a6f9da4137a7d65719a0ccebc63895fcae57c15d9ce547ec5e590dd53d261537",
+      "review_packet_sha256": "f185a55799536672de1499addb5b88e23ed8c4f861d7cf0afd4b72846c0da6d9"
+    },
+    "missing_evidence": [
+      "真实信任域签名发放",
+      "真实上游链路实收",
+      "实际端到端预算"
+    ]
+  }
+}
