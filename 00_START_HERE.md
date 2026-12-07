@@ -17,17 +17,21 @@
 
 - 当前已实跑开发候选：[E1-JF-DEV-0.1](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/receipt.json)
 - E1 审查试用：[专业补充入口](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md)
+- [E1 v2.0 协作绑定与恢复](infra/OPERATIONS.md#e1-v20-项目绑定)
 - [Issue #12 开工实跑、交审与 G1 开发证据](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/ISSUE12-START.md)。
 
 ## 当前执行动作
 
 - 当前行动绑定：W3 / REVISION
 
-- [W3 已复算交付](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)进入原范围的独立接收核验，正式 W3 仍为 REVISION。已完成的历史复算和 32 条补证保留。D033 登记 W4 路线 B，直接前置为已验收的 C2，W4 仍为 QUEUED。[已批准的 W4 v0.3 索引](infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md)给出事实保障、真实试点与对照、实际评审可靠性与预算证据要求；READY 另经独立核验与确切所有者授权。
-- 状态原件的 next_action 及旧派发主体描述冻结时的 W3 工作。当前协作、接收和派发按 F07–F08 与所有者授权；旧 next_action 不重新派发补证或授权任何新试验。
+上面的行动绑定供程序读取正式状态投影。W3 的[历史复算及 32 条补证](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)按原范围核验，旧 `next_action` 及派发主体只解释冻结历史。D033 登记 W4 路线 B，直接前置为已验收的 C2，W4 为 QUEUED。[W4 v0.3](infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md)仍要求事实保障、真实试点与对照、评审可靠性和预算，READY 由独立核验及确切所有者授权办理。
+
+## 实际研发接续
+
+实际研发从 [Issue #12](https://github.com/andyan77/E1/issues/12) 的[全部未交义务](01_IMPLEMENTATION_PLAN.md#10-issue-12-独立交付与接续)及当前受控 `CONTINUATION.md` 选取依赖、资源和授权均满足的下一项。每次局部签收、报告或修复后直接实施下一项；局部 `NOT_VERIFIED` 或授权阻断只影响相应范围及实际依赖它的工作。全部获准目标完成，或核实剩余授权资源下已无可继续的有效工作，才结束整个任务。阶段报告随证据保存，并接续仍可进行的工作。
 
 ## 新会话接续
 
-执行与独立审查角色见 [AGENTS](AGENTS.md)。按任务先报告实际所见版本和状态，再进入适用工作。首判阶段只领取获准的独立子包及适用规格。提交使用[回执模板](templates/DELIVERY_RECEIPT.json)。实际采用、发布和正式状态迁移依项目所有者授权及相应受控门禁。
+执行与独立审查按 [AGENTS](AGENTS.md) 及[受控检查点恢复](infra/OPERATIONS.md#e1-v20-项目绑定)核实现场后直接进入适用工作。封存盲评的首判入口是获准独立子包。提交使用[回执模板](templates/DELIVERY_RECEIPT.json)。实际采用、发布和正式状态迁移依项目所有者授权及相应受控门禁。
 
 公开工程工作树运行 python3 -B infra/pipeline.py tree，按[工程操作](infra/OPERATIONS.md)执行语义、控制与回归。历史全量解包使用该包自带的原接续检查器、原清单与原发布记录。

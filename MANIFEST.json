@@ -31,8 +31,8 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "fc99438aa4f88c9605f0864f3fb4cec49ffe5c041cf1adf2415f6bd49f2c8b19",
-      "bytes": 3373
+      "sha256": "48ae5f0d5f2d6c41754a057d378ef581376e8164675ea185b14e05c8ccc3e904",
+      "bytes": 3852
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
@@ -51,8 +51,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "ac896e074c1c0015c1cd83686d44aa7b103fc2bc920f763bde974954298e7bdf",
-      "bytes": 1319
+      "sha256": "0c54ee4c1ceb94c7a69108669e0dbc20f6dcb4519a89ca9eb8a8f32163e5ac39",
+      "bytes": 1782
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -216,8 +216,8 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/REVIEW-ADAPTER.md",
-      "sha256": "35ef436e32917b7e248fc5ef3cc79e27a272195b878f84653a014183b1cd0cce",
-      "bytes": 3222
+      "sha256": "5327468ad9949b301030a37c67b5b4d3e6c9be26e6f1f8335305e69240d80205",
+      "bytes": 2418
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/RUN-INPUTS.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "dc124b95374af24a1668ab0a37942ffc7906c368cb0a3283eec5b6d9dbd06c08",
-      "bytes": 12112
+      "sha256": "107b254cf033d1af45b20e5528c797d3f26208dafe2caf0705357bf462c0f16a",
+      "bytes": 15211
     },
     {
       "path": "infra/assets.json",
