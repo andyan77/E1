@@ -1,7 +1,7 @@
 {
   "schema": "E1_ENGINEERING_MANIFEST_V1",
   "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
-  "state_revision": 24,
+  "state_revision": 25,
   "semantic_version": "0.2.0",
   "files": [
     {
@@ -31,8 +31,8 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "7dafc3b3d3380854c2254ad36c89e38ad78783d73c9ee66080391d546033f164",
-      "bytes": 9442
+      "sha256": "66e7dc7d4d235f6e4943d7df0a374d3fc827b97b61dc67c3c7f94c7ae75cb99c",
+      "bytes": 9775
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
@@ -46,13 +46,13 @@
     },
     {
       "path": "03_STATE.json",
-      "sha256": "be84b7095d39278fccd8bc404a89b72e8d2abda97c7fe9153a0d0840ddf45128",
-      "bytes": 31021
+      "sha256": "3e29fb97aa4a730601b02a2548ff1f84def7241dced286b471eae1769f8b5dda",
+      "bytes": 45488
     },
     {
       "path": "AGENTS.md",
-      "sha256": "2732589125fe9dcb2cb26e55db34db5107d37c1a88f431ca1585a7fab847558a",
-      "bytes": 4923
+      "sha256": "0f9dd15ac06f5f6c6f7b4684210778444acd4acd6e572e1a65fd2a6033738032",
+      "bytes": 5276
     },
     {
       "path": "baseline/SOURCE_RECORD.json",
@@ -226,8 +226,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "4cfde3fe640de4c721cae156160c93acb10716532872ab2c0426f1d9170190fa",
-      "bytes": 10335
+      "sha256": "f0a860e18b25b738026a0520e9eb6a0817e6b36b89d2accccfee1879f7d7956c",
+      "bytes": 10990
     },
     {
       "path": "infra/assets.json",
@@ -245,6 +245,31 @@
       "bytes": 3286
     },
     {
+      "path": "infra/contracts/P1A_MIGRATION_BASELINE.md",
+      "sha256": "b4a13093dafee78ddbc26c5857de200b581dc8f59474a890efa5453924813359",
+      "bytes": 4669
+    },
+    {
+      "path": "infra/contracts/P1B_REGISTRATION.md",
+      "sha256": "391342e031cec498624e2abbd1e69aac02af9ac0d8b978a976090decb94e1ad9",
+      "bytes": 6769
+    },
+    {
+      "path": "infra/contracts/P1D_CUTOVER_DECISION.md",
+      "sha256": "34e36c013c5f8ba9b3454007c2d0d613f6a8642aeafdfa248f6353c7f8ff9475",
+      "bytes": 9089
+    },
+    {
+      "path": "infra/contracts/p1b_asset_registry.json",
+      "sha256": "1aec32ee86167535d93851837e43272b3792aa01ba8f7104a7f3c9a82b5f0be0",
+      "bytes": 33125
+    },
+    {
+      "path": "infra/contracts/p1b_task_field_draft.json",
+      "sha256": "4c7facec8ca3df3e2ba6c8171d358b1c8a71e7435c36147c2983680a8fea9524",
+      "bytes": 16112
+    },
+    {
       "path": "infra/control_inventory.json",
       "sha256": "ef553d4363ade5f4aa010644a2d098e6ff86b31258da6fcedbab73bdb8efd47d",
       "bytes": 11217
@@ -258,6 +283,16 @@
       "path": "infra/historical_evidence.json",
       "sha256": "d677df2d9d4c7ec90995f36236b6e83348d2d1cb8ad0c4cace663f9b80c7215b",
       "bytes": 549
+    },
+    {
+      "path": "infra/migration/restore_task_fields.py",
+      "sha256": "bb5f72bca7007de43376202298e46ada51d7d12ce902ebcfccd5909d22248857",
+      "bytes": 7925
+    },
+    {
+      "path": "infra/migration/test_restore_task_fields.py",
+      "sha256": "800ebbb529d5aadbee465a47800c80c5e1bbafba0b7f06179c1b50068e7c07c4",
+      "bytes": 4861
     },
     {
       "path": "infra/migration_baseline.json",
@@ -301,8 +336,8 @@
     },
     {
       "path": "infra/state_projection.json",
-      "sha256": "aedc89999a333775b00bd25497343102febc765854b431374fadd56e99ce07ed",
-      "bytes": 484
+      "sha256": "dfa51a7db54bfd1261b37f579cd2576ec0c81025eb8931cb6d4c655bf70f5093",
+      "bytes": 479
     },
     {
       "path": "infra/state_validation.py",

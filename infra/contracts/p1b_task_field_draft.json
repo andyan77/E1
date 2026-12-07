@@ -1,0 +1,352 @@
+{
+  "schema": "E1_P1B_TASK_FIELD_DRAFT_V1",
+  "source_state_sha256": "545c221fcd06b9b6b0b30307e25305dcfd36085156ce362fe21070eb48a7be81",
+  "asset_prefix": "asset:E1-REV24-MAIN#",
+  "restored_fields": {
+    "W1": {
+      "accepted_batches": [
+        {
+          "submission_id": "W1_WEB_AUTHOR_02_BATCH01_001",
+          "receipt": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001/receipt.json",
+          "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001_ACCEPTANCE.json",
+          "family_ids": [
+            "W1-V5-F01",
+            "W1-V5-F02",
+            "W1-V5-F03",
+            "W1-V5-F04"
+          ],
+          "status": "ACCEPTED"
+        },
+        {
+          "submission_id": "W1_WEB_AUTHOR_02_BATCH02_001",
+          "receipt": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001/receipt.json",
+          "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ACCEPTANCE.json",
+          "family_ids": [
+            "W1-V5-F05",
+            "W1-V5-F06",
+            "W1-V5-F07",
+            "W1-V5-F08"
+          ],
+          "status": "ACCEPTED",
+          "archive_reference": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ARCHIVE_REFERENCE.json"
+        },
+        {
+          "submission_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "receipt": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/receipt.json",
+          "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+          "family_ids": [
+            "W1-V5-F09",
+            "W1-V5-F10",
+            "W1-V5-F11",
+            "W1-V5-F12"
+          ],
+          "status": "ACCEPTED",
+          "archive_reference": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ARCHIVE_REFERENCE.json"
+        }
+      ],
+      "progress": {
+        "accepted_families": 12,
+        "target_families": 12
+      },
+      "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+      "all12_coverage_index": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/synthesis/coverage_index.json"
+    },
+    "C1": {
+      "acceptance_record": "asset:E1-REV24-MAIN#deliveries/C1/C1_CODEX_ENGINEER_003/acceptance.json"
+    },
+    "W2": {
+      "submitted_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_001/receipt.json",
+      "intake_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_001/commander_intake.json",
+      "archive_reference": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_001/archive_reference.json",
+      "author_delivery_status": "PASS",
+      "independent_review": {
+        "window": "04",
+        "phase": "COMPLETE",
+        "status": "ACCEPTED",
+        "base_revision": 5,
+        "dispatch_state_revision": 6,
+        "package_version": "W2_REVIEW_A_1.0",
+        "A_url": "asset:E1-LOC-8525ef162527",
+        "A_sha256": "73238e9c49ea73bd354235f5294e634938dca2339c5a87ad80514d77521edfd2",
+        "B_status": "SUBMITTED_VERIFIED",
+        "A_status": "SEALED",
+        "A_seal_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_A_001/commander_phase_a_seal.json",
+        "A_answers_sha256": "e49928dd48152ba811212427eb1671da2d0b6e34dcda898ce3007800b3a2056d",
+        "A_raw_archive_sha256": "369e03cf4775bf71903d804f25d4c5eadfaf0238968cca22ae91c9847b2821bb",
+        "B_dispatch_state_revision": 7,
+        "B_url": "asset:E1-LOC-38bf126a324f",
+        "B_sha256": "e748671b299373da7144d082357450355f5fd42f639fdba7b0733b1da1f47e84",
+        "B_review_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_B_001/protocol_review_template.json",
+        "B_review_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_B_001/W2_B_receipt.json",
+        "B_review_recommendation": "REVISION",
+        "B_review_submission_sha256": "6881d5b0c6c523e7b89778f8583e976e28007248b449cb4fdd8d34b19ee12bed",
+        "B_review_decision": "D014",
+        "B_review_completed_at": "2026-12-03T09:44:23+00:00",
+        "targeted_review_status": "COMPLETED_ONE_LOCAL_REVISION_REQUIRED",
+        "targeted_review_dispatch_state_revision": 9,
+        "targeted_review_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/W2_R_review.json",
+        "targeted_review_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/W2_R_receipt.json",
+        "targeted_review_recommendation": "REVISION",
+        "targeted_review_decision": "D016",
+        "final_confirmation": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_confirmation.json",
+        "final_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_receipt.json",
+        "final_recommendation": "ACCEPTED",
+        "final_decision": "D017"
+      },
+      "revision_decision": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/commander_decision.json",
+      "revision_checklist": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/revision_checklist.json",
+      "revision_submission": {
+        "submission_id": "W2_WEB_AUTHOR_02_R_001",
+        "status": "SUBMITTED",
+        "receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_001/receipt.json",
+        "intake_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_001/commander_intake.json",
+        "archive_reference": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_001/archive_reference.json",
+        "candidate_extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+        "candidate_semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+        "targeted_review_status": "ACCEPTED_WITH_D017_LOCAL_AMENDMENT",
+        "decision_id": "D015",
+        "targeted_review_decision": "D016",
+        "local_amendment_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_002/DELIVERY_RECEIPT.json"
+      },
+      "acceptance_record": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_acceptance.json",
+      "frozen_spec_index": "deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json",
+      "closed_revision": {
+        "finding_id": "W2R-R7-F03-01",
+        "plan_id": "DX-F03",
+        "scope": "同一判定句4处源位置及派生镜像",
+        "checklist": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/revision_checklist.json",
+        "accepted_scope": {
+          "actions": [
+            {
+              "action_id": "R1",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R2",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R3",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R4",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R5",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R6",
+              "verdict": "ACCEPTED"
+            }
+          ],
+          "vectors": [
+            {
+              "vector_id": "C2-W2-V02",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V04",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V06",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V08",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V11",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V12",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V15",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V16",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V17",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V18",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V20",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V21",
+              "verdict": "ACCEPTED"
+            }
+          ],
+          "input_subcases_reviewed": 35,
+          "diagnostic_plan": "DX-F10"
+        },
+        "status": "CLOSED",
+        "decision_id": "D017"
+      }
+    },
+    "C2": {
+      "execution_handoff": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
+      "accepted_spec_index": "deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json",
+      "acceptance_record": "deliveries/C2/C2_CODEX_ENGINEER_001/acceptance.json",
+      "archive_reference": "deliveries/C2/C2_CODEX_ENGINEER_001/archive_reference.json"
+    },
+    "W3": {
+      "execution_handoff": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "execution_window": "W3-CODEX-01",
+      "execution_base_revision": 24,
+      "execution_basis_decision": "D031",
+      "material_authoring": {
+        "status": "ACCEPTED",
+        "window": "04",
+        "base_revision": 12,
+        "basis_decision": "D018",
+        "decision": "D020",
+        "submission_id": "W3_MATERIAL_AUTHOR_04_001",
+        "receipt": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/receipt.json",
+        "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/commander_acceptance.json",
+        "archive_reference": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/archive_reference.json",
+        "reference_seal": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/author_REFERENCE_SEAL.json",
+        "reference_seal_sha256": "81e58c352a7c27706b39456d19bd216905068313e975b23188ed8a6ad3473691",
+        "reference_source_type": "MODEL",
+        "material_version": "1.0.0",
+        "counts": {
+          "families": 24,
+          "clear": 20,
+          "boundary": 4,
+          "prototype_materials": 92,
+          "pages": 128,
+          "review_case_inputs": 92
+        }
+      },
+      "blind_review_status": "HISTORICAL_FINDINGS_FROZEN_PENDING_RECOMPUTATION_AND_TARGETED_REVISION",
+      "anonymization": {
+        "status": "ACCEPTED",
+        "submission_id": "W3_CODEX_ENGINEER_03_001",
+        "decision": "D021",
+        "base_revision": 14,
+        "basis_decision": "D020",
+        "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W3/W3_CODEX_ENGINEER_03_001/commander_acceptance.json",
+        "archive_reference": "asset:E1-REV24-MAIN#deliveries/W3/W3_CODEX_ENGINEER_03_001/archive_reference.json",
+        "verified_packages": 10
+      },
+      "review_dispatch": {
+        "withheld": "BLIND_OR_PRIVATE_STRUCTURED_DATA",
+        "asset_ref": "asset:E1-REV24-MAIN#03_STATE.json",
+        "json_pointer": "/tasks/5/review_dispatch",
+        "sha256": "bff7bae42456d8f6c6cbd3f5d76165d6eaa563e7a26944790f89df78a7f44199"
+      },
+      "unblinding_checkpoint": "asset:E1-REV24-MAIN#deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_unblinding_checkpoint_D030.json",
+      "revision_decision": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "professional_review": {
+        "status": "ACCEPTED_AND_FROZEN",
+        "submission_id": "W3-PRO-01",
+        "record": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+        "findings_sha256": "361f20d993e33ae51d5f73d0615e8bc02a1b07753466f7abc3bcb4038ebdcf4f"
+      },
+      "engineering_stage1": {
+        "status": "ACCEPTED",
+        "submission_id": "W3-CODEX-01_STAGE1_001",
+        "record": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json"
+      },
+      "targeted_revision": {
+        "status": "SCOPE_APPROVED_PENDING_CANDIDATE_FREEZE",
+        "new_inputs": 32,
+        "per_sequence": {
+          "05": 19,
+          "06": 13
+        },
+        "unchanged_inputs": 152,
+        "record": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+        "historical_recalculation": "NOT_RUN",
+        "blind_dispatch": "NOT_DISPATCHED"
+      }
+    },
+    "W4": {
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
+    },
+    "M1": {
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
+    },
+    "R1": {
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
+    }
+  },
+  "restored_evidence_fields": {
+    "1": {
+      "next_task": "C2"
+    },
+    "5": {
+      "domain_effectiveness": {
+        "V1": "NOT_VERIFIED",
+        "V2": "NOT_VERIFIED",
+        "V5": "NOT_VERIFIED"
+      }
+    }
+  },
+  "archive_only_paths": [
+    "deliveries/C1/C1_CODEX_ENGINEER_003/acceptance.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001/receipt.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001_ACCEPTANCE.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001/receipt.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ACCEPTANCE.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ARCHIVE_REFERENCE.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/receipt.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/synthesis/coverage_index.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+    "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ARCHIVE_REFERENCE.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_001/archive_reference.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_001/commander_intake.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_001/receipt.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_R_001/archive_reference.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_R_001/commander_intake.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_R_001/receipt.json",
+    "deliveries/W2/W2_WEB_AUTHOR_02_R_002/DELIVERY_RECEIPT.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_A_001/commander_phase_a_seal.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_B_001/W2_B_receipt.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_B_001/protocol_review_template.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_confirmation.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_receipt.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_R_001/W2_R_receipt.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_R_001/W2_R_review.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_R_001/commander_decision.json",
+    "deliveries/W2/W2_WEB_REVIEWER_04_R_001/revision_checklist.json",
+    "deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/archive_reference.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/commander_acceptance.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/initial_dispatch.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/initial_review_seal_D023.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_dispatch_D023.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_retry_seal_D025.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round2_review_seal_D024.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round3_dispatch_D025.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round3_review_seal_D026.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round4_dispatch_D026.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round4_review_seal_D027.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_dispatch_D027.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_raw_intake.json",
+    "deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_unblinding_checkpoint_D030.json",
+    "deliveries/W3/W3_MATERIAL_AUTHOR_04_001/archive_reference.json",
+    "deliveries/W3/W3_MATERIAL_AUTHOR_04_001/author_REFERENCE_SEAL.json",
+    "deliveries/W3/W3_MATERIAL_AUTHOR_04_001/commander_acceptance.json",
+    "deliveries/W3/W3_MATERIAL_AUTHOR_04_001/receipt.json"
+  ],
+  "field_count": 36,
+  "withheld": [
+    "W3.review_dispatch"
+  ]
+}

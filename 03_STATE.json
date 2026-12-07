@@ -1,14 +1,14 @@
 {
   "project_id": "E1_RC3",
   "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
-  "state_revision": 24,
+  "state_revision": 25,
   "semantic_version": "0.2.0",
   "professional_rubric_version": "E1_RC2",
   "extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
-  "repository_url": "[access-controlled archive locator]",
-  "command_document_url": "[access-controlled archive locator]",
-  "collaboration_folder_url": "[access-controlled archive locator]",
-  "commander_session": "CTRL-E1-003：用户正式指定接任CTRL-E1-002的指挥会话",
+  "repository_url": "asset:E1-LOC-38c50701bba8",
+  "command_document_url": "asset:E1-LOC-b609699e88f2",
+  "collaboration_folder_url": "asset:E1-LOC-b01ef7453502",
+  "commander_session": "E1_USER_OWNER：用户直接持有项目；指挥中枢协作协议由D032取消，GitHub受保护main为唯一正式来源",
   "current_phase": "W3_TARGETED_REVISION_AND_HISTORICAL_RECOMPUTATION",
   "baseline": {
     "path": "baseline/E1_RC2.7_完整交付.zip",
@@ -33,7 +33,53 @@
         "P0"
       ],
       "accepted_submission": "deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/receipt.json",
-      "next_action": "12/12开发题族已验收；W2使用全量覆盖索引、专业精读与C1接口建议。"
+      "next_action": "12/12开发题族已验收；W2使用全量覆盖索引、专业精读与C1接口建议。",
+      "accepted_batches": [
+        {
+          "submission_id": "W1_WEB_AUTHOR_02_BATCH01_001",
+          "receipt": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001/receipt.json",
+          "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH01_001_ACCEPTANCE.json",
+          "family_ids": [
+            "W1-V5-F01",
+            "W1-V5-F02",
+            "W1-V5-F03",
+            "W1-V5-F04"
+          ],
+          "status": "ACCEPTED"
+        },
+        {
+          "submission_id": "W1_WEB_AUTHOR_02_BATCH02_001",
+          "receipt": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001/receipt.json",
+          "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ACCEPTANCE.json",
+          "family_ids": [
+            "W1-V5-F05",
+            "W1-V5-F06",
+            "W1-V5-F07",
+            "W1-V5-F08"
+          ],
+          "status": "ACCEPTED",
+          "archive_reference": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH02_001_ARCHIVE_REFERENCE.json"
+        },
+        {
+          "submission_id": "W1_WEB_AUTHOR_02_BATCH03_001",
+          "receipt": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/receipt.json",
+          "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+          "family_ids": [
+            "W1-V5-F09",
+            "W1-V5-F10",
+            "W1-V5-F11",
+            "W1-V5-F12"
+          ],
+          "status": "ACCEPTED",
+          "archive_reference": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ARCHIVE_REFERENCE.json"
+        }
+      ],
+      "progress": {
+        "accepted_families": 12,
+        "target_families": 12
+      },
+      "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001_ACCEPTANCE.json",
+      "all12_coverage_index": "asset:E1-REV24-MAIN#deliveries/W1/W1_WEB_AUTHOR_02_BATCH03_001/synthesis/coverage_index.json"
     },
     {
       "task_id": "C1",
@@ -43,7 +89,8 @@
         "P0"
       ],
       "accepted_submission": "deliveries/C1/C1_CODEX_ENGINEER_003/receipt.json",
-      "next_action": "C1已验收；C2以D017冻结规格及C1基线执行。"
+      "next_action": "C1已验收；C2以D017冻结规格及C1基线执行。",
+      "acceptance_record": "asset:E1-REV24-MAIN#deliveries/C1/C1_CODEX_ENGINEER_003/acceptance.json"
     },
     {
       "task_id": "W2",
@@ -53,7 +100,150 @@
         "W1"
       ],
       "accepted_submission": "deliveries/W2/W2_WEB_AUTHOR_02_R_002/DELIVERY_RECEIPT.json",
-      "next_action": "W2专业协议已正式冻结；C2执行D017。"
+      "next_action": "W2专业协议已正式冻结；C2执行D017。",
+      "submitted_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_001/receipt.json",
+      "intake_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_001/commander_intake.json",
+      "archive_reference": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_001/archive_reference.json",
+      "author_delivery_status": "PASS",
+      "independent_review": {
+        "window": "04",
+        "phase": "COMPLETE",
+        "status": "ACCEPTED",
+        "base_revision": 5,
+        "dispatch_state_revision": 6,
+        "package_version": "W2_REVIEW_A_1.0",
+        "A_url": "asset:E1-LOC-8525ef162527",
+        "A_sha256": "73238e9c49ea73bd354235f5294e634938dca2339c5a87ad80514d77521edfd2",
+        "B_status": "SUBMITTED_VERIFIED",
+        "A_status": "SEALED",
+        "A_seal_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_A_001/commander_phase_a_seal.json",
+        "A_answers_sha256": "e49928dd48152ba811212427eb1671da2d0b6e34dcda898ce3007800b3a2056d",
+        "A_raw_archive_sha256": "369e03cf4775bf71903d804f25d4c5eadfaf0238968cca22ae91c9847b2821bb",
+        "B_dispatch_state_revision": 7,
+        "B_url": "asset:E1-LOC-38bf126a324f",
+        "B_sha256": "e748671b299373da7144d082357450355f5fd42f639fdba7b0733b1da1f47e84",
+        "B_review_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_B_001/protocol_review_template.json",
+        "B_review_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_B_001/W2_B_receipt.json",
+        "B_review_recommendation": "REVISION",
+        "B_review_submission_sha256": "6881d5b0c6c523e7b89778f8583e976e28007248b449cb4fdd8d34b19ee12bed",
+        "B_review_decision": "D014",
+        "B_review_completed_at": "2026-12-03T09:44:23+00:00",
+        "targeted_review_status": "COMPLETED_ONE_LOCAL_REVISION_REQUIRED",
+        "targeted_review_dispatch_state_revision": 9,
+        "targeted_review_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/W2_R_review.json",
+        "targeted_review_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/W2_R_receipt.json",
+        "targeted_review_recommendation": "REVISION",
+        "targeted_review_decision": "D016",
+        "final_confirmation": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_confirmation.json",
+        "final_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_FINAL_001/W2_FINAL_receipt.json",
+        "final_recommendation": "ACCEPTED",
+        "final_decision": "D017"
+      },
+      "revision_decision": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/commander_decision.json",
+      "revision_checklist": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/revision_checklist.json",
+      "revision_submission": {
+        "submission_id": "W2_WEB_AUTHOR_02_R_001",
+        "status": "SUBMITTED",
+        "receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_001/receipt.json",
+        "intake_record": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_001/commander_intake.json",
+        "archive_reference": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_001/archive_reference.json",
+        "candidate_extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
+        "candidate_semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
+        "targeted_review_status": "ACCEPTED_WITH_D017_LOCAL_AMENDMENT",
+        "decision_id": "D015",
+        "targeted_review_decision": "D016",
+        "local_amendment_receipt": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_AUTHOR_02_R_002/DELIVERY_RECEIPT.json"
+      },
+      "acceptance_record": "deliveries/W2/W2_FINAL_ACCEPTANCE/commander_acceptance.json",
+      "frozen_spec_index": "deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json",
+      "closed_revision": {
+        "finding_id": "W2R-R7-F03-01",
+        "plan_id": "DX-F03",
+        "scope": "同一判定句4处源位置及派生镜像",
+        "checklist": "asset:E1-REV24-MAIN#deliveries/W2/W2_WEB_REVIEWER_04_R_001/revision_checklist.json",
+        "accepted_scope": {
+          "actions": [
+            {
+              "action_id": "R1",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R2",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R3",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R4",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R5",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "action_id": "R6",
+              "verdict": "ACCEPTED"
+            }
+          ],
+          "vectors": [
+            {
+              "vector_id": "C2-W2-V02",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V04",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V06",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V08",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V11",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V12",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V15",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V16",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V17",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V18",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V20",
+              "verdict": "ACCEPTED"
+            },
+            {
+              "vector_id": "C2-W2-V21",
+              "verdict": "ACCEPTED"
+            }
+          ],
+          "input_subcases_reviewed": 35,
+          "diagnostic_plan": "DX-F10"
+        },
+        "status": "CLOSED",
+        "decision_id": "D017"
+      }
     },
     {
       "task_id": "C2",
@@ -64,7 +254,11 @@
         "W2"
       ],
       "accepted_submission": "deliveries/C2/C2_CODEX_ENGINEER_001/receipt.json",
-      "next_action": "D018工程验收通过；W3按C2实现组织封存盲评。原生Windows上游移植待办保留，完整继承验收采用WSL。"
+      "next_action": "D018工程验收通过；W3按C2实现组织封存盲评。原生Windows上游移植待办保留，完整继承验收采用WSL。",
+      "execution_handoff": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
+      "accepted_spec_index": "deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json",
+      "acceptance_record": "deliveries/C2/C2_CODEX_ENGINEER_001/acceptance.json",
+      "archive_reference": "deliveries/C2/C2_CODEX_ENGINEER_001/archive_reference.json"
     },
     {
       "task_id": "W3",
@@ -74,7 +268,76 @@
         "C2"
       ],
       "accepted_submission": null,
-      "next_action": "D031原184条专业裁决冻结、Codex阶段一ACCEPTED；W3定向修订。Codex按原门槛完成历史终算，并准备32条固定补证候选（05/06为19/13）；修订实际材料、参照和匿名包经中枢冻结后才派发。保留旧失败，不启动W4。"
+      "next_action": "D031原184条专业裁决冻结、Codex阶段一ACCEPTED；W3定向修订。Codex按原门槛完成历史终算，并准备32条固定补证候选（05/06为19/13）；修订实际材料、参照和匿名包经中枢冻结后才派发。保留旧失败，不启动W4。",
+      "execution_handoff": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "execution_window": "W3-CODEX-01",
+      "execution_base_revision": 24,
+      "execution_basis_decision": "D031",
+      "material_authoring": {
+        "status": "ACCEPTED",
+        "window": "04",
+        "base_revision": 12,
+        "basis_decision": "D018",
+        "decision": "D020",
+        "submission_id": "W3_MATERIAL_AUTHOR_04_001",
+        "receipt": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/receipt.json",
+        "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/commander_acceptance.json",
+        "archive_reference": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/archive_reference.json",
+        "reference_seal": "asset:E1-REV24-MAIN#deliveries/W3/W3_MATERIAL_AUTHOR_04_001/author_REFERENCE_SEAL.json",
+        "reference_seal_sha256": "81e58c352a7c27706b39456d19bd216905068313e975b23188ed8a6ad3473691",
+        "reference_source_type": "MODEL",
+        "material_version": "1.0.0",
+        "counts": {
+          "families": 24,
+          "clear": 20,
+          "boundary": 4,
+          "prototype_materials": 92,
+          "pages": 128,
+          "review_case_inputs": 92
+        }
+      },
+      "blind_review_status": "HISTORICAL_FINDINGS_FROZEN_PENDING_RECOMPUTATION_AND_TARGETED_REVISION",
+      "anonymization": {
+        "status": "ACCEPTED",
+        "submission_id": "W3_CODEX_ENGINEER_03_001",
+        "decision": "D021",
+        "base_revision": 14,
+        "basis_decision": "D020",
+        "acceptance_record": "asset:E1-REV24-MAIN#deliveries/W3/W3_CODEX_ENGINEER_03_001/commander_acceptance.json",
+        "archive_reference": "asset:E1-REV24-MAIN#deliveries/W3/W3_CODEX_ENGINEER_03_001/archive_reference.json",
+        "verified_packages": 10
+      },
+      "review_dispatch": {
+        "withheld": "BLIND_OR_PRIVATE_STRUCTURED_DATA",
+        "asset_ref": "asset:E1-REV24-MAIN#03_STATE.json",
+        "json_pointer": "/tasks/5/review_dispatch",
+        "sha256": "bff7bae42456d8f6c6cbd3f5d76165d6eaa563e7a26944790f89df78a7f44199"
+      },
+      "unblinding_checkpoint": "asset:E1-REV24-MAIN#deliveries/W3/W3_CODEX_ENGINEER_03_001/round5_unblinding_checkpoint_D030.json",
+      "revision_decision": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+      "professional_review": {
+        "status": "ACCEPTED_AND_FROZEN",
+        "submission_id": "W3-PRO-01",
+        "record": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+        "findings_sha256": "361f20d993e33ae51d5f73d0615e8bc02a1b07753466f7abc3bcb4038ebdcf4f"
+      },
+      "engineering_stage1": {
+        "status": "ACCEPTED",
+        "submission_id": "W3-CODEX-01_STAGE1_001",
+        "record": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json"
+      },
+      "targeted_revision": {
+        "status": "SCOPE_APPROVED_PENDING_CANDIDATE_FREEZE",
+        "new_inputs": 32,
+        "per_sequence": {
+          "05": 19,
+          "06": 13
+        },
+        "unchanged_inputs": 152,
+        "record": "asset:E1-REV24-MAIN#deliveries/W3/CTRL-E1-003_D031/freeze_and_revision_record.json",
+        "historical_recalculation": "NOT_RUN",
+        "blind_dispatch": "NOT_DISPATCHED"
+      }
     },
     {
       "task_id": "W4",
@@ -84,7 +347,8 @@
         "W3"
       ],
       "accepted_submission": null,
-      "next_action": "对重复问题实施6组诊断干预，使用8个全新题族做迁移验证。"
+      "next_action": "对重复问题实施6组诊断干预，使用8个全新题族做迁移验证。",
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
     },
     {
       "task_id": "M1",
@@ -94,7 +358,8 @@
         "W4"
       ],
       "accepted_submission": null,
-      "next_action": "把已验证方法迁移至V2和V1，分别补齐专业材料、适用轴覆盖与封存难例。"
+      "next_action": "把已验证方法迁移至V2和V1，分别补齐专业材料、适用轴覆盖与封存难例。",
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
     },
     {
       "task_id": "R1",
@@ -104,7 +369,8 @@
         "M1"
       ],
       "accepted_submission": null,
-      "next_action": "组织实际图谱接入对照，整合工程与专业证据，执行干净解包验收并发布RC3。"
+      "next_action": "组织实际图谱接入对照，整合工程与专业证据，执行干净解包验收并发布RC3。",
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
     }
   ],
   "next_tasks": [
@@ -453,6 +719,19 @@
       "affected_tasks": [
         "W3"
       ]
+    },
+    {
+      "decision_id": "D032",
+      "authority": "USER_OWNER",
+      "decision": "用户取消指挥中枢协作协议，项目由用户直接持有，GitHub受保护main为唯一正式来源；Drive修订24冻结为历史资产并停写。恢复36个任务级历史字段，3个顶层定位改为资产引用；55项资产台账逐项登记正式状态（修订24基线1、修订24正式记录已处置3、未获正式处置51）；任务状态、依赖与验收不变，W3仍为REVISION。CTRL-E1-004处置及其D032登记候选不追认，W3去向待用户D1决定。",
+      "source": "infra/contracts/P1D_CUTOVER_DECISION.md",
+      "affected_tasks": [
+        "W3",
+        "W4",
+        "M1",
+        "R1"
+      ],
+      "reason": "用户指示（2026-12-05、2026-12-07）；被替代条款、回滚与残余风险见来源记录。"
     }
   ],
   "evidence_results": [
@@ -634,11 +913,18 @@
       "scope": "专业包1157文件恢复，1156清单成员、285组引用摘要、184条原答对应核验；冻结专业裁决不覆盖原答或参照。",
       "reviewer_type": "MODEL",
       "reference_source_type": "MODEL"
+    },
+    {
+      "object": "P1B_MIGRATION_REGISTRATION",
+      "result": "REGISTERED",
+      "source": "infra/contracts/P1B_REGISTRATION.md",
+      "scope": "55项资产按资产ID、SHA-256与处置阶段登记，正式状态FORMAL_BASELINE_REV24 1、IN_REV24_FORMAL_RECORD 3、NOT_IN_FORMAL_STATE 51；原提交状态与工作处置不升级；资产登记SHA-256 1aec32ee86167535d93851837e43272b3792aa01ba8f7104a7f3c9a82b5f0be0；任务字段恢复草稿SHA-256 4c7facec8ca3df3e2ba6c8171d358b1c8a71e7435c36147c2983680a8fea9524（36个任务级字段已恢复，2条证据附加字段保留在草稿与修订24原件）。",
+      "reviewer_type": "MODEL"
     }
   ],
   "pending_submissions": [],
-  "resume_rule": "读取最新03_STATE.json，先处理pending_submissions，再按next_tasks继续；评审角色读取派发的独立子包。",
-  "updated_at": "2026-12-04T09:33:41.082095+00:00",
+  "resume_rule": "读取GitHub main的03_STATE.json与infra/contracts/P1D_CUTOVER_DECISION.md（D032，冲突处优先于AGENTS.md中待P1e改写的中枢规则；历史路径按其第3节解析），再读AGENTS.md；先处理pending_submissions，再按next_tasks继续；正式状态推进与处置须用户授权。",
+  "updated_at": "2026-12-07T14:04:14.213718+00:00",
   "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
   "commander_handoffs": [
     {
@@ -656,6 +942,14 @@
       "base_revision": 21,
       "published_revision": 22,
       "record": "deliveries/COMMAND/CTRL-E1-003_HANDOFF_001/handoff_record.json"
+    },
+    {
+      "decision_id": "D032",
+      "previous_commander_session": "CTRL-E1-003：用户正式指定接任CTRL-E1-002的指挥会话",
+      "current_commander_session": "E1_USER_OWNER：用户直接持有项目；指挥中枢协作协议由D032取消，GitHub受保护main为唯一正式来源",
+      "base_revision": 24,
+      "published_revision": 25,
+      "record": "infra/contracts/P1D_CUTOVER_DECISION.md"
     }
   ],
   "execution_model": {
