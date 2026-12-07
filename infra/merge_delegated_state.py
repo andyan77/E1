@@ -43,6 +43,7 @@ def check_remote(api, pr, run_id, local_base):
     run = api(f"{API}/actions/runs/{run_id}")
     require(run["event"] == "workflow_dispatch" and run["head_branch"] == "main" and run["head_sha"] == base
             and run["path"] == ".github/workflows/trusted-regression.yml"
+            and run["display_title"] == f"E1 Trusted Regression {head}"
             and run["conclusion"] == "success", "Run is not a successful protected-main trusted workflow")
     return base, head, run["html_url"]
 
@@ -53,6 +54,10 @@ def consume(project, pr, run_id, grant, review, *, execute=False, api=github):
     local_base = git(project, "rev-parse", "HEAD").decode().strip()
     base, head, run_url = check_remote(api, pr, run_id, local_base)
     registered = api(ACTIVE_VARIABLE)["value"]
+    try:
+        git(project, "cat-file", "-e", head + "^{commit}")
+    except subprocess.CalledProcessError:
+        git(project, "fetch", "--no-tags", "origin", head)
     with TemporaryDirectory(prefix="e1-delegated-merge-") as folder:
         checked = assemble(project, head, base, Path(folder) / "snapshot",
                            delegation_grant_raw=grant, delegation_grant_sha256=registered,

@@ -406,8 +406,8 @@
     },
     {
       "path": "infra/control_inventory.json",
-      "sha256": "852a8418f19517e59b6b642beef605e25f96302140c4a285878f9bc4894232bc",
-      "bytes": 14668
+      "sha256": "fe9c87b80559a96bbf5f452a43b93f30a237637555d95e62b320964c7ce38529",
+      "bytes": 14786
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -421,8 +421,8 @@
     },
     {
       "path": "infra/merge_delegated_state.py",
-      "sha256": "ace009d500cab990c47fb9eb4db1795482e3f6e28fcf257f3cd8bb163669f97e",
-      "bytes": 6575
+      "sha256": "65291b8cc195e95ba44b09d0d04bcc7b12c5b1fa58ac545b6d2f7f2036ce5772",
+      "bytes": 6816
     },
     {
       "path": "infra/migration/restore_task_fields.py",
@@ -521,8 +521,8 @@
     },
     {
       "path": "infra/tests/test_delegated_merge.py",
-      "sha256": "29ec4242893402b2c54359b571e7279d87e01633842b95c615f9bd617de2b544",
-      "bytes": 8514
+      "sha256": "e3e804f19910abad04e15e5f6557f064720e22b315a6cdda067e62d6b6ee36d3",
+      "bytes": 8929
     },
     {
       "path": "infra/tests/test_owner_authority.py",

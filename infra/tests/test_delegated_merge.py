@@ -64,6 +64,7 @@ class DelegatedMergeTests(unittest.TestCase):
         self.status_proof = f"delegated {self.grant_sha}:{sha256(self.review).hexdigest()}"
         self.mutated = False
         self.run_url = "https://github.com/andyan77/E1/actions/runs/15"
+        self.run_title = f"E1 Trusted Regression {self.head}"
         self.merged_sha = "f" * 40
 
     def create_candidate(self, additional=None):
@@ -101,7 +102,8 @@ class DelegatedMergeTests(unittest.TestCase):
                     "head": {"sha": self.head}, "base": {"ref": "main", "repo": {"full_name": "andyan77/E1"}}}
         if route == f"{api}/actions/runs/15":
             return {"event": "workflow_dispatch", "conclusion": "success", "head_branch": "main",
-                    "head_sha": self.base, "path": ".github/workflows/trusted-regression.yml", "html_url": self.run_url}
+                    "head_sha": self.base, "path": ".github/workflows/trusted-regression.yml", "html_url": self.run_url,
+                    "display_title": self.run_title}
         if route == merge.ACTIVE_VARIABLE:
             return {"value": self.active}
         if route == f"{api}/commits/{self.head}/statuses":
@@ -136,6 +138,12 @@ class DelegatedMergeTests(unittest.TestCase):
         self.active = self.grant_sha
         self.status_proof = "delegated old"
         with self.assertRaisesRegex(ValueError, "same mandate and review"):
+            self.consume(execute=True)
+        self.assertFalse(self.mutated)
+
+    def test_a_successful_run_for_another_dispatch_target_is_not_reusable(self):
+        self.run_title = f"E1 Trusted Regression {self.base}"
+        with self.assertRaisesRegex(ValueError, "successful protected-main"):
             self.consume(execute=True)
         self.assertFalse(self.mutated)
 

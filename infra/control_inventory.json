@@ -173,6 +173,7 @@
       "tests": [
         "test_delegated_merge.DelegatedMergeTests.test_positive_uses_exact_candidate_and_reads_back_both_state_files",
         "test_delegated_merge.DelegatedMergeTests.test_withdrawn_mandate_or_old_workflow_proof_blocks_before_mutation",
+        "test_delegated_merge.DelegatedMergeTests.test_a_successful_run_for_another_dispatch_target_is_not_reusable",
         "test_delegated_merge.DelegatedMergeTests.test_dirty_verifier_checkout_cannot_consume_an_approval",
         "test_delegated_merge.DelegatedMergeTests.test_runtime_or_protected_anchor_change_cannot_be_in_same_pr"
       ]
