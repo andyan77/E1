@@ -1,5 +1,6 @@
 """Synthetic authorization fixtures exercise logic only; no real publication."""
 import copy
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -13,6 +14,19 @@ import release_gate
 
 def encoded(value):
     return json.dumps(value, sort_keys=True).encode("utf8")
+
+
+def acceptance_fixture():
+    return {
+        "schema": "E1_ISSUE12_ACCEPTANCE_V1",
+        "function_manifest_sha256": "e" * 64,
+        "integration_evidence_sha256": "f" * 64,
+        "deliveries": {scope: {"verdict": "PASS", "subject_sha256": "a" * 64,
+                               "receipt_sha256": sha256(scope.encode()).hexdigest()}
+                       for scope in ("G0", "G1.1", "G1.2", "G2", "G3", "G4", "G5", "GR")},
+        "capabilities": {name: {"verdict": "PASS", "scope": scope, "evidence_sha256": "c" * 64}
+                         for name, scope in release_gate.F03_EVIDENCE_SCOPES.items()},
+    }
 
 
 class ReleaseGateTests(unittest.TestCase):
@@ -49,6 +63,46 @@ class ReleaseGateTests(unittest.TestCase):
             result = release_gate.validate_authorization(**self.arguments)
             self.assertEqual(result["commit_sha"], self.sha)
             release_gate.validate_remote(self.sha, self.branch, self.runs, self.statuses, self.trusted_run)
+
+    def owner_arguments(self, matrix, duplicate_scope=False):
+        receipt = {**self.receipt, "issue12_acceptance": matrix}
+        receipt_raw = encoded(receipt)
+        if duplicate_scope:
+            receipt_raw = receipt_raw.replace(b'"GR": {', b'"GR": {}, "GR": {')
+        record = {**self.record, "authority": release_gate.OWNER, "user_instruction": "Synthetic fixture only",
+                  "issued_at": "2026-12-07T00:00:00Z", "expires_at": "2026-12-08T00:00:00Z",
+                  "release_bundle_manifest_sha256": sha256(receipt_raw).hexdigest()}
+        raw = encoded(record)
+        return {**self.arguments, "raw": raw, "anchor": sha256(raw).hexdigest(), "receipt_raw": receipt_raw,
+                "authority": release_gate.OWNER, "now": datetime(2026, 12, 7, 1, tzinfo=timezone.utc)}
+
+    def test_owner_release_consumes_complete_issue12_acceptance(self):
+        matrix = acceptance_fixture()
+        self.assertEqual(release_gate.validate_authorization(**self.owner_arguments(matrix))["commit_sha"], self.sha)
+        self.assertEqual(len(matrix["capabilities"]), 8)
+        flaws = [
+            ("deliveries", "G1.2", None),
+            ("deliveries", "GR", {"verdict": "NOT_VERIFIED"}),
+            ("deliveries", "G1.2", {"receipt_sha256": matrix["deliveries"]["G1.1"]["receipt_sha256"]}),
+            ("capabilities", "development_and_foresight", None),
+            ("capabilities", "whole_part_tradeoffs", {"scope": "G0"}),
+            ("capabilities", "openness_and_transfer", {"evidence_sha256": "missing"}),
+        ]
+        for group, entry, patch in flaws:
+            altered = copy.deepcopy(matrix)
+            if patch is None:
+                del altered[group][entry]
+            else:
+                altered[group][entry].update(patch)
+            with self.subTest(group=group, entry=entry, patch=patch), self.assertRaises(ValueError):
+                release_gate.validate_authorization(**self.owner_arguments(altered))
+        with self.assertRaises(ValueError):
+            release_gate.validate_authorization(**self.owner_arguments(None))
+        with self.assertRaises(ValueError):
+            release_gate.validate_authorization(**self.owner_arguments(matrix, duplicate_scope=True))
+        with self.assertRaises(ValueError):
+            release_gate.validate_authorization(**self.owner_arguments(
+                {**matrix, "integration_evidence_sha256": None}))
 
     def test_missing_or_incorrect_independent_anchor(self):
         for anchor in ("", "d" * 64):
