@@ -265,13 +265,16 @@ def validate_projection_binding(state_raw, projection_raw):
 
 
 def validate_projection(candidate_state_raw, candidate_projection_raw, *, trusted_state_raw=None,
-                        trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None, now=None):
+                        trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None,
+                        candidate_sha=None, now=None):
     """Validate independently authorized advancement from a trusted base snapshot.
 
     The caller supplies trust: use protected verifier Git objects and an externally
     registered authorization digest, never values selected by the candidate. A
     missing projection in the original Git base is supported only for its pinned
     Revision 24 state bytes. Without a trusted base, only that snapshot can pass.
+    Owner authorizations also name the exact candidate commit they approve; the
+    trusted caller passes the commit it actually assembled as ``candidate_sha``.
     """
     validate_projection_binding(candidate_state_raw, candidate_projection_raw)
     state, projection = _read(candidate_state_raw), _read(candidate_projection_raw)
@@ -322,13 +325,16 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
     common = ("schema", "status", "authority", "base_revision", "base_state_sha256",
               "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions")
     if authority == OWNER:
-        _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction"))
+        _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction", "candidate_sha"))
         require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V2" and authorization["authority"] == OWNER,
                 "Invalid state authorization")
         require(authorization["cutover"] is (base_authority != OWNER), "Cutover flag does not match the authority change")
         require(isinstance(authorization["user_instruction"], str) and authorization["user_instruction"].strip(),
                 "Owner authorization must quote the user instruction")
         validate_validity(authorization, now)
+        require(isinstance(candidate_sha, str) and re.fullmatch(r"[0-9a-f]{40}", candidate_sha) is not None
+                and authorization["candidate_sha"] == candidate_sha,
+                "Owner authorization does not approve this exact candidate commit")
     else:
         _keys(authorization, common)
         require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V1" and authorization["authority"] == AUTHORITY,

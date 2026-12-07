@@ -121,6 +121,7 @@
         "test_owner_authority.OwnerAuthorityTests.test_commander_must_match_projection_authority",
         "test_owner_authority.OwnerAuthorityTests.test_cutover_requires_owner_v2_authorization",
         "test_owner_authority.OwnerAuthorityTests.test_expired_future_and_overlong_authorizations_rejected",
+        "test_owner_authority.OwnerAuthorityTests.test_owner_authorization_binds_the_exact_candidate_commit",
         "test_owner_authority.OwnerAuthorityTests.test_owner_cannot_revert_to_commander",
         "test_owner_authority.OwnerAuthorityTests.test_owner_continuation_requires_non_cutover_owner_authorization",
         "test_owner_authority.OwnerAuthorityTests.test_owner_disposition_requires_user_owner_decision",
