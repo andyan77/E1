@@ -36,7 +36,7 @@ python3 -B infra/pipeline.py integration --output "$evidence"
 
 同一决定下的执行检查点可继续引用已有决定；新 ACCEPTED/REVISION 处置须有相应正式决定。跨快照推进提供有序迁移记录，检查每一步的前置依赖。私有回执只绑定路径和摘要，不要求公开原件。`infra/tests/fixtures/bootstrap/` 固定迁移原字节，仅作历史兼容与合成推进的独立测试输入；不得随正式状态更新刷新。状态及可信装配测试从夹具派生修订、决定与连续迁移，合成样例不构成生产授权。
 
-正式新状态由有权主体依有效投影独立登记授权正文和摘要。仓库维护者把 `E1_STATE_AUTHORIZATION` 写入 Actions Secret，把 `E1_STATE_AUTHORIZATION_SHA256` 写入受控仓库 Variable。记录绑定基础/候选状态和投影摘要、修订、决定及迁移证据。这两个值仅供可信装配步骤读取，不进入候选运行容器；候选自行填写 authority 或摘要不能批准自身。
+正式新状态由有权主体依有效投影独立登记授权正文和摘要。仓库维护者把 `E1_STATE_AUTHORIZATION` 写入 Actions Secret，把 `E1_STATE_AUTHORIZATION_SHA256` 写入受控仓库 Variable。记录绑定基础/候选状态和投影摘要、修订、决定及迁移证据；用户所有者（V2）授权另绑定确切候选提交 SHA 与有效期，合并须在有效期内完成。这两个值仅供可信装配步骤读取，不进入候选运行容器；候选自行填写 authority 或摘要不能批准自身。
 
 模块接入顺序：
 
