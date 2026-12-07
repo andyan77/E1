@@ -1,5 +1,6 @@
 """Run E1 integrity, semantic, frozen regression and integration gates."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -138,7 +139,73 @@ def restore_inputs(directory,prepared,output):
     print(f"G1 original archives verified; Revision 11 handoff entries {restored['files_checked']}")
 
 
-def project_context(root=ROOT):
+def recorded_json(path):
+    match = re.search(r"^```json\n(.*?)^```$", path.read_text(encoding="utf8"), re.MULTILINE | re.DOTALL)
+    require(match is not None, f"Missing JSON record in {path.name}")
+    return json.loads(match.group(1))
+
+
+def observe_development_call(evidence):
+    """Recover read results and answer directly from the private native trace."""
+    trace = evidence / "result/trace.jsonl"
+    inputs = evidence / "input"
+    requested, reads, initialized, results = {}, [], [], []
+    with trace.open(encoding="utf8") as stream:
+        for line in stream:
+            event = json.loads(line)
+            if event["type"] == "system" and event.get("subtype") == "init":
+                initialized.append(event)
+            if event["type"] == "result":
+                results.append(event)
+            message = event.get("message")
+            if not isinstance(message, dict):
+                continue
+            for block in message.get("content", []):
+                if not isinstance(block, dict):
+                    continue
+                if block["type"] == "tool_use":
+                    args = block["input"]
+                    require(len(initialized) == 1 and block["name"] == "Read" and set(args) == {"file_path"},
+                            "Development evidence contains a non-full-file Read")
+                    path = Path(args["file_path"])
+                    require(path.is_absolute() and path.parent == Path(initialized[0]["cwd"])
+                            and block["id"] not in requested, "Read location or identity does not match the run")
+                    requested[block["id"]] = path.name
+                if block["type"] == "tool_result":
+                    name = requested.pop(block["tool_use_id"], None)
+                    require(name is not None and block.get("is_error") is not True
+                            and event["session_id"] == initialized[0]["session_id"],
+                            "Unbound, failed or cross-session Read result")
+                    source = inputs / name
+                    raw = source.read_bytes()
+                    content = block["content"]
+                    is_image = source.suffix.lower() == ".jpg"
+                    if is_image:
+                        metadata = event["tool_use_result"]
+                        require(metadata["type"] == "image" and metadata["file"]["originalSize"] == len(raw),
+                                f"Image source size differs from the native read: {name}")
+                        require(isinstance(content, list) and len(content) == 1 and
+                                content[0]["type"] == "image", f"Missing image response: {name}")
+                        payload = base64.b64decode(content[0]["source"]["data"], validate=True)
+                        require(bool(payload), f"Empty image response: {name}")
+                    else:
+                        text = "\n".join(f"{i}\t{line}" for i, line in enumerate(raw.decode("utf8").split("\n"), 1))
+                        require(text == content, f"Read text does not equal source bytes: {name}")
+                        payload = content.encode("utf8")
+                    reads.append({"file": name, "sha256": hashlib.sha256(raw).hexdigest(),
+                                  "image_response": is_image, "payload_sha256": hashlib.sha256(payload).hexdigest()})
+    require(len(initialized) == len(results) == 1 and not requested, "Incomplete native trace")
+    launch, result = initialized[0], results[0]
+    require(result["subtype"] == "success" and not result["is_error"]
+            and result["session_id"] == launch["session_id"]
+            and launch["model"] in result["modelUsage"], "Native model, session or result mismatch")
+    answer = (result["result"].strip() + "\n").encode("utf8")
+    require((evidence / "result/answer.md").read_bytes() == answer, "Actual answer does not match the native trace")
+    return {"session_id": launch["session_id"], "model": launch["model"], "trace_sha256": digest(trace),
+            "answer_sha256": hashlib.sha256(answer).hexdigest(), "reads": reads}
+
+
+def project_context(root=ROOT, evidence=None):
     """Resolve the current handoff against the state and canonical scope."""
     contract = "02_SEMANTIC_CONTRACT.md"
     scope_fragment = "6-专业判断函数模型jf-10"
@@ -165,10 +232,10 @@ def project_context(root=ROOT):
         require(f"{label}：{state[key]}" in entry_text.splitlines(), f"Current entry {label} differs from state")
     tasks = {row["task_id"]: row for row in state["tasks"]}
     active = {task: tasks[task]["status"] for task in state["next_tasks"]}
-    require(all(task in entry_text and status in entry_text for task, status in active.items()),
-            "Current entry does not identify all active tasks and states")
     action = re.search(r"^## 当前执行动作\n(.*?)^## ", entry_text, re.MULTILINE | re.DOTALL)
-    require(action is not None and action.group(1).strip(), "Current execution action is missing")
+    require(action is not None, "Current execution action is missing")
+    pairs = re.findall(r"^- 当前行动绑定：([A-Z][A-Z0-9-]*) / ([A-Z_]+)$", action.group(1), re.MULTILINE)
+    require(len(pairs) == len(active) and dict(pairs) == active, "Current action does not match active task and state")
     receipt = read(root / "templates/DELIVERY_RECEIPT.json")
     require(receipt["semantic_version"] == state["semantic_version"] and
             receipt["base_revision"] is None and {"candidate_identity", "condition_refs", "acceptance_scope"} <= receipt.keys(),
@@ -179,16 +246,32 @@ def project_context(root=ROOT):
     require(any(x["path"] == contract and x["sha256"] == digest(root / contract) for x in c2["contract_refs"]),
             "C2 canonical contract digest mismatch")
     receipt = read(root / candidate / "receipt.json")
-    run_text = (root / candidate / "RUN-READBACK.md").read_text(encoding="utf8")
-    run = json.loads(run_text.split("\n```json\n", 1)[1].split("\n```", 1)[0])
-    require(receipt["runtime_model"] in run["model"] and receipt["materials_read"] == run["reads"]
-            and receipt["candidate_identity"]["id"] == receipt["candidate"]
-            and receipt["runtime_conditions"]["trace_sha256"] == run["trace_sha256"]
+    run = recorded_json(root / candidate / "RUN-READBACK.md")
+    proof = recorded_json(root / candidate / "OBSERVED-RUN.md")
+    required = {"KERNEL.md", "TASK.md", "EDITORIAL-RESOURCE.md", "L08.jpg", "L04.jpg", "L11.jpg"}
+    observed = {row["file"]: row for row in proof["reads"]}
+    require(set(observed) == required and len(proof["reads"]) == len(required)
+            and all(row["image_response"] is name.endswith(".jpg") for name, row in observed.items()),
+            "Required actual work or input read is missing")
+    require([{k: v for k, v in row.items() if k != "payload_sha256"} for row in proof["reads"]] == run["reads"]
+            and receipt["materials_read"] == run["reads"], "Material receipts disagree with observed reads")
+    conditions = receipt["runtime_conditions"]
+    require(receipt["runtime_model"] == proof["model"] and proof["model"] in run["model"]
+            and receipt["session_label"] == run["session_id"] == proof["session_id"]
+            and conditions["trace_sha256"] == run["trace_sha256"] == proof["trace_sha256"]
+            and conditions["answer_sha256"] == run["answer_sha256"] == proof["answer_sha256"]
             and receipt["condition_refs"] and receipt["acceptance_scope"],
-            "Candidate submission does not bind actual model, materials and runtime scope")
-    for name in ("KERNEL.md", "EDITORIAL-RESOURCE.md"):
-        require(any(row["file"] == name and row["sha256"] == digest(root / candidate / name) for row in run["reads"]),
+            "Candidate submission does not bind actual model, session, answer and runtime scope")
+    identity = receipt["candidate_identity"]
+    require(identity["id"] == receipt["candidate"], "Candidate identifier mismatch")
+    for name, field in (("KERNEL.md", "core_sha256"), ("EDITORIAL-RESOURCE.md", "editorial_resource_sha256")):
+        require(identity[field] == observed[name]["sha256"] == digest(root / candidate / name),
                 f"Actual run source mismatch: {name}")
+    if evidence is not None:
+        for name, row in observed.items():
+            require(digest(evidence / "input" / name) == row["sha256"],
+                    f"Preserved input bytes differ from observed-run digest: {name}")
+        require(observe_development_call(evidence) == proof, "Private native evidence differs from published witness")
     return {"contract": contract, "scope": "JF-1.0", "contract_sha256": digest(root / contract),
             "state_revision": state["state_revision"], "active_tasks": active,
             "current_action": action.group(1).strip(),
@@ -288,24 +371,26 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=("manifest","tree","context","seed","restore","semantics","regression","integration"))
     p.add_argument("--assets",type=Path)
+    p.add_argument("--run-evidence",type=Path)
     p.add_argument("--prepared",type=Path)
     p.add_argument("--output",type=Path)
     p.add_argument("--module")
     a=p.parse_args()
     try:
+        require(a.run_evidence is None or a.command == "context", "Private run evidence is checked by context")
         if a.output:
             a.output.mkdir(parents=True,exist_ok=True)
         {
             "manifest":make_manifest,
             "tree":integrity_tree,
-            "context":lambda: print(json.dumps(project_context(), ensure_ascii=False, indent=2)),
+            "context":lambda: print(json.dumps(project_context(evidence=a.run_evidence), ensure_ascii=False, indent=2)),
             "seed":lambda: seed_assets(a.assets),
             "restore":lambda:restore_inputs(a.assets,a.prepared,a.output),
             "semantics":lambda:boundaries(a.prepared,a.output),
             "regression":lambda:regress(a.prepared,a.output),
             "integration":lambda:integration(a.module,a.output),
         }[a.command]()
-    except (OSError,ValueError,KeyError,TypeError) as exc:
+    except (OSError,ValueError,KeyError,TypeError,IndexError) as exc:
         print(f"{a.command}: {exc}",file=sys.stderr)
         return 1
     return 0

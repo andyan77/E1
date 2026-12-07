@@ -15,6 +15,8 @@
 
 ## 当前执行动作
 
+- 当前行动绑定：W3 / REVISION
+
 - [W3 已复算交付](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)进入原范围的独立接收核验，正式 W3 仍为 REVISION。执行方沿原冻结输入做证据核对与定点收口；已完成的历史复算和 32 条补证保留，W4 维持 QUEUED。
 - 状态原件的 next_action 及旧派发主体描述冻结时的 W3 工作。当前协作、接收和派发按 F07–F08 与所有者授权；旧 next_action 不重新派发补证或授权任何新试验。
 

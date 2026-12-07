@@ -138,7 +138,11 @@
         "test_project_context.ProjectContextTests.test_current_project_context_resolves",
         "test_project_context.ProjectContextTests.test_drift_of_role_consumer_link_is_rejected",
         "test_project_context.ProjectContextTests.test_actual_executed_evaluator_source_drift_is_rejected",
-        "test_project_context.ProjectContextTests.test_incomplete_actual_submission_is_rejected"
+        "test_project_context.ProjectContextTests.test_incomplete_actual_submission_is_rejected",
+        "test_project_context.ProjectContextTests.test_declared_source_mismatch_rejected",
+        "test_project_context.ProjectContextTests.test_answer_and_session_mismatch_rejected",
+        "test_project_context.ProjectContextTests.test_missing_actual_work_rejected_even_when_all_records_agree",
+        "test_project_context.ProjectContextTests.test_current_action_must_agree_with_formal_state"
       ]
     }
   ]
