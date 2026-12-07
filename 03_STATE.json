@@ -1,7 +1,7 @@
 {
   "project_id": "E1_RC3",
   "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
-  "state_revision": 25,
+  "state_revision": 26,
   "semantic_version": "0.2.0",
   "professional_rubric_version": "E1_RC2",
   "extension_spec_version": "E1_RC3_EXTENSION_1.0.1",
@@ -344,11 +344,22 @@
       "owner_role": "WEB_AUTHOR",
       "status": "QUEUED",
       "depends_on": [
-        "W3"
+        "C2"
       ],
       "accepted_submission": null,
-      "next_action": "对重复问题实施6组诊断干预，使用8个全新题族做迁移验证。",
-      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json"
+      "next_action": "按已批准 W4 v0.3 准备事实保障、两位盲评者的同条件可靠性、真实试点与对照、覆盖和预算。其证据经独立核对与所有者授权后，另行提出 READY。",
+      "execution_model_reference": "deliveries/COMMAND/CTRL-E1-002_EXECUTION_HANDOFF_001/user_execution_decision_D028.json",
+      "metadata": {
+        "route_b": {
+          "route": "B",
+          "contract_ref": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md",
+          "contract_sha256": "86821d4c8eb62ffedf73b50602a53d194f052df5082bbb9a614c386d722ee0b7",
+          "d1_ref": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/D1_OWNER_DECISION.json",
+          "d1_sha256": "2b9c5bfd802db1c33cdad05a12b20d9e65d6366217ca9213ca1f5f77556a9c58",
+          "approval_decision": "D033",
+          "approval_sha256": "67334749ff78115ff3460e58b5e440dc0b42fda85fb8dcdb2d63cc070b10d2d1"
+        }
+      }
     },
     {
       "task_id": "M1",
@@ -732,6 +743,15 @@
         "R1"
       ],
       "reason": "用户指示（2026-12-05、2026-12-07）；被替代条款、回滚与残余风险见来源记录。"
+    },
+    {
+      "decision_id": "D033",
+      "authority": "USER_OWNER",
+      "affected_tasks": [
+        "W4"
+      ],
+      "decision": "按已批准的 W4 v0.3 与 D1 路线 B，单独登记 W4 的直接前置由 W3 改为已验收的 C2。W4 保持 QUEUED；实际 READY 另行核事实、盲评可靠性、预算和所有者授权。W3 原裁决及失败证据继续有效。",
+      "source": "private/W4/v0.3-owner-approval.json"
     }
   ],
   "evidence_results": [
@@ -924,7 +944,7 @@
   ],
   "pending_submissions": [],
   "resume_rule": "读取GitHub main的03_STATE.json与infra/contracts/P1D_CUTOVER_DECISION.md（D032，冲突处优先于AGENTS.md中待P1e改写的中枢规则；历史路径按其第3节解析），再读AGENTS.md；先处理pending_submissions，再按next_tasks继续；正式状态推进与处置须用户授权。",
-  "updated_at": "2026-12-07T14:04:14.213718+00:00",
+  "updated_at": "2026-12-07T20:00:05.490693+00:00",
   "semantic_addendum_version": "E1_RC3_SEMANTIC_ADDENDUM_1.0.1",
   "commander_handoffs": [
     {
