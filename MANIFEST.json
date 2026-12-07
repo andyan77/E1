@@ -1,7 +1,7 @@
 {
   "schema": "E1_ENGINEERING_MANIFEST_V1",
   "release_id": "E1_RC3_BOOTSTRAP_0.1.0",
-  "state_revision": 25,
+  "state_revision": 26,
   "semantic_version": "0.2.0",
   "files": [
     {
@@ -31,13 +31,13 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "3ab9f4d6d106c4780060ad58a477fe7fdceb1ecaa5326564a71ba6dda3425062",
-      "bytes": 3167
+      "sha256": "fc99438aa4f88c9605f0864f3fb4cec49ffe5c041cf1adf2415f6bd49f2c8b19",
+      "bytes": 3373
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
-      "sha256": "f58c2871634f345ea63ede0ff5947707b39dda99484b92c39dbdb57f46b46b72",
-      "bytes": 16460
+      "sha256": "a09b2a79a1cd8637f1cfd47509c5f5224e4b853ac0e4e8b76353d216e203cb76",
+      "bytes": 16611
     },
     {
       "path": "02_SEMANTIC_CONTRACT.md",
@@ -46,8 +46,8 @@
     },
     {
       "path": "03_STATE.json",
-      "sha256": "3e29fb97aa4a730601b02a2548ff1f84def7241dced286b471eae1769f8b5dda",
-      "bytes": 45488
+      "sha256": "3a8a59e12cf0a758576c9da6095d68865b688e49e888e7f76987003385b22039",
+      "bytes": 46664
     },
     {
       "path": "AGENTS.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "84dfb6504f86b7b62072978dbf2d0191834c4f727e1c71cd04b5d1891af4dd19",
-      "bytes": 12090
+      "sha256": "dc124b95374af24a1668ab0a37942ffc7906c368cb0a3283eec5b6d9dbd06c08",
+      "bytes": 12112
     },
     {
       "path": "infra/assets.json",
@@ -466,7 +466,7 @@
     },
     {
       "path": "infra/state_projection.json",
-      "sha256": "dfa51a7db54bfd1261b37f579cd2576ec0c81025eb8931cb6d4c655bf70f5093",
+      "sha256": "86497ae9131bb2f3142297aaf77aa10343f93e44a2eb93cd246dd0aeca10f49c",
       "bytes": 479
     },
     {
