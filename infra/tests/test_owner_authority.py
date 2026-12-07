@@ -347,7 +347,7 @@ class OwnerReleaseGateTests(unittest.TestCase):
                 self.run_gate(record)
         with self.assertRaisesRegex(ValueError, "quote the user instruction"):
             self.run_gate({**self.record, "user_instruction": " "})
-        with self.assertRaisesRegex(ValueError, "Unknown release authority"):
+        with self.assertRaisesRegex(ValueError, "No GitHub publishing authority"):
             self.run_gate(self.record, authority="SOMEONE")
 
 

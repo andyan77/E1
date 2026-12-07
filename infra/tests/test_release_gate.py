@@ -21,10 +21,11 @@ def acceptance_fixture():
         "schema": "E1_ISSUE12_ACCEPTANCE_V1",
         "function_manifest_sha256": "e" * 64,
         "integration_evidence_sha256": "f" * 64,
-        "deliveries": {scope: {"verdict": "PASS", "subject_sha256": "a" * 64,
+        "deliveries": {scope: {"verdict": "PASS", "subject_sha256": ("e" if scope == "G5" else "a") * 64,
                                "receipt_sha256": sha256(scope.encode()).hexdigest()}
                        for scope in ("G0", "G1.1", "G1.2", "G2", "G3", "G4", "G5", "GR")},
-        "capabilities": {name: {"verdict": "PASS", "scope": scope, "evidence_sha256": "c" * 64}
+        "capabilities": {name: {"verdict": "PASS", "scope": scope, "evidence_sha256": "c" * 64,
+                                "receipt_sha256": sha256(scope.encode()).hexdigest()}
                          for name, scope in release_gate.F03_EVIDENCE_SCOPES.items()},
     }
 
@@ -37,15 +38,18 @@ class ReleaseGateTests(unittest.TestCase):
                                 for k in ("W3", "W4", "M1", "R1")]}
         self.receipt = {"state_revision": 25, "release_tag": "e1-v0.1.0",
                         "professional_acceptance_sha256": "b" * 64,
-                        "verified_results_sha256": "c" * 64}
-        self.record = {"authority": "CTRL-E1-003", "status": "FORMAL_RELEASE_AUTHORIZED",
+                        "verified_results_sha256": "c" * 64, "issue12_acceptance": acceptance_fixture()}
+        self.record = {"authority": release_gate.OWNER, "status": "FORMAL_RELEASE_AUTHORIZED",
+                       "issued_at": "2026-12-07T00:00:00Z", "expires_at": "2026-12-08T00:00:00Z",
+                       "user_instruction": "Synthetic fixture only",
                        "decision_id": "SYNTHETIC_TEST_ONLY", "commit_sha": self.sha,
                        "semantic_version": "0.2.0", **self.receipt,
                        "release_bundle_manifest_sha256": sha256(encoded(self.receipt)).hexdigest()}
         self.raw = encoded(self.record)
         self.arguments = dict(tag="e1-v0.1.0", sha=self.sha, ref="refs/heads/main",
                               raw=self.raw, anchor=sha256(self.raw).hexdigest(),
-                              state=self.state, receipt_raw=encoded(self.receipt))
+                              state=self.state, receipt_raw=encoded(self.receipt),
+                              now=datetime(2026, 12, 7, 1, tzinfo=timezone.utc))
         self.branch = {"protected": True, "commit": {"sha": self.sha}}
         self.runs = {"workflow_runs": [{"head_sha": self.sha, "conclusion": "success",
                                        "head_branch": "main", "event": "push", "status": "completed"}]}
@@ -83,10 +87,12 @@ class ReleaseGateTests(unittest.TestCase):
         flaws = [
             ("deliveries", "G1.2", None),
             ("deliveries", "GR", {"verdict": "NOT_VERIFIED"}),
+            ("deliveries", "G5", {"subject_sha256": "a" * 64}),
             ("deliveries", "G1.2", {"receipt_sha256": matrix["deliveries"]["G1.1"]["receipt_sha256"]}),
             ("capabilities", "development_and_foresight", None),
             ("capabilities", "whole_part_tradeoffs", {"scope": "G0"}),
             ("capabilities", "openness_and_transfer", {"evidence_sha256": "missing"}),
+            ("capabilities", "openness_and_transfer", {"receipt_sha256": "a" * 64}),
         ]
         for group, entry, patch in flaws:
             altered = copy.deepcopy(matrix)
@@ -103,6 +109,16 @@ class ReleaseGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release_gate.validate_authorization(**self.owner_arguments(
                 {**matrix, "integration_evidence_sha256": None}))
+
+    def test_legacy_commander_cannot_publish_from_github(self):
+        receipt = {k: v for k, v in self.receipt.items() if k != "issue12_acceptance"}
+        receipt_raw = encoded(receipt)
+        record = {**self.record, "authority": "CTRL-E1-003",
+                  "release_bundle_manifest_sha256": sha256(receipt_raw).hexdigest()}
+        raw = encoded(record)
+        with self.assertRaisesRegex(ValueError, "No GitHub publishing authority"):
+            release_gate.validate_authorization(**{**self.arguments, "authority": "CTRL-E1-003",
+                "raw": raw, "anchor": sha256(raw).hexdigest(), "receipt_raw": receipt_raw})
 
     def test_missing_or_incorrect_independent_anchor(self):
         for anchor in ("", "d" * 64):

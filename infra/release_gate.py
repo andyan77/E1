@@ -9,7 +9,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from state_validation import AUTHORITY, OWNER, PUBLISHERS, _hash, _read, validate_validity  # noqa: E402
+from state_validation import OWNER, PUBLISHERS, _hash, _read, validate_validity  # noqa: E402
 
 
 def require(ok, detail):
@@ -59,17 +59,20 @@ def validate_issue12_acceptance(matrix):
                 f"Issue #12 delivery {scope} lacks a passing independent receipt or exact subject")
         receipts.add(record["receipt_sha256"])
     require(len(receipts) == len(ISSUE12_DELIVERIES), "Issue #12 delivery receipts cannot stand in for other scopes")
+    require(deliveries["G5"]["subject_sha256"] == matrix["function_manifest_sha256"],
+            "G5 must independently accept the exact function in the final matrix")
     capabilities = matrix.get("capabilities")
     require(isinstance(capabilities, dict) and capabilities.keys() == F03_EVIDENCE_SCOPES.keys(),
             "Every JF-1.0 F03 capability must appear exactly once")
     for capability, scope in F03_EVIDENCE_SCOPES.items():
         record = capabilities[capability]
         require(isinstance(record, dict) and record.get("verdict") == "PASS" and record.get("scope") == scope
-                and _hash(record.get("evidence_sha256")),
+                and _hash(record.get("evidence_sha256"))
+                and record.get("receipt_sha256") == deliveries[scope]["receipt_sha256"],
                 f"JF-1.0 capability {capability} lacks passing evidence in the required scope")
 
 
-def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, authority=AUTHORITY, now=None):
+def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, authority=OWNER, now=None):
     """Check local bindings; callers supply an independently registered anchor.
 
     This function has no publishing or network side effects, so the allow path
@@ -79,13 +82,12 @@ def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, au
     require(re.fullmatch(r"e1-v[0-9]+\.[0-9]+\.[0-9]+",tag),"Version tag syntax")
     require(re.fullmatch(r"[0-9a-f]{40}",sha),"Exact commit SHA required")
     require(ref=="refs/heads/main","Formal release only runs on main")
-    require(authority in PUBLISHERS,"Unknown release authority")
+    require(PUBLISHERS.get(authority) == ("GITHUB_MAIN", True), "No GitHub publishing authority")
     require(anchor and sha256(raw).hexdigest()==anchor,"No independently registered release authorization")
     record=_read(raw)
-    if authority==OWNER:
-        validate_validity(record, now)
-        require(isinstance(record.get("user_instruction"),str) and record["user_instruction"].strip(),
-                "Owner release authorization must quote the user instruction")
+    validate_validity(record, now)
+    require(isinstance(record.get("user_instruction"), str) and record["user_instruction"].strip(),
+            "Owner release authorization must quote the user instruction")
     require(record["authority"]==authority and record["status"]=="FORMAL_RELEASE_AUTHORIZED"
             and record["decision_id"] and record["release_tag"]==tag and record["commit_sha"]==sha
             and record["state_revision"]==state["state_revision"] and record["semantic_version"]==state["semantic_version"],
@@ -105,8 +107,7 @@ def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, au
     require(len(task_ids)==len(set(task_ids)) and scope<=tasks.keys(),"Incomplete or duplicate release task scope")
     require(all(tasks[k]["status"]=="ACCEPTED" for k in scope),
             "Release scope has open professional or integration tasks")
-    if authority == OWNER:
-        validate_issue12_acceptance(receipt.get("issue12_acceptance"))
+    validate_issue12_acceptance(receipt.get("issue12_acceptance"))
     return record
 
 
