@@ -1,0 +1,27 @@
+{
+  "task_id": "W3",
+  "submission_id": "W3_CODEX_CLOSEOUT_001",
+  "status": "SUBMITTED",
+  "semantic_version": "0.2.0",
+  "evidence_base": {
+    "state_revision": 24,
+    "basis_decision": "D031"
+  },
+  "registration_status": "DRAFT_PENDING_ACTUAL_FORMAL_BASELINE",
+  "formal_disposition": "NOT_REQUESTED",
+  "sources": [
+    {
+      "asset": "asset:W3-4B-CODEX-RECOMPUTATION",
+      "sha256": "e2adf598c79e5671073e408111205afcbc37f4cac1b43916c9337447735c3e02"
+    },
+    {
+      "asset": "asset:W3-R2-CLOSURE",
+      "sha256": "c23f9cd7c836b727e120d99d0712c2d20c7c88988930f82a9255f8de2fce22d9"
+    },
+    {
+      "asset": "asset:W3-ARCH-4-PATCH",
+      "sha256": "de55767ca4a7ff984d82149c0f2af9f1f17a11939c6365c0d4bde2caaf78c8a0"
+    }
+  ],
+  "next_action": "登记以实际生效的正式修订与决定为准。"
+}

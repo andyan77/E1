@@ -1,0 +1,30 @@
+{
+  "task_id": "W4",
+  "contract_version": "0.2",
+  "candidate_git_sha": "386ae856b8c6e577e546719318e16d5de8ab6614",
+  "contract_sha256": "d2813ff0461f6c4fe69c6a605207e13347199835d55a9a3ecf4ab23bb425836e",
+  "status": "SUBMITTED_FOR_OWNER_APPROVAL",
+  "owner_D1_authorization_sha256": "2b9c5bfd802db1c33cdad05a12b20d9e65d6366217ca9213ca1f5f77556a9c58",
+  "review_rounds": [
+    {
+      "version": "0.1",
+      "status": "FAIL",
+      "reviewer_model": "claude-haiku-4-5-20251001",
+      "reviewed_snapshot_sha256": "0e430b4cf5fcd6394f0d55e8560f3ac338b01ba5660a8d354c92f83ea7fc2e71",
+      "report_canonical_sha256": "2b2e14450d530797f35e027f99c641ca932523b9c7d504199e3dcb23fc3f820c",
+      "source": "review-v0.1.json"
+    },
+    {
+      "version": "0.2",
+      "status": "PASS",
+      "reviewer_model": "claude-haiku-4-5-20251001",
+      "reviewed_snapshot_sha256": "d872f298b273b951791d16f40686ca6330a8f43c1fc18a143090eddb644dcb7d",
+      "report_canonical_sha256": "ee197c87e5c2bf7808df603c397f4d97ef378097a00db03605f46ff869fcb1e7",
+      "source": "review-v0.2.json"
+    }
+  ],
+  "disposition": "Closed the original design finding by specifying a separate trusted-validator update and owner-authorized W4-only dependency transition with separate readiness evidence.",
+  "formal_state_modified": false,
+  "w4_started": false,
+  "contract_owner_approval": "PENDING"
+}

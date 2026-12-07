@@ -245,6 +245,71 @@
       "bytes": 3286
     },
     {
+      "path": "infra/contracts/expert-review/W3_CODEX_CLOSEOUT_001/P3_EXPERT_REVIEW.md",
+      "sha256": "031e71a87330c7e3540c18a077c8dbd686c432c1b4f2aabc963d97af749da75a",
+      "bytes": 2796
+    },
+    {
+      "path": "infra/contracts/expert-review/W3_CODEX_CLOSEOUT_001/README.md",
+      "sha256": "d2424f1c85b01dee065c56f0ed517e2f53575d8d81b0d80749e29f6ee3e352bf",
+      "bytes": 459
+    },
+    {
+      "path": "infra/contracts/expert-review/W3_CODEX_CLOSEOUT_001/SHA256SUMS.txt",
+      "sha256": "099b99ecb467342020b5ad0ed764833423bd8579ccc3e315c8c51dbaf5ddf6d8",
+      "bytes": 325
+    },
+    {
+      "path": "infra/contracts/expert-review/W3_CODEX_CLOSEOUT_001/receipt.json",
+      "sha256": "ff9f7ca7a82359b8a97fefa060cce8c3fb53ca98c7dabe6662f014862c63973d",
+      "bytes": 819
+    },
+    {
+      "path": "infra/contracts/expert-review/W3_CODEX_CLOSEOUT_001/verification.json",
+      "sha256": "0ce6849b4229f7dc1754e573043e9c6f6d6922b7a647b0ce876ba4b62d443c13",
+      "bytes": 2454
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/D1_OWNER_DECISION.json",
+      "sha256": "2b9c5bfd802db1c33cdad05a12b20d9e65d6366217ca9213ca1f5f77556a9c58",
+      "bytes": 591
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/DELIVERY_RECEIPT.json",
+      "sha256": "d1c3f6eadf7c4406352502e891e1abcbda3d5bc173ab499899354e0e8bcd239a",
+      "bytes": 1370
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/README.md",
+      "sha256": "c533150cb580fe6cac9823b9a72118f99a2f25f89af5141f408e2013135b4dd9",
+      "bytes": 761
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/REVIEW_BASIS.md",
+      "sha256": "877ee337c7a8efa84b45495765677e77fc04cd6917c1014e5f2410d57b45f98a",
+      "bytes": 2859
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/SHA256SUMS.txt",
+      "sha256": "58580cfd7fc5f32300e9e36476ee08d54a5e6c99d94b4ad9edc458074c662b0d",
+      "bytes": 593
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/W4_DEPENDENCY_CONTRACT.md",
+      "sha256": "d2813ff0461f6c4fe69c6a605207e13347199835d55a9a3ecf4ab23bb425836e",
+      "bytes": 7731
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/review-v0.1.json",
+      "sha256": "8f961ac681871dee5c88d5dbd75c023978d3e1eb2174eb72ae0d36d4e1d13c4d",
+      "bytes": 805
+    },
+    {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/review-v0.2.json",
+      "sha256": "3f61c7338913ca75be256f06b44b5323a97b90d6be48e1d8b8303173b2e9ba06",
+      "bytes": 4237
+    },
+    {
       "path": "infra/control_inventory.json",
       "sha256": "cc1837ec45144d5fa5462164c9b016ead87ffab405246b2b5efca98d7972fee9",
       "bytes": 11107
