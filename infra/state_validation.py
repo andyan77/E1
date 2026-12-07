@@ -20,16 +20,19 @@ OWNER = "E1_USER_OWNER"
 PUBLISHERS = {AUTHORITY: ("DRIVE_CTRL-E1-003", False), OWNER: ("GITHUB_MAIN", True)}
 DISPOSITION_AUTHORITIES = {AUTHORITY: ("COMMAND", "COMMAND_ACCEPTANCE"), OWNER: ("USER_OWNER",)}
 MAX_AUTHORIZATION_VALIDITY = timedelta(days=14)
-W4_ROUTE_B_CONTRACT = "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/W4_DEPENDENCY_CONTRACT.md"
+W4_ROUTE_B_CONTRACT = "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md"
 W4_ROUTE_B_DECISION = "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_2/D1_OWNER_DECISION.json"
 W4_ROUTE_B = {
     "route": "B",
     "contract_ref": W4_ROUTE_B_CONTRACT,
-    "contract_sha256": "d2813ff0461f6c4fe69c6a605207e13347199835d55a9a3ecf4ab23bb425836e",
+    "contract_sha256": "86821d4c8eb62ffedf73b50602a53d194f052df5082bbb9a614c386d722ee0b7",
     "d1_ref": W4_ROUTE_B_DECISION,
     "d1_sha256": "2b9c5bfd802db1c33cdad05a12b20d9e65d6366217ca9213ca1f5f77556a9c58",
 }
-W4_READINESS_PROOFS = ("coverage_and_budget_sha256", "pilot_and_control_sha256", "independent_facts_sha256")
+W4_READINESS_PROOFS = (
+    "coverage_and_budget_sha256", "owner_resource_approval_sha256", "pilot_and_control_sha256",
+    "independent_facts_sha256", "reviewer_reliability_sha256",
+)
 STATES = {"QUEUED", "READY", "WORKING", "SUBMITTED", "REVISION", "ACCEPTED"}
 TRANSITIONS = {
     "QUEUED": {"READY"}, "READY": {"WORKING"},
@@ -283,8 +286,9 @@ def validate_dependency_contract(base_tasks, tasks, base_authority, authority, a
             "W4 dependency registration must retain existing task fields")
     _keys(approval, (*W4_ROUTE_B, "approval_ref", "approval_sha256"))
     _reference(approval["approval_ref"])
-    archive = PurePosixPath(W4_ROUTE_B_CONTRACT).parent
-    require(_hash(approval["approval_sha256"]) and archive not in PurePosixPath(approval["approval_ref"]).parents
+    archived = {PurePosixPath(path).parent for path in (W4_ROUTE_B_CONTRACT, W4_ROUTE_B_DECISION)}
+    approval_path = PurePosixPath(approval["approval_ref"])
+    require(_hash(approval["approval_sha256"]) and not archived.intersection((*approval_path.parents, approval_path))
             and approval["approval_sha256"] not in {W4_ROUTE_B["d1_sha256"], W4_ROUTE_B["contract_sha256"]}
             and all(approval[key] == value for key, value in W4_ROUTE_B.items()),
             "W4 dependency approval must bind the exact D1 and contract evidence")

@@ -213,10 +213,14 @@ class OwnerAuthorityTests(unittest.TestCase):
                       "record_ref": record_ref, "record_sha256": proof("readiness")}
         readiness = {"contract_sha256": W4_ROUTE_B["contract_sha256"], "readiness_record_sha256": proof("readiness"),
                      "coverage_and_budget_sha256": proof("budget"), "pilot_and_control_sha256": proof("control"),
-                     "independent_facts_sha256": proof("facts"), "blind_review_sha256": [proof("first"), proof("second")]}
+                     "independent_facts_sha256": proof("facts"), "reviewer_reliability_sha256": proof("reliability"),
+                     "owner_resource_approval_sha256": proof("resource approval"),
+                     "blind_review_sha256": [proof("first"), proof("second")]}
         args = {"base_projection_raw": registration_projection, "transitions": [transition]}
         self.assertTrue(self.check(state, registration_raw, **args, w4_readiness=readiness)["changed"])
         for changed in (None, {**readiness, "contract_sha256": proof("unapproved")},
+                        {k: v for k, v in readiness.items() if k != "reviewer_reliability_sha256"},
+                        {**readiness, "owner_resource_approval_sha256": None},
                         {**readiness, "blind_review_sha256": [proof("first")] * 2},
                         {**readiness, "readiness_record_sha256": proof("wrong readiness")}):
             with self.subTest(changed=changed), self.assertRaises(ValueError):

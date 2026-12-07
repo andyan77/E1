@@ -111,7 +111,7 @@ class TrustedWorkspaceTests(unittest.TestCase):
         approval_path = "private/W4/approval.json"
         approval_hash = sha256(b"synthetic additional approval").hexdigest()
         state["decisions"].append({"decision_id": decision, "authority": "USER_OWNER", "affected_tasks": ["W4"],
-                                   "decision": "Synthetic separate approval of v0.2", "source": approval_path})
+                                   "decision": "Synthetic separate approval of v0.3", "source": approval_path})
         w4 = next(task for task in state["tasks"] if task["task_id"] == "W4")
         w4["depends_on"] = ["C2"]
         w4["metadata"] = {"route_b": {**W4_ROUTE_B, "approval_decision": decision, "approval_sha256": approval_hash}}

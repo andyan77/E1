@@ -281,8 +281,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "6898f9da3db708a1ad8d60d303c7b993aa7eb273b4d9589aaa3dec1c87683618",
-      "bytes": 11729
+      "sha256": "4116d7503680cabf18a16163abf0f96b408bd3fce736379525afe8b6bfce072d",
+      "bytes": 11789
     },
     {
       "path": "infra/assets.json",
@@ -380,6 +380,11 @@
       "bytes": 4237
     },
     {
+      "path": "infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md",
+      "sha256": "86821d4c8eb62ffedf73b50602a53d194f052df5082bbb9a614c386d722ee0b7",
+      "bytes": 10066
+    },
+    {
       "path": "infra/contracts/p1b_asset_registry.json",
       "sha256": "1aec32ee86167535d93851837e43272b3792aa01ba8f7104a7f3c9a82b5f0be0",
       "bytes": 33125
@@ -461,8 +466,8 @@
     },
     {
       "path": "infra/state_validation.py",
-      "sha256": "d42d88cb531085a194b023afd6bbb46b84ab11366f3c480feb4192c260356f6c",
-      "bytes": 29629
+      "sha256": "214c03f4f79c96d7700bdc251403d1c20e4d09dd90ce237257bc7ce056cd0b8c",
+      "bytes": 29812
     },
     {
       "path": "infra/tests/fixtures/bootstrap/README.md",
@@ -486,8 +491,8 @@
     },
     {
       "path": "infra/tests/test_owner_authority.py",
-      "sha256": "0c75ffa56e0a116cc22a195c7da430993d5ebf6d00571a5d286883e3b8f413b1",
-      "bytes": 21914
+      "sha256": "06e544c60e33eb7aec498552c571cbac27f87ef5617cc01a48bf371b58985424",
+      "bytes": 22250
     },
     {
       "path": "infra/tests/test_project_context.py",
@@ -506,7 +511,7 @@
     },
     {
       "path": "infra/tests/test_trusted_workspace.py",
-      "sha256": "bfb0e2b22c5b91eb72729ffe1411b43da9aabac06a88749b7c8ef419eeb698df",
+      "sha256": "734fbd66142f850721359391e9d599860c92ded49ad4aebbaecdceb27a6d9d41",
       "bytes": 23062
     },
     {
