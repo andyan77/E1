@@ -185,6 +185,31 @@
       "bytes": 3223
     },
     {
+      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/PRINT-RELATIONS.md",
+      "sha256": "608e15e4c10cfa0a6ca26313cd2c0ebad70d9d1f56496ab76b132018ee8bf725",
+      "bytes": 1446
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/README.md",
+      "sha256": "868e3340bfab4fad1bca3c811c6eee36ddcee1c5940bf6a7c052006075e2934c",
+      "bytes": 4709
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/SOURCES.json",
+      "sha256": "993295ff5007fd78ecc9b8d02973fac3af207cbee73bdeee9ba19417531e4a65",
+      "bytes": 1905
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/TASK.md",
+      "sha256": "ee0a10bb4099077a2814f57efecce798ee9740b47918eb2b45f149374905c3c1",
+      "bytes": 955
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/receipt.json",
+      "sha256": "67022445bec5465f048002213da4e1ac48203b2f1de65659a241f449caf54268",
+      "bytes": 10750
+    },
+    {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/CALL.md",
       "sha256": "f6abb4b162c136ef92154e2ad4b42034aeb0db5bc1f19bcfe4a4c732224a4165",
       "bytes": 1373
