@@ -337,7 +337,7 @@ def validate_projection_binding(state_raw, projection_raw):
 
 def validate_projection(candidate_state_raw, candidate_projection_raw, *, trusted_state_raw=None,
                         trusted_projection_raw=None, authorization_raw=None, authorization_sha256=None,
-                        candidate_sha=None, now=None):
+                        candidate_sha=None, now=None, verified_delegation=False):
     """Validate independently authorized advancement from a trusted base snapshot.
 
     The caller supplies trust: use protected verifier Git objects and an externally
@@ -366,6 +366,7 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
               "state_revision": state["state_revision"], "decision_id": projection["decision_id"],
               "changed": candidate_state_raw != trusted_state_raw}
     if not result["changed"]:
+        require(not verified_delegation, "Delegation must consume an actual state revision")
         require(_same_json(projection, base_projection), "Unchanged state must retain its trusted source binding")
         return result
     require(state["state_revision"] > base["state_revision"], "Changed state must increase the revision")
@@ -373,6 +374,13 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
             and len(state["decisions"]) >= len(base["decisions"]), "Decision history must remain an unchanged prefix")
     require(_same_json(state["evidence_results"][:len(base["evidence_results"])], base["evidence_results"]),
             "Historical evidence must remain an unchanged prefix")
+    if not verified_delegation:
+        new_evidence = state["evidence_results"][len(base["evidence_results"]):]
+        require(not any(isinstance(row, dict) and row.get("schema") == "E1_DELEGATED_STATE_EVIDENCE_V1"
+                        for row in new_evidence), "Delegated evidence requires verified delegation")
+        require(not any(row["authority"] == "USER_DELEGATED_REVIEW"
+                        for row in state["decisions"][len(base["decisions"]):]),
+                "Delegated decision requires verified delegation")
     require(_same_json(state["commander_handoffs"][:len(base["commander_handoffs"])], base["commander_handoffs"]),
             "Commander handoff history must remain an unchanged prefix")
     require(_same_json(state["baseline"], base["baseline"]), "Historical baseline changed")
@@ -394,7 +402,14 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
     authorization = _read(authorization_raw)
     common = ("schema", "status", "authority", "base_revision", "base_state_sha256",
               "state_revision", "projected_state_sha256", "projection_sha256", "decision_id", "transitions")
-    if authority == OWNER:
+    if verified_delegation:
+        _keys(authorization, common + ("candidate_sha",))
+        require(base_authority == authority == OWNER
+                and authorization["schema"] == "E1_STATE_DERIVED_DELEGATION_V1" and authorization["authority"] == OWNER
+                and isinstance(candidate_sha, str) and re.fullmatch(r"[0-9a-f]{40}", candidate_sha)
+                and authorization["candidate_sha"] == candidate_sha, "Invalid verified delegation binding")
+        result["scope"] = "DELEGATED_PROJECTION"
+    elif authority == OWNER:
         _keys(authorization, common + ("issued_at", "expires_at", "cutover", "user_instruction", "candidate_sha"),
               ("w4_dependency", "w4_readiness"))
         require(authorization["schema"] == "E1_STATE_AUTHORIZATION_V2" and authorization["authority"] == OWNER,
@@ -446,7 +461,8 @@ def validate_projection(candidate_state_raw, candidate_projection_raw, *, truste
             used_w4_readiness = True
         if end in ("ACCEPTED", "REVISION"):
             require(transition["decision_id"] in new_decisions, "Disposition requires a new commander decision")
-            require(decision["authority"] in DISPOSITION_AUTHORITIES[authority]
+            allowed = {"USER_DELEGATED_REVIEW"} if verified_delegation else DISPOSITION_AUTHORITIES[authority]
+            require(decision["authority"] in allowed
                     and decision.get("source") == transition["record_ref"], "Disposition lacks a commander decision")
         if end == "ACCEPTED":
             require(transition.get("submission_ref") == tasks[task_id]["accepted_submission"]

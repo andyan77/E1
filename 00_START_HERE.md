@@ -22,6 +22,8 @@
 
 ## 当前执行动作
 
+- Issue #12 的有界委托作为独立 P0 候选实施及前审，当前入口为 [候选契约和执行方式](infra/contracts/P0_BOUNDED_DELEGATION.md)。正式授权依现行 D032；W4 READY 按原准入推进。
+
 - 当前行动绑定：W3 / REVISION
 
 上面的行动绑定供程序读取正式状态投影。W3 的[历史复算及 32 条补证](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)按原范围核验，旧 `next_action` 及派发主体只解释冻结历史。D033 登记 W4 路线 B，直接前置为已验收的 C2，W4 为 QUEUED。[W4 v0.3](infra/contracts/expert-review/W4_DEPENDENCY_CONTRACT_V0_3/W4_DEPENDENCY_CONTRACT.md)仍要求事实保障、真实试点与对照、评审可靠性和预算，READY 由独立核验及确切所有者授权办理。

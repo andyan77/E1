@@ -7,6 +7,10 @@ on:
         description: Exact engineering SHA reviewed by the maintainer for access to bounded historical fixtures
         required: true
         type: string
+      delegation_review:
+        description: Optional signed reviewer envelope for a delegated state-only PR
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -60,6 +64,9 @@ jobs:
         env:
           E1_STATE_AUTHORIZATION: ${{ secrets.E1_STATE_AUTHORIZATION }}
           E1_STATE_AUTHORIZATION_SHA256: ${{ vars.E1_STATE_AUTHORIZATION_SHA256 }}
+          E1_STATE_DELEGATION_GRANT: ${{ secrets.E1_STATE_DELEGATION_GRANT }}
+          E1_STATE_DELEGATION_GRANT_SHA256: ${{ vars.E1_STATE_DELEGATION_GRANT_SHA256 }}
+          E1_STATE_DELEGATION_REVIEW: ${{ inputs.delegation_review }}
         shell: bash
         run: |
           set -euo pipefail
@@ -111,6 +118,11 @@ jobs:
                    f"({'changed' if runtime_changed else 'unchanged'}).",
                    "Private historical replay: "
                    + ("RUN" if links else "NOT RUN (runtime sources unchanged; inputs not provided)") + "."]
+          delegation = binding["state_verification"].get("delegation")
+          if delegation:
+              lines += ["", "Bound independent delegated state review:",
+                        f"Mandate SHA-256: {delegation['grant_sha256']}.",
+                        f"Reviewer envelope SHA-256: {delegation['review_sha256']}."]
           if controls or proposals:
               lines += ["", "Control and baseline changes NOT exercised in this run (trusted main bytes were used);",
                         "they are proposals for the next trusted baseline and need independent review before merge:"]
@@ -186,4 +198,8 @@ jobs:
           [[ "$E1_TARGET_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
           state=failure
           [[ "$E1_JOB_STATUS" != success ]] || state=success
-          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$E1_TARGET_SHA"             -f state="$state" -f context='E1 Trusted Regression'             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+          description=
+          if [[ "$state" == success ]]; then
+            description=$(jq -r '.state_verification.delegation // empty | "delegated " + .grant_sha256 + ":" + .review_sha256' "$RUNNER_TEMP/e1-run/infra/trusted_binding.json")
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$E1_TARGET_SHA" -f description="$description" -f state="$state" -f context='E1 Trusted Regression'             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
