@@ -10,7 +10,7 @@
 
 ## 当前契约、任务和下一动作
 
-1. [唯一有效项目契约](02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10)给出使命、交付、知识效力、验收与双 Agent 职责。项目范围标识 JF-1.0 与语义数据版本分别登记。
+1. [唯一有效项目契约](02_SEMANTIC_CONTRACT.md#6-专业判断函数模型jf-10)给出使命、交付、知识效力、验收与双 Agent 职责。第 6 节中执行档位的现行运行条件见 [E1 v2.0 项目绑定](infra/OPERATIONS.md#e1-v20-项目绑定)。项目范围标识 JF-1.0 与语义数据版本分别登记。
 2. [正式状态](03_STATE.json)与[投影绑定](infra/state_projection.json)显示 Revision 26 / D033。P0、C1、W1、W2、C2 已接收。W3 继续 REVISION，W4 QUEUED。依据 [实施计划](01_IMPLEMENTATION_PLAN.md)执行 W3 原冻结口径。D031 的中枢字段对应历史发布及证据身份。
 3. [W3 原身份核对](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-IDENTITY.md)与[原判据回放摘要](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/W3-REPLAY.md)保存原 FAIL 及身份边界。[首次开发调用](deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_001/README.md)归档该次运行。当前可调用的开发候选见下方登记。
 4. [W2 冻结规格索引](deliveries/W2/W2_FINAL_ACCEPTANCE/frozen_spec_index.json)、[C2 运行接口](deliveries/C2/C2_CODEX_ENGINEER_001/INTERFACE.md)和[工程覆盖](infra/CONTRACT_COVERAGE.md)供核适用验收依据。旧公开投影及获准私有档案身份见[迁移索引](infra/migration_baseline.json)。
