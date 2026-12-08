@@ -17,11 +17,14 @@ def encoded(value):
 
 
 def acceptance_fixture():
+    files = {"deliveries/engineering/function.md": "e" * 64}
+    manifest_sha256 = sha256(json.dumps(files, separators=(",", ":")).encode()).hexdigest()
     return {
         "schema": "E1_ISSUE12_ACCEPTANCE_V1",
-        "function_manifest_sha256": "e" * 64,
+        "function_files": files,
+        "function_manifest_sha256": manifest_sha256,
         "integration_evidence_sha256": "f" * 64,
-        "deliveries": {scope: {"verdict": "PASS", "subject_sha256": ("e" if scope == "G5" else "a") * 64,
+        "deliveries": {scope: {"verdict": "PASS", "subject_sha256": manifest_sha256 if scope == "G5" else "a" * 64,
                                "receipt_sha256": sha256(scope.encode()).hexdigest()}
                        for scope in ("G0", "G1.1", "G1.2", "G2", "G3", "G4", "G5", "GR")},
         "capabilities": {name: {"verdict": "PASS", "scope": scope, "evidence_sha256": "c" * 64,
@@ -49,6 +52,7 @@ class ReleaseGateTests(unittest.TestCase):
         self.arguments = dict(tag="e1-v0.1.0", sha=self.sha, ref="refs/heads/main",
                               raw=self.raw, anchor=sha256(self.raw).hexdigest(),
                               state=self.state, receipt_raw=encoded(self.receipt),
+                              tracked_files=acceptance_fixture()["function_files"],
                               now=datetime(2026, 12, 7, 1, tzinfo=timezone.utc))
         self.branch = {"protected": True, "commit": {"sha": self.sha}}
         self.runs = {"workflow_runs": [{"head_sha": self.sha, "conclusion": "success",
@@ -110,6 +114,17 @@ class ReleaseGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release_gate.validate_authorization(**self.owner_arguments(
                 {**matrix, "integration_evidence_sha256": None}))
+
+    def test_release_binds_the_function_inventory_to_the_checked_in_files(self):
+        matrix = acceptance_fixture()
+        source_path = next(iter(matrix["function_files"]))
+        for files in ({}, {source_path: "f" * 64}):
+            with self.subTest(files=files), self.assertRaisesRegex(ValueError, "release commit"):
+                release_gate.validate_authorization(**{**self.owner_arguments(matrix), "tracked_files": files})
+        changed = {**matrix, "function_manifest_sha256": "f" * 64}
+        changed["deliveries"]["G5"]["subject_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "verified inventory"):
+            release_gate.validate_authorization(**self.owner_arguments(changed))
 
     def test_legacy_commander_cannot_publish_from_github(self):
         receipt = {k: v for k, v in self.receipt.items() if k != "issue12_acceptance"}

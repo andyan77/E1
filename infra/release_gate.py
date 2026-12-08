@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pipeline import integrity_tree  # noqa: E402
 from state_validation import OWNER, PUBLISHERS, _hash, _read, validate_validity  # noqa: E402
 
 
@@ -43,12 +44,24 @@ F03_EVIDENCE_SCOPES = {
 }
 
 
-def validate_issue12_acceptance(matrix, professional_receipt_sha256):
+def function_inventory_digest(files):
+    canonical = json.dumps(files, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return sha256(canonical.encode("utf8")).hexdigest()
+
+
+def validate_issue12_acceptance(matrix, professional_receipt_sha256, tracked_files):
     """Check coverage and evidence identities carried by the owner-bound receipt."""
     require(isinstance(matrix, dict) and matrix.get("schema") == "E1_ISSUE12_ACCEPTANCE_V1",
             "Owner release requires the Issue #12 final acceptance matrix")
     require(all(_hash(matrix.get(name)) for name in ("function_manifest_sha256", "integration_evidence_sha256")),
             "Issue #12 matrix must bind the function and its integrated use")
+    function_files = matrix.get("function_files")
+    require(isinstance(function_files, dict) and function_files
+            and all(_hash(digest) and tracked_files.get(path) == digest
+                    for path, digest in function_files.items()),
+            "Function inventory must match files in the release commit")
+    require(function_inventory_digest(function_files) == matrix["function_manifest_sha256"],
+            "Function manifest digest does not match its verified inventory")
     deliveries = matrix.get("deliveries")
     require(isinstance(deliveries, dict) and deliveries.keys() == ISSUE12_DELIVERIES,
             "Every Issue #12 delivery must appear exactly once")
@@ -74,7 +87,7 @@ def validate_issue12_acceptance(matrix, professional_receipt_sha256):
                 f"JF-1.0 capability {capability} lacks passing evidence in the required scope")
 
 
-def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, authority=OWNER, now=None):
+def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, tracked_files, authority=OWNER, now=None):
     """Check local bindings; callers supply an independently registered anchor.
 
     This function has no publishing or network side effects, so the allow path
@@ -109,7 +122,7 @@ def validate_authorization(*, tag, sha, ref, raw, anchor, state, receipt_raw, au
     require(len(task_ids)==len(set(task_ids)) and scope<=tasks.keys(),"Incomplete or duplicate release task scope")
     require(all(tasks[k]["status"]=="ACCEPTED" for k in scope),
             "Release scope has open professional or integration tasks")
-    validate_issue12_acceptance(receipt.get("issue12_acceptance"), record["professional_acceptance_sha256"])
+    validate_issue12_acceptance(receipt.get("issue12_acceptance"), record["professional_acceptance_sha256"], tracked_files)
     return record
 
 
@@ -141,9 +154,12 @@ def main():
     # Reject absent authorization before trying to read a not-yet-issued receipt.
     require(anchor and sha256(raw).hexdigest()==anchor,"No independently registered release authorization")
     authority=json.loads(Path("infra/state_projection.json").read_bytes())["authority"]
+    integrity_tree()
+    files = json.loads(Path("MANIFEST.json").read_bytes())["files"]
     validate_authorization(tag=tag,sha=sha,ref=os.environ["GITHUB_REF"],raw=raw,anchor=anchor,
                            state=json.loads(Path("03_STATE.json").read_bytes()),
-                           receipt_raw=Path("infra/formal_release_receipt.json").read_bytes(),authority=authority)
+                           receipt_raw=Path("infra/formal_release_receipt.json").read_bytes(),
+                           tracked_files={row["path"]: row["sha256"] for row in files}, authority=authority)
     statuses=api(f"commits/{sha}/statuses", {"per_page":100})
     trusted=next((s for s in statuses if s["context"]=="E1 Trusted Regression"),None)
     prefix=os.environ["GITHUB_SERVER_URL"]+"/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"

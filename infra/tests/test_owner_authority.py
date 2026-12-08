@@ -327,7 +327,7 @@ class OwnerReleaseGateTests(unittest.TestCase):
                        "release_bundle_manifest_sha256": digest(receipt_raw), "issued_at": ISSUED, "expires_at": EXPIRES,
                        "user_instruction": "合成测试：用户指示发布 e1-v0.1.0"}
         self.arguments = dict(tag="e1-v0.1.0", sha=sha, ref="refs/heads/main", state=self.state,
-                              receipt_raw=receipt_raw, authority=OWNER, now=NOW)
+                              receipt_raw=receipt_raw, tracked_files=matrix["function_files"], authority=OWNER, now=NOW)
 
     def run_gate(self, record, **overrides):
         raw = json.dumps(record, sort_keys=True).encode("utf8")

@@ -69,6 +69,7 @@
       "tests": [
         "test_release_gate.ReleaseGateTests.test_synthetic_allow_path_has_no_external_side_effects",
         "test_release_gate.ReleaseGateTests.test_owner_release_consumes_complete_issue12_acceptance",
+        "test_release_gate.ReleaseGateTests.test_release_binds_the_function_inventory_to_the_checked_in_files",
         "test_release_gate.ReleaseGateTests.test_legacy_commander_cannot_publish_from_github",
         "test_release_gate.ReleaseGateTests.test_missing_or_incorrect_independent_anchor",
         "test_release_gate.ReleaseGateTests.test_wrong_commit_tag_ref_or_version_is_rejected",
