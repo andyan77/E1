@@ -191,13 +191,13 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/README.md",
-      "sha256": "868e3340bfab4fad1bca3c811c6eee36ddcee1c5940bf6a7c052006075e2934c",
-      "bytes": 4709
+      "sha256": "c3f44d42d4739e3dcd4228a2a7c7c30d9b2e0b0a341c1890443cc438e49987c4",
+      "bytes": 4794
     },
     {
-      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/SOURCES.json",
-      "sha256": "993295ff5007fd78ecc9b8d02973fac3af207cbee73bdeee9ba19417531e4a65",
-      "bytes": 1905
+      "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/SOURCES.md",
+      "sha256": "9c8561f1a23b53852f44f6d5a46671e7083049efad9e074d2a043f335d4e59b8",
+      "bytes": 2296
     },
     {
       "path": "deliveries/ENGINEERING/E1_G1_PRINT_RELATIONS_001/TASK.md",

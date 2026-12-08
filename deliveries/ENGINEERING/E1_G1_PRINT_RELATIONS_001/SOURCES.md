@@ -1,3 +1,8 @@
+# 版画开发试验的馆藏输入原文
+
+以下代码块保存该次开发调用读取的 `SOURCES.json` 原字节，供随案复核和复跑。复跑时在隔离输入目录重建同名 JSON，取代码块开头下一行至结束标记之前的全部字节，包含最后一个换行。核对 SHA-256 为 `993295ff5007fd78ecc9b8d02973fac3af207cbee73bdeee9ba19417531e4a65`。
+
+```json
 [
   {
     "title": "Landscape with Three Gabled Cottages beside a Road",
@@ -64,3 +69,4 @@
     "iiif_image": "https://openaccess-cdn.clevelandart.org/1941.657/1941.657_web.jpg"
   }
 ]
+```
