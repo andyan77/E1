@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/workflows/formal-release.yml",
-      "sha256": "a3c6b70562c441c892565987cb358a43e59c8dba08a878bbece19eed82fe10d0",
-      "bytes": 1752
+      "sha256": "ed34bda23d134d3f35a532ab61022baa76e5795ab53577423bf7f40349d4c5e5",
+      "bytes": 1753
     },
     {
       "path": ".github/workflows/trusted-regression.yml",
@@ -36,8 +36,8 @@
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
-      "sha256": "a09b2a79a1cd8637f1cfd47509c5f5224e4b853ac0e4e8b76353d216e203cb76",
-      "bytes": 16611
+      "sha256": "206a12d4bd1533135940e426661ee01ad9a454b6558623d574d06cb4a3487af8",
+      "bytes": 17760
     },
     {
       "path": "02_SEMANTIC_CONTRACT.md",
@@ -401,8 +401,8 @@
     },
     {
       "path": "infra/control_inventory.json",
-      "sha256": "6f33868ca1722778e4831f61f35f518b3d94cefe8edbee125079660ed5fe952b",
-      "bytes": 12697
+      "sha256": "17a714ea5b4f2f2ef08ca9a2278dd3ef5b60c0ed7c6b70ed773807c5fe3cc9b2",
+      "bytes": 12894
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -451,8 +451,8 @@
     },
     {
       "path": "infra/release_gate.py",
-      "sha256": "54e999117fd1cc8efd2ddd0824259631ae7fc50b25d7e7633cae8eeeb6827d50",
-      "bytes": 6799
+      "sha256": "129183d0620aaf492a8dcf2a0a84d00f7f26878c8602c6dcf3bf18e313e75e6f",
+      "bytes": 9634
     },
     {
       "path": "infra/run_controls.py",
@@ -496,8 +496,8 @@
     },
     {
       "path": "infra/tests/test_owner_authority.py",
-      "sha256": "06e544c60e33eb7aec498552c571cbac27f87ef5617cc01a48bf371b58985424",
-      "bytes": 22250
+      "sha256": "b23712191c4681dd68a9dad4000cac7b5305dcefd7d67a3a00df87559ba6adca",
+      "bytes": 22440
     },
     {
       "path": "infra/tests/test_project_context.py",
@@ -506,8 +506,8 @@
     },
     {
       "path": "infra/tests/test_release_gate.py",
-      "sha256": "e9952753154627c30dae6782101d9977de7aa25f07500a075eab12be663fdf44",
-      "bytes": 7347
+      "sha256": "9fbc111795cec6d98ba2354e0834ccb624efb7b2b17c864201875c5bf44f45ca",
+      "bytes": 11741
     },
     {
       "path": "infra/tests/test_state_validation.py",

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Verify CTRL authorization, acceptance and exact-commit CI
+      - name: Verify owner authorization, acceptance and exact-commit CI
         env:
           GH_TOKEN: ${{ github.token }}
           E1_RELEASE_TAG: ${{ inputs.tag }}
