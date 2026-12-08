@@ -21,8 +21,8 @@
     },
     {
       "path": ".github/workflows/trusted-regression.yml",
-      "sha256": "e95179290e6894f0b52dc71a74b1e646f6b00879bf29ea7cc7a54747c1d63c7b",
-      "bytes": 11318
+      "sha256": "a720366b00c49c7223ed157765c3544730956305e6869a70c0670c5c801c0553",
+      "bytes": 12317
     },
     {
       "path": ".gitignore",
@@ -31,13 +31,13 @@
     },
     {
       "path": "00_START_HERE.md",
-      "sha256": "48ae5f0d5f2d6c41754a057d378ef581376e8164675ea185b14e05c8ccc3e904",
-      "bytes": 3852
+      "sha256": "e3e8f49c8140b73ed655db1859be36d1df44b2d581e8855077e541a57a04bff9",
+      "bytes": 4070
     },
     {
       "path": "01_IMPLEMENTATION_PLAN.md",
-      "sha256": "a09b2a79a1cd8637f1cfd47509c5f5224e4b853ac0e4e8b76353d216e203cb76",
-      "bytes": 16611
+      "sha256": "1a026d2b88a8f4b3b15f65adca432312beb8a0ce8e70462530863d93cd50f745",
+      "bytes": 17000
     },
     {
       "path": "02_SEMANTIC_CONTRACT.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "infra/OPERATIONS.md",
-      "sha256": "107b254cf033d1af45b20e5528c797d3f26208dafe2caf0705357bf462c0f16a",
-      "bytes": 15211
+      "sha256": "53ed7caf8efbb30816eb47d428ad701433d11814ff47120e17f1b4014e0cc960",
+      "bytes": 15508
     },
     {
       "path": "infra/assets.json",
@@ -303,6 +303,11 @@
       "path": "infra/checks/c2.py",
       "sha256": "cfce5421fec35324e0e65c463e55fe73e62ac86ff06e2e12df395816d1313a19",
       "bytes": 3286
+    },
+    {
+      "path": "infra/contracts/P0_BOUNDED_DELEGATION.md",
+      "sha256": "35508b64ed71dd409416429acd2862068827d8968b871332485f67dad898b50e",
+      "bytes": 5126
     },
     {
       "path": "infra/contracts/P1A_MIGRATION_BASELINE.md",
@@ -401,8 +406,8 @@
     },
     {
       "path": "infra/control_inventory.json",
-      "sha256": "6f33868ca1722778e4831f61f35f518b3d94cefe8edbee125079660ed5fe952b",
-      "bytes": 12697
+      "sha256": "750218070ff7500fcb90cabda239c368c21315a93b8ca5a5f495faf3459f6b79",
+      "bytes": 15016
     },
     {
       "path": "infra/formal-tag-ruleset.json",
@@ -413,6 +418,11 @@
       "path": "infra/historical_evidence.json",
       "sha256": "d677df2d9d4c7ec90995f36236b6e83348d2d1cb8ad0c4cace663f9b80c7215b",
       "bytes": 549
+    },
+    {
+      "path": "infra/merge_delegated_state.py",
+      "sha256": "65291b8cc195e95ba44b09d0d04bcc7b12c5b1fa58ac545b6d2f7f2036ce5772",
+      "bytes": 6816
     },
     {
       "path": "infra/migration/restore_task_fields.py",
@@ -465,14 +475,29 @@
       "bytes": 719
     },
     {
+      "path": "infra/sign_state_review.py",
+      "sha256": "d81d1165d9e32193f4d1b67e3f0072b07bc4baf99292a777e365059e9476f6b2",
+      "bytes": 5350
+    },
+    {
+      "path": "infra/state_delegation.json",
+      "sha256": "1fcccb05434fa11196f04a73f6bb5b22f33df07e992110c969b9193a099dfc41",
+      "bytes": 100
+    },
+    {
+      "path": "infra/state_delegation.py",
+      "sha256": "727a2272526a961fcc26e9ec5f04ebe5a4ccbff0502036015bf2ce1d86ab84fe",
+      "bytes": 18147
+    },
+    {
       "path": "infra/state_projection.json",
       "sha256": "86497ae9131bb2f3142297aaf77aa10343f93e44a2eb93cd246dd0aeca10f49c",
       "bytes": 479
     },
     {
       "path": "infra/state_validation.py",
-      "sha256": "214c03f4f79c96d7700bdc251403d1c20e4d09dd90ce237257bc7ce056cd0b8c",
-      "bytes": 29812
+      "sha256": "0f681410bf716131d096d2aa0a0f782e6e5e056348b7e87c940d31a6d80d9313",
+      "bytes": 31068
     },
     {
       "path": "infra/tests/fixtures/bootstrap/README.md",
@@ -495,6 +520,11 @@
       "bytes": 1368
     },
     {
+      "path": "infra/tests/test_delegated_merge.py",
+      "sha256": "e3e804f19910abad04e15e5f6557f064720e22b315a6cdda067e62d6b6ee36d3",
+      "bytes": 8929
+    },
+    {
       "path": "infra/tests/test_owner_authority.py",
       "sha256": "06e544c60e33eb7aec498552c571cbac27f87ef5617cc01a48bf371b58985424",
       "bytes": 22250
@@ -508,6 +538,11 @@
       "path": "infra/tests/test_release_gate.py",
       "sha256": "e9952753154627c30dae6782101d9977de7aa25f07500a075eab12be663fdf44",
       "bytes": 7347
+    },
+    {
+      "path": "infra/tests/test_state_delegation.py",
+      "sha256": "0fa37244b6879f94da870f514de6c5dbf7e5e90690748c81e7f170eaeb6a0e3f",
+      "bytes": 19541
     },
     {
       "path": "infra/tests/test_state_validation.py",
@@ -531,8 +566,8 @@
     },
     {
       "path": "infra/trusted_workspace.py",
-      "sha256": "c21384083c8220b5cc031d6071c89141fe9cc50dd8cfa7a0763ef8245a5360d4",
-      "bytes": 19995
+      "sha256": "d5bb564df0a31c51b7d0293bbd817a27ca9aa7a188f7711f07cb9e7df9096301",
+      "bytes": 22481
     },
     {
       "path": "infra/verification.py",

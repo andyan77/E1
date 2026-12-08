@@ -66,6 +66,10 @@ python3 -B "$verifier_checkout/infra/trusted_workspace.py" \
 
 本地装配默认标记 `LOCAL_REVIEW`，不能冒充远端已批准 main。只有 main 工作流使用 `PROTECTED_MAIN`。装配生成的 `infra/trusted_binding.json` 不提交 Git；它说明实际候选源码、可信登记、状态验证、未采纳控制变化及验证范围。
 
+## 有界委托候选
+
+见[独立 P0 候选](contracts/P0_BOUNDED_DELEGATION.md)和现行 D032。委托验证复用现有可信工作流及程序的正式状态序列。首次上线依独立复核的确切控制与所有者实际决定。真实资源、W4 READY 和正式发布沿各自权限。
+
 ## 合并与发布
 
 E1 采用仓库管理与独立审查分离。main 的分支保护要求通过 Pull Request、两项必需 CI 与审查问题解决，规则同样约束管理员。GitHub 的批准人数为 0，最后推送者审批要求关闭。保留禁止强推和删除 main 的设置。
