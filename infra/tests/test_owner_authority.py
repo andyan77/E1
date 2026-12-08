@@ -15,6 +15,8 @@ from infra.state_validation import (
     validate_projection, validate_projection_binding, validate_state,
 )
 
+from infra.tests.test_release_gate import acceptance_fixture
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import release_gate  # noqa: E402
 
@@ -315,15 +317,17 @@ class OwnerReleaseGateTests(unittest.TestCase):
         sha = "a" * 40
         self.state = {"state_revision": 26, "semantic_version": "0.2.0",
                       "tasks": [{"task_id": k, "status": "ACCEPTED"} for k in ("W3", "W4", "M1", "R1")]}
+        matrix = acceptance_fixture()
         receipt = {"state_revision": 26, "release_tag": "e1-v0.1.0",
-                   "professional_acceptance_sha256": "b" * 64, "verified_results_sha256": "c" * 64}
+                   "professional_acceptance_sha256": matrix["deliveries"]["G5"]["receipt_sha256"],
+                   "verified_results_sha256": "c" * 64, "issue12_acceptance": matrix}
         receipt_raw = json.dumps(receipt, sort_keys=True).encode("utf8")
         self.record = {"authority": OWNER, "status": "FORMAL_RELEASE_AUTHORIZED", "decision_id": "SYNTHETIC_TEST_ONLY",
                        "commit_sha": sha, "semantic_version": "0.2.0", **receipt,
                        "release_bundle_manifest_sha256": digest(receipt_raw), "issued_at": ISSUED, "expires_at": EXPIRES,
                        "user_instruction": "合成测试：用户指示发布 e1-v0.1.0"}
         self.arguments = dict(tag="e1-v0.1.0", sha=sha, ref="refs/heads/main", state=self.state,
-                              receipt_raw=receipt_raw, authority=OWNER, now=NOW)
+                              receipt_raw=receipt_raw, tracked_files=matrix["function_files"], authority=OWNER, now=NOW)
 
     def run_gate(self, record, **overrides):
         raw = json.dumps(record, sort_keys=True).encode("utf8")
@@ -344,7 +348,7 @@ class OwnerReleaseGateTests(unittest.TestCase):
                 self.run_gate(record)
         with self.assertRaisesRegex(ValueError, "quote the user instruction"):
             self.run_gate({**self.record, "user_instruction": " "})
-        with self.assertRaisesRegex(ValueError, "Unknown release authority"):
+        with self.assertRaisesRegex(ValueError, "No GitHub publishing authority"):
             self.run_gate(self.record, authority="SOMEONE")
 
 
