@@ -1,0 +1,221 @@
+{
+  "schema": "E1_JF_DEVELOPMENT_RECEIPT_1",
+  "version": "E1-JF-DEV-0.2",
+  "date": "2026-12-14",
+  "purpose": "G1.1/G1.2 complete candidate construction and development evidence; no production adoption",
+  "base_commit": "538c8073140af412e1dd3972cff27560323edb12",
+  "semantic_version": "0.2.0",
+  "artifacts": {
+    "CALL.md": {
+      "sha256": "ee0234eec2bc487a01bc6bfb73697867b3c3d3fcefd64a97eb6a02b12ef78050",
+      "bytes": 6294
+    },
+    "KE.md": {
+      "sha256": "4421accfeac379f3fe61d6fb0b10f0fc5a5d3068963f927d983d1f8dab485142",
+      "bytes": 3348
+    },
+    "KERNEL.md": {
+      "sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+      "bytes": 8089
+    },
+    "PROVENANCE.md": {
+      "sha256": "641d2c83f1dbf1be07967d456083614bcac14e416db8841eb15c953ef3a609fa",
+      "bytes": 6349
+    },
+    "README.md": {
+      "sha256": "f1eadab7770422340a0b0dbcde795aef4a81d25d2f3ec0e50dcd82861d34d03e",
+      "bytes": 4009
+    },
+    "VALIDATION.md": {
+      "sha256": "df053c096bf1856fa076b58e05ad8752a445dd75d33599eed9687ad9ca7550b6",
+      "bytes": 9395
+    },
+    "examples/README.md": {
+      "sha256": "c164999eba805c04959c60b04e2e10abe9af315e0dfb3c7ad4142e4d780d311a",
+      "bytes": 1392
+    },
+    "examples/request.json": {
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    "examples/work-a.txt": {
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    "examples/work-b.txt": {
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    "judge.py": {
+      "sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+      "bytes": 17040
+    },
+    "tests/test_judge.py": {
+      "sha256": "665f214950776f5797646bcb9cf7553ef656ace23394c7764524a465a59fde6f",
+      "bytes": 16382
+    }
+  },
+  "source_identity": {
+    "ke_source_commit": "4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198",
+    "ke_checked_main": "d86ee15e0c2f1c26ea847076a87d434ba6b58932",
+    "ke_consumer_commit": "ba9d56a53ab2ca747d035d573db07c90e4bbb6d6",
+    "ke_complete_reading": {
+      "inherited": 199,
+      "research": 768,
+      "unique": 967,
+      "missing": 0,
+      "identity_result": "PASS",
+      "research_maturity": "application_validation and external_peer_review NOT_RUN for all 768 research atoms"
+    },
+    "eval_checked_main": "7692b618f61b90b56ad1f1807694b1096b1169fc",
+    "eval_publicly_declared_contract": "EVAL-IC-1.1-rc.2",
+    "eval_full_controlled_contract_read": "NOT_VERIFIED"
+  },
+  "development": {
+    "kernel_sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+    "final_runner_sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+    "frozen_input_runner_sha256": "163cf1986d68765f5ebe049deec0684b4337b111a284411fa18e8f665bd2d9cd",
+    "candidate_construction": "PASS",
+    "public_example_prepare": "PASS",
+    "new_technical_controls": {
+      "result": "PASS",
+      "passed": 21,
+      "total": 21,
+      "nonauthor_review": "PASS"
+    },
+    "existing_technical_controls": {
+      "result": "PASS",
+      "passed": 110,
+      "total": 110,
+      "new_runtime_registered_in_harness": false
+    },
+    "native_startup_attempts": [
+      {
+        "result": "FAIL",
+        "exit_code": 1,
+        "elapsed_seconds": 5.147,
+        "professional_answer_returned": false
+      },
+      {
+        "result": "FAIL",
+        "exit_code": 1,
+        "elapsed_seconds": 6.758,
+        "professional_answer_returned": false
+      }
+    ],
+    "independent_script_native_execution": "NOT_VERIFIED",
+    "native_response_identity": "NOT_VERIFIED",
+    "host_comparison": {
+      "result": "PASS",
+      "scope": "five actual fresh-context read-only calls returned professional answers",
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "DEV01"
+      ],
+      "configuration": "same inherited host settings; exact response model unverified",
+      "known_development_families": [
+        "W1-V5-F11",
+        "W1-V5-F12"
+      ],
+      "families": 2,
+      "sessions": 5,
+      "tasks_per_session": 2,
+      "images_per_session": 7,
+      "within_session_dependence": true,
+      "no_formal_or_unseen_sample_count": true,
+      "fixed_ke_supply_sha256": "3117a86ba425d1bf128648b75ff8ff37a6466cbbafe069bd11a33f5c62a6ea31",
+      "fixed_ke_bytes": 23603,
+      "B_D_identical_supply": true,
+      "overall_winner": null,
+      "relative_total_kernel_gain": "NOT_VERIFIED",
+      "KE_marginal_gain": "NOT_VERIFIED",
+      "combined_gain": "NOT_VERIFIED",
+      "DEV01_relative_gain": "NOT_VERIFIED",
+      "early_additional_answer": "preserved separately; invocation chain NOT_VERIFIED; not part of frozen five-arm comparison"
+    },
+    "intervention": {
+      "result": "PASS",
+      "scope": "one known-family native PDF intervention; two nonauthor readers support a small local visual improvement with stated costs",
+      "predicted_before_build": true,
+      "no_intervention_control": true,
+      "independent_original_first_judgments": 2,
+      "reviewer_formal_qualification": "NOT_VERIFIED",
+      "causal_unit": "combined thumbnail size, spacing and caption organization",
+      "changed_pixels_outside_declared_region": 0,
+      "other_arms_equal_intervention_opportunity": false,
+      "audience_outcome": "NOT_VERIFIED",
+      "formal_G3": "NOT_VERIFIED"
+    },
+    "costs": {
+      "billable_tokens": null,
+      "total_usd": null,
+      "total_latency_seconds": null,
+      "kernel_text_bytes_added": 8114,
+      "efficiency_improvement": "NOT_VERIFIED"
+    }
+  },
+  "capabilities": {
+    "perception": "NOT_VERIFIED",
+    "professional_understanding": "NOT_VERIFIED",
+    "excellence_discrimination": "NOT_VERIFIED",
+    "multiple_dimensions_and_scales": "NOT_VERIFIED",
+    "diagnosis_and_causality": "NOT_VERIFIED",
+    "openness_and_generalization": "NOT_VERIFIED",
+    "stability_and_reliability": "NOT_VERIFIED",
+    "potential_and_forward_guidance": "NOT_VERIFIED"
+  },
+  "formal_acceptance": {
+    "G0": "NOT_VERIFIED",
+    "G1.1": "NOT_VERIFIED",
+    "G1.2": "NOT_VERIFIED",
+    "G2": "NOT_VERIFIED",
+    "G3": "NOT_VERIFIED",
+    "G4": "NOT_VERIFIED",
+    "G5": "NOT_VERIFIED",
+    "GR": "NOT_VERIFIED",
+    "trusted_main_module_registration": "NOT_VERIFIED",
+    "EVAL_live_integration": "NOT_VERIFIED",
+    "production_adoption": "NOT_VERIFIED"
+  },
+  "historical_preservation": {
+    "W3": "historical FAIL unchanged",
+    "W4": "v0.3 factual safeguards, C2 dependency and independent thresholds unchanged",
+    "DEV01": "original kernel and adoption pointers unchanged",
+    "project_state": "no formal state transition in this delivery"
+  },
+  "private_evidence": {
+    "file": "E1_DEV02_PRIVATE_EVIDENCE_20261214.zip",
+    "sha256": "25c9ab82f3efa2a5cdb632dd5740ea635e5b3291d089b3be823ffd19f0c8e8a6",
+    "bytes": 48220749,
+    "members": 139,
+    "integrity": "PASS",
+    "source_file_count": 138,
+    "visibility": "authorized private evidence",
+    "professional_acceptance": "NOT_VERIFIED"
+  },
+  "evidence_index": {
+    "research": "ke/reading-union.json",
+    "actual_inputs": "development-002/prepared/",
+    "actual_answers": "development-002/answers/",
+    "host_receipts": "development-002/host-run-receipts.json",
+    "early_answer_provenance": "development-002/early-answer-provenance.json",
+    "review_first_judgments": "development-002/review/reader-*-first.md",
+    "review_pair": "development-002/review/reader-*-pair.md",
+    "review_answers": "development-002/review/reader-*-answers.md",
+    "review_receipt": "development-002/review/review-receipt.json",
+    "prior_prediction": "development-002/intervention/prediction.md",
+    "actual_intervention": "development-002/intervention/intervention.pdf",
+    "control": "development-002/intervention/control.pdf",
+    "native_failure_receipts": [
+      "native-probe/receipt.json",
+      "native-probe-runtime-paths/receipt.json"
+    ],
+    "engineering_failure_and_repair": "runtime-engineering/review-revision-1/",
+    "baseline_controls": "verification/existing-controls.json"
+  },
+  "review_receipt_sha256": "e4ebc7ad9543efc90b63be0542d7350920753fe40e6386ab273fe7b368ce84bf",
+  "statement": "PASS for a limited artifact or development operation never substitutes for formal professional acceptance. Unexecuted or insufficiently evidenced conclusions remain NOT_VERIFIED."
+}
