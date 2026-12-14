@@ -245,6 +245,76 @@
       "bytes": 4055
     },
     {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/CALL.md",
+      "sha256": "ee0234eec2bc487a01bc6bfb73697867b3c3d3fcefd64a97eb6a02b12ef78050",
+      "bytes": 6294
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/KE.md",
+      "sha256": "4421accfeac379f3fe61d6fb0b10f0fc5a5d3068963f927d983d1f8dab485142",
+      "bytes": 3348
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/KERNEL.md",
+      "sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+      "bytes": 8089
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/PROVENANCE.md",
+      "sha256": "641d2c83f1dbf1be07967d456083614bcac14e416db8841eb15c953ef3a609fa",
+      "bytes": 6349
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/README.md",
+      "sha256": "f1eadab7770422340a0b0dbcde795aef4a81d25d2f3ec0e50dcd82861d34d03e",
+      "bytes": 4009
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/SHA256SUMS.txt",
+      "sha256": "db02f78c7f1a8dab080a505c6ddd002497e65ae70ddf0eb4ec0573af0db021a2",
+      "bytes": 1043
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/VALIDATION.md",
+      "sha256": "ddce831c4525f08694005de8393079b2e011bd78e47541d53050697a2f2ff508",
+      "bytes": 10054
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/README.md",
+      "sha256": "c164999eba805c04959c60b04e2e10abe9af315e0dfb3c7ad4142e4d780d311a",
+      "bytes": 1392
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/request.json",
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/work-a.txt",
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/work-b.txt",
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/judge.py",
+      "sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+      "bytes": 17040
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/receipt.json",
+      "sha256": "2ca8112f5e228de3e19a9c5768a634ef2577883c5b83da583bd9b8dbf4a84c31",
+      "bytes": 13350
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/tests/test_judge.py",
+      "sha256": "665f214950776f5797646bcb9cf7553ef656ace23394c7764524a465a59fde6f",
+      "bytes": 16382
+    },
+    {
       "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
       "sha256": "6516093cbeab1f9dca922896df59540602e6ede00ce7e0a96cbae3808b7313b7",
       "bytes": 2161

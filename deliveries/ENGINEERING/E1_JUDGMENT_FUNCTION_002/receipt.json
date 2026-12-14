@@ -1,10 +1,120 @@
 {
+  "template_status": "FILLED",
+  "task_id": "E1-ISSUE-12-G1.1-G1.2",
+  "submission_id": "E1_JUDGMENT_FUNCTION_002",
+  "base_revision": 26,
+  "semantic_version": "0.2.0",
+  "role": "EXECUTOR",
+  "runtime_model": null,
+  "session_label": "E1-G1.1-G1.2-DEV02-20261214",
+  "reviewer_type": null,
+  "reference_source_type": null,
+  "materials_read": [
+    "E1 pinned baseline contracts and authorized W1/W2 development originals",
+    "KE B043 current 967 complete atoms and authorized relations/roles/consumer",
+    "EVAL public README/AGENTS/PLAN/BUILD/interfaces; controlled private contract unavailable"
+  ],
+  "deliverables": [
+    "CALL.md",
+    "KE.md",
+    "KERNEL.md",
+    "PROVENANCE.md",
+    "README.md",
+    "SHA256SUMS.txt",
+    "VALIDATION.md",
+    "examples/README.md",
+    "examples/request.json",
+    "examples/work-a.txt",
+    "examples/work-b.txt",
+    "judge.py",
+    "tests/test_judge.py"
+  ],
+  "evidence_refs": [
+    "E1_DEV02_PRIVATE_EVIDENCE_20261214.zip",
+    "VALIDATION.md",
+    "PROVENANCE.md",
+    "KE.md",
+    "https://github.com/andyan77/E1/actions/runs/49422073075"
+  ],
+  "completed": "完整认知内核、最小调用入口及固定知识接口构建；五臂实际开发判断，一项原生作品改作，两份非作者开发评议；工程缺陷修复与回归。",
+  "checks": [
+    {
+      "name": "new technical controls",
+      "result": "PASS",
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "name": "existing controls",
+      "result": "PASS",
+      "passed": 110,
+      "total": 110
+    },
+    {
+      "name": "two actual native startup probes",
+      "result": "FAIL"
+    },
+    {
+      "name": "initial remote public inventory gate",
+      "result": "FAIL",
+      "run_id": 49422073075
+    },
+    {
+      "name": "relative professional gain and formal G2-G5/GR",
+      "result": "NOT_VERIFIED"
+    }
+  ],
+  "disagreements": [
+    "Five anonymous answers have no supported overall winner; one C modification has limited local support with unequal intervention opportunity.",
+    "An additional early answer selects F11 C; a justified different choice is retained and not converted to an error."
+  ],
+  "next_action": "独立审定既有 modules 登记所需运行路径、契约与验证入口；具备正常原生运行条件的工程环境用最终 judge.py 重新 prepare/run，保留响应身份、原件、事件和完整成本；相应独立方依冻结隔离与门槛开展正式核证。",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-14T23:46:08.533942+00:00",
+  "field_notes": {
+    "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
+    "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
+    "runtime_model": "填写实际执行窗口的模型名称及来源；工程工具另列于checks。",
+    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。",
+    "base_revision": "填本次实际接续的状态修订。",
+    "candidate_identity": "函数验证绑定候选原文、资源、实际模型及配置的确切字节或可核标识。",
+    "condition_refs": "按该任务列实际装载、观看、原件、过程、成本和独立回执依据。",
+    "acceptance_scope": "依项目契约 F07 记录本次实际核验的范围，保留负结果。"
+  },
+  "candidate_identity": {
+    "kernel_sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+    "runner_sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+    "frozen_trial_runner_sha256": "163cf1986d68765f5ebe049deec0684b4337b111a284411fa18e8f665bd2d9cd",
+    "knowledge_supply_sha256": "3117a86ba425d1bf128648b75ff8ff37a6466cbbafe069bd11a33f5c62a6ea31",
+    "actual_response_model": "NOT_VERIFIED"
+  },
+  "condition_refs": [
+    "development-002/frozen-experiment-host.json",
+    "development-002/host-run-receipts.json",
+    "development-002/comparison-costs.json",
+    "development-002/review/review-receipt.json",
+    "native-probe/receipt.json",
+    "native-probe-runtime-paths/receipt.json"
+  ],
+  "acceptance_scope": [
+    {
+      "scope": "candidate artifact construction and limited engineering controls",
+      "result": "PASS"
+    },
+    {
+      "scope": "independent script native execution",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "scope": "formal professional acceptance and production adoption",
+      "result": "NOT_VERIFIED"
+    }
+  ],
   "schema": "E1_JF_DEVELOPMENT_RECEIPT_1",
   "version": "E1-JF-DEV-0.2",
   "date": "2026-12-14",
   "purpose": "G1.1/G1.2 complete candidate construction and development evidence; no production adoption",
   "base_commit": "538c8073140af412e1dd3972cff27560323edb12",
-  "semantic_version": "0.2.0",
   "artifacts": {
     "CALL.md": {
       "sha256": "ee0234eec2bc487a01bc6bfb73697867b3c3d3fcefd64a97eb6a02b12ef78050",
@@ -27,8 +137,8 @@
       "bytes": 4009
     },
     "VALIDATION.md": {
-      "sha256": "df053c096bf1856fa076b58e05ad8752a445dd75d33599eed9687ad9ca7550b6",
-      "bytes": 9395
+      "sha256": "ddce831c4525f08694005de8393079b2e011bd78e47541d53050697a2f2ff508",
+      "bytes": 10054
     },
     "examples/README.md": {
       "sha256": "c164999eba805c04959c60b04e2e10abe9af315e0dfb3c7ad4142e4d780d311a",
@@ -217,5 +327,17 @@
     "baseline_controls": "verification/existing-controls.json"
   },
   "review_receipt_sha256": "e4ebc7ad9543efc90b63be0542d7350920753fe40e6386ab273fe7b368ce84bf",
-  "statement": "PASS for a limited artifact or development operation never substitutes for formal professional acceptance. Unexecuted or insufficiently evidenced conclusions remain NOT_VERIFIED."
+  "statement": "PASS for a limited artifact or development operation never substitutes for formal professional acceptance. Unexecuted or insufficiently evidenced conclusions remain NOT_VERIFIED.",
+  "public_ci_history": [
+    {
+      "candidate_commit": "cdffa7ee67f4eac8dca3ac854a88ecb6f93256c0",
+      "run_id": 49422073075,
+      "job_id": 152124809117,
+      "result": "FAIL",
+      "step": "G1 tracked files, versions and scope",
+      "error": "Manifest exact Git inventory",
+      "subsequent_steps": "skipped",
+      "remediation": "regenerate existing MANIFEST and use allowed .txt checksum suffix; verifier unchanged"
+    }
+  ]
 }
