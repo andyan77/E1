@@ -1,0 +1,273 @@
+{
+  "task_id": "G1",
+  "submission_id": "E1_G1_PRINT_RELATIONS_001",
+  "base_revision": 26,
+  "base_decision": "D033",
+  "base_commit": "c0d6ba84349f0480de7ac657fe1e3a75de6dd3e7",
+  "semantic_version": "0.2.0",
+  "role": "execution-agent",
+  "runtime_model": "Codex execution, Claude Code Opus 5.5 judgment and independent review as individually registered",
+  "reviewer_type": "MODEL",
+  "reference_source_type": "MODEL",
+  "candidate_identity": {
+    "current_kernel_sha256": "c697695ccb8b24df7b1b0b59fa68745efdd79738202cd9170403c16f50aceab8",
+    "incremental_resource_sha256": "608e15e4c10cfa0a6ca26313cd2c0ebad70d9d1f56496ab76b132018ee8bf725",
+    "frozen_inputs_and_conditions_manifest_sha256": "f09a15237ba15b29e3bbee050d0de0feafaa168706e1b78b94abde063876c5b6"
+  },
+  "materials_read": [
+    "TASK.md",
+    "SOURCES.json",
+    "A.jpg",
+    "B.jpg"
+  ],
+  "deliverables": [
+    "README.md",
+    "PRINT-RELATIONS.md",
+    "SOURCES.json",
+    "TASK.md",
+    "receipt.json"
+  ],
+  "condition_refs": {
+    "owner_effort_waiver": "Owner chat instruction, 2026-12-07. Applies to this E1 research run; actual model remains required.",
+    "first_seal_sha256": "f4dafb6ef7d3980c1d3b1b1e75536fcac3470e379afe31862b7d5d62fc0042fc",
+    "arms_seal_sha256": "091a16ba7f022f872dcfb98452052098e398654d2ea5c68dfe5621093cf90b3e",
+    "display_snapshot_sha256": "294caee2e0916ea2ef0345558619b998d8ce8699bd6d3e617ebb1ecdce575700",
+    "formal_w3_w4_sample_credit": 0
+  },
+  "checks": [
+    "Distinct six native sessions and full case reads",
+    "Identical source images and transmitted image bytes across the six sessions",
+    "Same observed eight rule input byte hashes in all three Claude Code review sessions",
+    "Separate first-judgment seal before any candidate judgment was opened to the reviewer"
+  ],
+  "acceptance_scope": [
+    {
+      "claim": "G1.2 callable: two specific V2 works",
+      "status": "OBSERVED"
+    },
+    {
+      "claim": "G1.1 bounded incremental effect in this development challenge",
+      "status": "FAIL"
+    },
+    {
+      "claim": "Rendered browser inspection of the two widths",
+      "status": "PASS"
+    },
+    {
+      "claim": "Formal G1.1, G1.2, G2 or G3; E1 production use; human audience effect",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "completed": "Three frozen-condition calls, independent first judgment, anonymous comparative review, and a separate actual display check",
+  "shared_read_proof": {
+    "source_images": {
+      "A.jpg": {
+        "input_sha256": "5968a583be2ac3f974e36491cfa404f5a689f433e8a78f19aa846bbbcd91ffeb",
+        "transmitted_image_sha256": [
+          "92a5ffeb1ad951996f56637f8ec08140bab7712adc55574ad58122c50484b91d"
+        ],
+        "image_result_type": true
+      },
+      "B.jpg": {
+        "input_sha256": "dd5762f3dbc8e9aa198d3cbd1c9353ad834d2efca68f619d016b5cf8071347ee",
+        "transmitted_image_sha256": [
+          "b8f214f59aa4713cc37e209c0317adb709448cda574136f9d369b6b3d2732180"
+        ],
+        "image_result_type": true
+      }
+    },
+    "independent_rules": {
+      "rules/ACCEPTANCE-G1.md": "0c545a15a1183c6327ddc23c2fef14ed75cdaa8b74aa57b3f6e098cf319e7609",
+      "rules/E1.md": "35ef436e32917b7e248fc5ef3cc79e27a272195b878f84653a014183b1cd0cce",
+      "rules/JF-CONTRACT.md": "63ee6af331a1fd2d114be70be2beede706281ee7f908dbaadd1c9754dc6b9266",
+      "rules/PROTOCOL.md": "7f4bc174ff2dfe13000f627a8154865e567a1616543ee1d850664ea45042655d",
+      "rules/REVIEW.md": "aedbd423e56e449748d1ff15e33e1c761d9748d1187027b51881047b02bebb8e",
+      "rules/acceptance.md": "a740407307548319aab4b5d543458fb03dc3199dd56d7babafff8fdfcff0a1f7",
+      "rules/ai-application-engineering.md": "2fd582339183c335836d1f6db0e7c5b03a9b3c2b823736afb164c59317039067",
+      "rules/independent-review.md": "ab3f359fe72f7c8adf5f1c33c45e8a762a95d0111f3529de71dd4300ed209dbf"
+    },
+    "task_sha256": "ee0a10bb4099077a2814f57efecce798ee9740b47918eb2b45f149374905c3c1",
+    "catalogue_sources_sha256": "993295ff5007fd78ecc9b8d02973fac3af207cbee73bdeee9ba19417531e4a65"
+  },
+  "runs": {
+    "first": {
+      "role": "independent first judgment",
+      "model": "claude-opus-5-5",
+      "cli_version": "2.1.292",
+      "session_id": "529594f1-88d0-451c-9da4-abd5c9d92a6e",
+      "configured_effort": "medium",
+      "observed_effort": null,
+      "duration_ms": 89611,
+      "provider_cost_estimate_usd": 0.41583559999999997,
+      "evidence_sha256": {
+        "answer": "d34fdff40df3e5b28112812ba8c91c76d60378247d9a264ff1ba31d0e075b5c7",
+        "raw_events": "29438010d997b1a880065334cf053929c69e000b80a3096ec2d869f9b0c843fc",
+        "run_receipt": "6ac7eb6efb106e409a2aa9cebc1c994e743d45fc419eee05f8023ff0c9886764"
+      },
+      "read_files": [
+        "A.jpg",
+        "B.jpg",
+        "SOURCES.json",
+        "TASK.md",
+        "rules/ACCEPTANCE-G1.md",
+        "rules/E1.md",
+        "rules/JF-CONTRACT.md",
+        "rules/PROTOCOL.md",
+        "rules/REVIEW.md",
+        "rules/acceptance.md",
+        "rules/ai-application-engineering.md",
+        "rules/independent-review.md"
+      ]
+    },
+    "native": {
+      "role": "strong native baseline",
+      "model": "claude-opus-5-5",
+      "cli_version": "2.1.292",
+      "session_id": "50c98b4e-1601-4529-be35-a5d8ae3e7a94",
+      "configured_effort": "medium",
+      "observed_effort": null,
+      "duration_ms": 65178,
+      "provider_cost_estimate_usd": 0.14704979999999998,
+      "evidence_sha256": {
+        "answer": "81d5aece730bd977687cb70e96597961de6801328aeacf04eef30e1b15612d4c",
+        "raw_events": "d2595704a9d6676aedb15c99e13e53e933ddf9a388a2fdf5c0b40e993c757737",
+        "run_receipt": "7086b62df56447fbf26fe521fb547ceb1f77dae2c9db1d4118a30f86822889c3"
+      },
+      "read_files": [
+        "A.jpg",
+        "B.jpg",
+        "SOURCES.json",
+        "TASK.md"
+      ]
+    },
+    "current": {
+      "role": "E1-JF-DEV-0.1",
+      "model": "claude-opus-5-5",
+      "cli_version": "2.1.292",
+      "session_id": "dedb5e47-3967-4c65-9ad8-efa26d78d6a0",
+      "configured_effort": "medium",
+      "observed_effort": null,
+      "duration_ms": 83746,
+      "provider_cost_estimate_usd": 0.1885418,
+      "evidence_sha256": {
+        "answer": "823e3a1f7eb30148b7a21f8e2b8d7412f6eee955b89e43e195d059852aaf1f24",
+        "raw_events": "8389c09ed6b4f885a742f3fdeba0587ba967fe3f8caf35cb15b8a3d08a1bf2bf",
+        "run_receipt": "b40ad28827f21ca4404d15dcf6fc9ec4d1cf915c2ddaa9c44ff0e7c6c74b2cd6"
+      },
+      "read_files": [
+        "A.jpg",
+        "B.jpg",
+        "KERNEL.md",
+        "SOURCES.json",
+        "TASK.md"
+      ],
+      "additional_material_sha256": {
+        "KERNEL.md": "c697695ccb8b24df7b1b0b59fa68745efdd79738202cd9170403c16f50aceab8"
+      }
+    },
+    "knowledge": {
+      "role": "E1-JF-DEV-0.1 plus print relations",
+      "model": "claude-opus-5-5",
+      "cli_version": "2.1.292",
+      "session_id": "fc259bd5-56a9-45e4-a53d-585b706d4ceb",
+      "configured_effort": "medium",
+      "observed_effort": null,
+      "duration_ms": 76408,
+      "provider_cost_estimate_usd": 0.1680212,
+      "evidence_sha256": {
+        "answer": "667ebb0cff9ea8aca662026489afb3dd6d40a8a6711aee269f524677f3fca4d0",
+        "raw_events": "b6273f8ca576857d4a0c04f14a1e3c8e8cdaf6bbc0f7d8f7166428c1efdedc51",
+        "run_receipt": "273d80d18b2ee84c61abdaf70432957072cf6f8c37eb465a984f411eb47802d4"
+      },
+      "read_files": [
+        "A.jpg",
+        "B.jpg",
+        "KERNEL.md",
+        "RESOURCE.md",
+        "SOURCES.json",
+        "TASK.md"
+      ],
+      "additional_material_sha256": {
+        "KERNEL.md": "c697695ccb8b24df7b1b0b59fa68745efdd79738202cd9170403c16f50aceab8",
+        "RESOURCE.md": "608e15e4c10cfa0a6ca26313cd2c0ebad70d9d1f56496ab76b132018ee8bf725"
+      }
+    },
+    "judge": {
+      "role": "anonymous comparative independent review",
+      "model": "claude-opus-5-5",
+      "cli_version": "2.1.292",
+      "session_id": "d74eef05-d227-4345-9ce9-45c449271845",
+      "configured_effort": "medium",
+      "observed_effort": null,
+      "duration_ms": 88884,
+      "provider_cost_estimate_usd": 0.538257,
+      "evidence_sha256": {
+        "answer": "07cdae310cd3f3d8ebe980d2e872f3631b5e310a84e001cfde26aa1e86945fba",
+        "raw_events": "860938c5227ec5be503d674129c4fecb24a86ab6dc30dff8e267165fff504010",
+        "run_receipt": "bcd288d354beecbef3ad15a9a3a804fc97a51b88d246bf8d015e38b1bc46f120"
+      },
+      "read_files": [
+        "A.jpg",
+        "B.jpg",
+        "FIRST.md",
+        "SOURCES.json",
+        "TASK.md",
+        "TRIAL.md",
+        "X.md",
+        "Y.md",
+        "Z.md",
+        "rules/ACCEPTANCE-G1.md",
+        "rules/E1.md",
+        "rules/JF-CONTRACT.md",
+        "rules/PROTOCOL.md",
+        "rules/REVIEW.md",
+        "rules/acceptance.md",
+        "rules/ai-application-engineering.md",
+        "rules/independent-review.md"
+      ],
+      "additional_material_sha256": {
+        "FIRST.md": "d34fdff40df3e5b28112812ba8c91c76d60378247d9a264ff1ba31d0e075b5c7",
+        "TRIAL.md": "506c159d5ea3c68a7817b481b5cf7c2e0274ab950ed2b4cc5a28d8c58d9c1a76",
+        "X.md": "667ebb0cff9ea8aca662026489afb3dd6d40a8a6711aee269f524677f3fca4d0",
+        "Y.md": "81d5aece730bd977687cb70e96597961de6801328aeacf04eef30e1b15612d4c",
+        "Z.md": "823e3a1f7eb30148b7a21f8e2b8d7412f6eee955b89e43e195d059852aaf1f24"
+      }
+    },
+    "display": {
+      "role": "separate independent display verification",
+      "model": "claude-opus-5-5",
+      "cli_version": "2.1.292",
+      "session_id": "20c6ac12-1502-4943-a9ec-2f3b422dcfa6",
+      "configured_effort": "medium",
+      "observed_effort": null,
+      "duration_ms": 59565,
+      "provider_cost_estimate_usd": 0.37593119999999997,
+      "evidence_sha256": {
+        "answer": "93991dd269b23475095491a430f6ab12a570d816d76ae82699d5122df8014915",
+        "raw_events": "b6a44255a573299e386c46851418abe103c261ca8011cece0f2a6860c36ce26d",
+        "run_receipt": "0f8498754a7e7646b045a3f117dbda69c05e880be07dfef8cb0cfdaa83f8826c"
+      },
+      "read_files": [
+        "A.jpg",
+        "B.jpg",
+        "DISPLAY.png",
+        "SOURCES.json",
+        "TASK.md",
+        "rules/ACCEPTANCE-G1.md",
+        "rules/E1.md",
+        "rules/JF-CONTRACT.md",
+        "rules/PROTOCOL.md",
+        "rules/REVIEW.md",
+        "rules/acceptance.md",
+        "rules/ai-application-engineering.md",
+        "rules/independent-review.md"
+      ],
+      "additional_material_sha256": {
+        "DISPLAY.png": "294caee2e0916ea2ef0345558619b998d8ce8699bd6d3e617ebb1ecdce575700"
+      }
+    }
+  },
+  "next_action": "Use the valid case as a V2 development regression. Select future independent unseen material under its own evidence and applicable acceptance conditions.",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-07T23:06:33+00:00"
+}
