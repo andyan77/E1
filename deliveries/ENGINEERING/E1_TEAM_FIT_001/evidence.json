@@ -257,6 +257,14 @@
    "after_review_study_sha256": "b39d6e0d0c9122c5c926ea41e46adc175f7df705798a1c3097fcaa8e13e4711e"
   },
   {
+   "id": "m13-loop",
+   "result": "NOT_PASSED",
+   "judged_by": "builder",
+   "manifest_sha256": "2db6f83b9b182282b26e0add744e6d36d729de886c9a7a80d8a486da9ae6c13e",
+   "files": 3293,
+   "study_sha256": "383e1daef189b083e32609a8d6f22b6ddd4add225b946d347f44478bc5e72b9b"
+  },
+  {
    "id": "trial-creative-brief",
    "result": "NOT_USABLE",
    "judged_by": "builder",
