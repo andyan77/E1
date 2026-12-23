@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import gate
@@ -46,25 +46,57 @@ class Gate(unittest.TestCase):
         self.assertIn('--strict-mcp-config', command)
         self.assertNotIn(str(self.root), run.call_args.kwargs['input'] + ' '.join(command))
 
+    def test_file_names_never_reach_a_reviewer(self):
+        with patch.object(gate, 'ask', side_effect=RuntimeError) as ask:
+            for call in (lambda: gate.quality(self.pictures[:2], 1), lambda: gate.product(self.pictures[:2], '资料', [self.pictures[5]], 1)):
+                self.assertRaises(RuntimeError, call)
+        for call in ask.call_args_list:
+            words = ' '.join(part['text'] for part in call.args[1] if part['type'] == 'text')
+            self.assertFalse([p for p in self.pictures if Path(p).stem in words])
+
+    def test_failure_shows_the_real_reason(self):
+        events = json.dumps({'type': 'result', 'is_error': True, 'result': 'API Error: 400 真正的原因'}, ensure_ascii=False)
+        done = Mock(returncode=1, stdout=events, stderr='无关的提示')
+        with patch.object(gate.subprocess, 'run', return_value=done), self.assertRaisesRegex(RuntimeError, '真正的原因'):
+            gate.ask('标准', [], gate.table(['01'], gate.record(why=gate.TEXT)))
+
+    def test_picture_is_shown_upright(self):
+        import base64
+        import io
+        from PIL import Image
+        side = Image.new('RGB', (40, 20))
+        exif = side.getexif()
+        exif[0x0112] = 6
+        side.save(self.root / 'phone.jpg', exif=exif)
+        sent = gate.picture(self.root / 'phone.jpg')['source']['data']
+        self.assertEqual(Image.open(io.BytesIO(base64.b64decode(sent))).size, (20, 40))
+
+    def test_requested_product_check_cannot_be_skipped(self):
+        (self.root / 'empty.txt').write_text(' \n', encoding='utf-8')
+        argv = ['gate.py', str(self.root / 'out'), self.pictures[0], '--product', str(self.root / 'empty.txt'), '--ref', self.pictures[1]]
+        with patch.object(sys, 'argv', argv), patch.object(gate, 'gate') as run, self.assertRaises(SystemExit):
+            gate.main()
+        run.assert_not_called()
+        self.assertFalse((self.root / 'out').exists())
+
     def fake(self, levels, wrong=()):
         """按图片内容认图，验证打乱编号后结果仍回到正确的图。"""
         size = {gate.picture(p)['source']['data']: p for p in self.pictures}
         self.seat = 0
 
         def ask(system, content, schema):
-            listed = schema['properties'].get('pictures', schema)['required']
+            listed = schema['required']
             named, label = {}, None
             for part in content:
                 if part['type'] == 'text':
                     label = part['text'].split()[-1]
                 elif label in listed:
                     named[label] = size[part['source']['data']]
-            if 'group' not in schema['properties']:
+            if system == gate.PRODUCT:
                 return {i: dict(verdict='错' if p in wrong else '对', wrong='袖型' if p in wrong else '', unclear='')
                         for i, p in named.items()}
             self.seat += 1
-            return dict(pictures={i: dict(level=levels(p, self.seat), why=p, gap='') for i, p in named.items()},
-                        group=dict(level='可用', gap=''))
+            return {i: dict(level=levels(p, self.seat), why=p, gap='') for i, p in named.items()}
         return patch.object(gate, 'ask', side_effect=ask)
 
     def test_batches_shuffle_and_lower_level_wins(self):
@@ -79,7 +111,6 @@ class Gate(unittest.TestCase):
         with self.fake(levels):
             result = gate.gate(self.pictures)
         self.assertEqual(list(result['pictures']), self.pictures)
-        self.assertEqual(len(result['groups']), 2)
         for p, row in result['pictures'].items():
             self.assertEqual([s['why'] for s in row['seats']], [p, p])
             self.assertIsNone(row['product'])

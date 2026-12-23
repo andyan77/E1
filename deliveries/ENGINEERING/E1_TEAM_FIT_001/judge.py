@@ -327,8 +327,10 @@ def run(directory: Path, model: str | None = None, timeout: float = 180, effort:
     (directory / "events.jsonl").write_bytes(stdout)
     (directory / "stderr.txt").write_bytes(stderr)
     observed, answer = observe(stdout.decode("utf-8", "replace"), stderr.decode("utf-8", "replace"))
-    (directory / "answer.md").write_text(answer, encoding="utf-8")
     completed_ok = error is None and exit_code == 0 and observed["last_turn"]["completed"] and all(map(recovered, observed["event_errors"]))
+    # Only a completed run owns the answer path; text from a broken run is kept under a name that says so.
+    if completed_ok or answer:
+        (directory / ("answer.md" if completed_ok else "partial-answer.md")).write_text(answer, encoding="utf-8")
     executable_digest, executable_digest_error = None, None
     if executable:
         try:

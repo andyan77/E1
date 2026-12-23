@@ -285,7 +285,8 @@ class TransportControls(unittest.TestCase):
              patch.object(judge.subprocess, "Popen", return_value=process):
             result = judge.run(path)
         self.assertEqual(result["transport_result"], "FAIL")
-        self.assertEqual((path / "answer.md").read_text(), "SYNTHETIC second partial")
+        self.assertFalse((path / "answer.md").exists())
+        self.assertEqual((path / "partial-answer.md").read_text(), "SYNTHETIC second partial")
         self.assertEqual(result["observed"]["last_turn"], {"index": 2, "completed": False, "answer_present": True})
 
     def test_last_turn_must_have_its_own_answer_and_completion(self):
