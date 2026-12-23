@@ -242,8 +242,11 @@
   },
   {
    "id": "m11-coat",
-   "result": "IN_PROGRESS",
-   "pictures_manifest_sha256": "2bd0584ed3a8770f897cf3748cad53c636da0d66e5891749981fba3648f49eeb"
+   "result": "NOT_PASSED",
+   "judged_by": "builder under owner delegation",
+   "manifest_sha256": "7c43fd9078599e2cda647363d9096cb3e3194b067c8ab82e4aebff739a324996",
+   "files": 57,
+   "study_sha256": "e0ba78771725fce4ba3c8aa5b9e3c75aa3ec41f4904fb0692789f00736eb1d4e"
   }
  ]
 }

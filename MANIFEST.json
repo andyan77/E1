@@ -251,13 +251,13 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/README.md",
-      "sha256": "fd83ae15f1742c877564c284f459b8220dfdf05b61c9461b353d672b9a8d72de",
-      "bytes": 3224
+      "sha256": "b328d0be8f33a20f812b8b35087fa808b870a9ac4ae16d3e1fcaed3f6fba262d",
+      "bytes": 3336
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/ROUNDS.md",
-      "sha256": "74c4909d2fd6b8fac1a00fc7bcbdd50679772071672781585255645441f08263",
-      "bytes": 5357
+      "sha256": "40ffcf86a4cc9cc96d5962cdffb2d4085a24967c81256b86ae5e5bb6754c1f62",
+      "bytes": 5942
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/e1.py",
@@ -266,13 +266,13 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/evidence.json",
-      "sha256": "8ca48cd027eb0a375f7bc25058f800cfb2a0c9aff17245e807ace8020b51f187",
-      "bytes": 10752
+      "sha256": "074619ade84ce84ba4ec5dfcf2040804f685ba298a33a1fdf69155277424c6b3",
+      "bytes": 10895
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate/README.md",
-      "sha256": "fc6a1f7b6420c628f8ab3468f09706492c50de44ecb74808efba3b954beb4ff9",
-      "bytes": 1015
+      "sha256": "ee64067e99cc74684cd0ca75a937b7c4da121830fb46aa38cefa6d497aae4209",
+      "bytes": 1112
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate/product.md",
