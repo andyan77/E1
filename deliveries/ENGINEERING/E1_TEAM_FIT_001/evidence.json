@@ -293,6 +293,41 @@
    "study_sha256": "46b0a52a02792f1c2a055a6469b4eeb60fc3e5a8ed2393aad45c14063fbd5bfc"
   },
   {
+   "id": "m17-award",
+   "result": "NOT_PASSED",
+   "judged_by": "published jury and expert ratings; computed locally",
+   "manifest_sha256": "9c162499dd3f70ee822d9e9d462f8a8d1cd7f844f9406d0cd0cc01140069d448",
+   "files": 14,
+   "study_sha256": "bde3d4aabf9e8a8b264b0f463505974689197cad593736f7101d927408ba3ff6"
+  },
+  {
+   "id": "m18-native",
+   "result": "BASELINE_BELOW_CEILING_LINE",
+   "scope": "native model only, general artwork; does not sign S2 or S3",
+   "judged_by": "published expert ratings",
+   "manifest_sha256": "0914bd8d1eafb3bbff9248ef027dc04528db14940b11239d9da690260a5e2b3b",
+   "files": 3617,
+   "study_sha256": "2d849a2a7bde6eb9722d47d12c25f72a3bbc7002b79f5b2f6323514cd2c4c9e7"
+  },
+  {
+   "id": "m19-social",
+   "result": "PASSED_ONE_ROUND",
+   "scope": "public Xiaohongshu fashion titles, click rates at least 1.5x apart; does not sign S2 or S3",
+   "judged_by": "recorded impressions and clicks; reviewed by fresh sessions",
+   "manifest_sha256": "5226180a450eada08709869d54f67c9f68bdc7de015a42ae73fa51d08ceee02a",
+   "files": 1516,
+   "study_sha256": "82ff851d851c59b0154d353d7c2a0626c87029bb4564613069cb984a9b6d8319"
+  },
+  {
+   "id": "m20-knowledge",
+   "result": "NOT_PASSED_WITH_GAIN_EVIDENCE",
+   "scope": "team rules from an exported text; does not sign S3",
+   "judged_by": "two model judges against the rule text; reviewed by fresh sessions",
+   "manifest_sha256": "8bb8b091fe33209813ede531677c9641c91ad85c27f5978da3488c5155c77e5c",
+   "files": 12817,
+   "study_sha256": "82ef47cea8ea0233abb3632c0661893be07353ef406421c811ec9190e253e6da"
+  },
+  {
    "id": "trial-creative-brief",
    "result": "NOT_USABLE",
    "judged_by": "builder",
