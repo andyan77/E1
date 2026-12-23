@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""视觉把关：两名互不相通的评审都判“对标头部品牌”，并且商品没有疑点，才放行。
+"""视觉把关：拦下水准不够或商品画错的图。
+
+两名互不相通的评审只要有一名没判“对标头部品牌”，或指出商品画错，就拦下。
+没拦下只表示没发现问题，不证明达到头部品牌水准，也不证明商品全对。
 
 用法: gate.py 新目录 图片... [--product 商品说明.txt --ref 商品图...]
 结果写入 新目录/result.json，并打印中文小结。任何一次调用失败、漏图或模型不符都报错退出，不给部分结论。
@@ -120,10 +123,10 @@ def gate(pictures, text=None, refs=()):
             seats = [seat[p] for seat in looks[n]]
             errors = [seat[p] for seat in facts[n]] if facts else []
             wrong = [e['wrong'] or '未写明' for e in errors if e['verdict'] == '错']
-            # 取两席中较低的一档；任何一席指出商品错误都不放行。“可用”只说明没有明显毛病，也不放行。
+            # 取两席中较低的一档。“可用”只说明没有明显毛病，也拦下。
             level = min((s['level'] for s in seats), key=LEVELS.index)
-            rows[p] = dict(released=level == LEVELS[-1] and not wrong, level=level, seats=seats,
-                           product=None if not text else '需核对' if wrong else '相符', product_wrong=wrong,
+            rows[p] = dict(blocked=level != LEVELS[-1] or bool(wrong), level=level, seats=seats,
+                           product_checked=bool(text), product_wrong=wrong,
                            product_unclear=[e['unclear'] for e in errors if e['unclear']])
     return dict(schema='E1_VISUAL_GATE_1', model=MODEL, pictures=rows)
 
@@ -154,7 +157,11 @@ def main():
     a.out.mkdir(parents=True)
     (a.out / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     for p, r in result['pictures'].items():
-        print(f"{'放行' if r['released'] else '不放行'}  {Path(p).name}  水准：{r['level']}  差距：{r['seats'][0]['gap']}" + (f"  商品需核对：{'；'.join(r['product_wrong'])}" if r['product_wrong'] else ''))
+        print(f"{'拦下' if r['blocked'] else '没拦下'}  {Path(p).name}  水准：{r['level']}  差距：{r['seats'][0]['gap']}")
+        if r['product_wrong']:
+            print(f"      商品画错：{'；'.join(r['product_wrong'])}")
+        if r['product_unclear'] and not r['blocked']:
+            print(f"      商品看不清、需自己核对：{'；'.join(r['product_unclear'])}")
 
 
 if __name__ == '__main__':

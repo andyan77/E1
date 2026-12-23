@@ -251,10 +251,10 @@
   {
    "id": "m12-command",
    "result": "FIRST_RUN_NOT_PASSED_CONFIRMATION_PASSED",
-   "manifest_sha256": "46bd137e61e633e6558e5516f97db552fc8bc9f5c2226440ca6d38d12fd8fd2f",
-   "files": 584,
+   "manifest_sha256": "39aa92b7c2807471f771a6885d945c2296db76b4ccaa9580cdffc87209a99904",
+   "files": 615,
    "study_sha256": "ce1a8906d6bc8b405e39dd68f503f25f89d9a3224a2a92ba7dca462fc2322079",
-   "after_review_study_sha256": "950cb229259d43b0e3e440709129a3c0298001d874f18c7e0265ff35ed7071f3"
+   "after_review_study_sha256": "b39d6e0d0c9122c5c926ea41e46adc175f7df705798a1c3097fcaa8e13e4711e"
   }
  ]
 }

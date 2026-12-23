@@ -26,6 +26,8 @@ def ask(brief, out, files=()):
     for f in (rules, brief, *files):
         if not Path(f).is_file():
             raise SystemExit(f'找不到文件：{f}')
+        if not Path(f).read_bytes().strip():
+            raise SystemExit(f'文件是空的：{f}')
     out.parent.mkdir(parents=True, exist_ok=True)
     materials = [dict(id=f'附件{n}-{Path(f).stem}', path=str(Path(f).resolve())) for n, f in enumerate(files, 1)]
     materials.append(dict(id='本团队现行内部口径', path=str(Path(rules).resolve()), media_type='text/plain'))

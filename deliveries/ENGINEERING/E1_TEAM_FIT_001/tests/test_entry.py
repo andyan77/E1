@@ -49,6 +49,15 @@ class Entry(unittest.TestCase):
         self.assertEqual(request['materials'][-1]['path'], str(rules.resolve()))
         self.assertIn('口径二', (self.root / 'b/input/prompt.txt').read_text(encoding='utf-8'))
 
+    def test_empty_file_is_refused_before_anything_is_written(self):
+        full, empty = self.root / 'full.txt', self.root / 'empty.txt'
+        full.write_text('内容', encoding='utf-8')
+        empty.write_text(' \n', encoding='utf-8')
+        for rules, brief, files in ((empty, full, []), (full, empty, []), (full, full, [empty])):
+            with patch.dict(os.environ, {'E1_TEAM_RULES': str(rules)}), self.assertRaisesRegex(SystemExit, '文件是空的'):
+                e1.ask(brief, self.root / 'c', files)
+        self.assertFalse((self.root / 'c.request.json').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

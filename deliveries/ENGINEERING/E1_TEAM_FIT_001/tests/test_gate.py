@@ -54,6 +54,16 @@ class Gate(unittest.TestCase):
             words = ' '.join(part['text'] for part in call.args[1] if part['type'] == 'text')
             self.assertFalse([p for p in self.pictures if Path(p).stem in words])
 
+    def test_what_could_not_be_checked_is_shown(self):
+        import contextlib
+        import io
+        row = dict(blocked=False, level='对标', seats=[dict(gap='')], product_checked=True, product_wrong=[], product_unclear=['袖缝被遮住'])
+        out = io.StringIO()
+        with patch.object(sys, 'argv', ['gate.py', str(self.root / 'out'), self.pictures[0]]), contextlib.redirect_stdout(out), \
+             patch.object(gate, 'gate', return_value=dict(pictures={self.pictures[0]: row})):
+            gate.main()
+        self.assertIn('需自己核对：袖缝被遮住', out.getvalue())
+
     def test_failure_shows_the_real_reason(self):
         events = json.dumps({'type': 'result', 'is_error': True, 'result': 'API Error: 400 真正的原因'}, ensure_ascii=False)
         done = Mock(returncode=1, stdout=events, stderr='无关的提示')
@@ -113,20 +123,20 @@ class Gate(unittest.TestCase):
         self.assertEqual(list(result['pictures']), self.pictures)
         for p, row in result['pictures'].items():
             self.assertEqual([s['why'] for s in row['seats']], [p, p])
-            self.assertIsNone(row['product'])
+            self.assertFalse(row['product_checked'])
         self.assertEqual(result['pictures'][low]['level'], '挡下')
-        self.assertEqual([p for p in self.pictures if not result['pictures'][p]['released']], [low])
+        self.assertEqual([p for p in self.pictures if result['pictures'][p]['blocked']], [low])
 
     def test_product_error_needs_checking(self):
         few, bad = self.pictures[:3], self.pictures[1]
         with self.fake(lambda p, seat: '对标', wrong=(bad,)):
             rows = gate.gate(few, '资料', [self.pictures[5]])['pictures']
-        self.assertEqual([rows[p]['product'] for p in few], ['相符', '需核对', '相符'])
-        self.assertEqual([rows[p]['released'] for p in few], [True, False, True])
+        self.assertEqual([bool(rows[p]['product_wrong']) for p in few], [False, True, False])
+        self.assertEqual([rows[p]['blocked'] for p in few], [False, True, False])
 
     def test_no_obvious_fault_is_not_enough(self):
         with self.fake(lambda p, seat: '可用'):
-            self.assertFalse(any(r['released'] for r in gate.gate(self.pictures)['pictures'].values()))
+            self.assertTrue(all(r['blocked'] for r in gate.gate(self.pictures)['pictures'].values()))
 
 
 if __name__ == '__main__':

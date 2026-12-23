@@ -1,4 +1,4 @@
-{"note": "M12 三次运行的逐张结论。放行规则：两席都判对标且商品无疑点；product_flags 为 null 表示该次没有核对商品。图片与评语只留本机。", "pictures": {
+{"note": "M12 三次运行的逐张结论。拦下规则：有一席没判对标，或商品被指出画错；product_flags 为 null 表示该次没有核对商品。图片与评语只留本机。", "pictures": {
  "new_A1": {"first": {"seats": ["对标", "对标"], "product_flags": 2}, "confirmation": {"seats": ["对标", "对标"], "product_flags": 2}, "final": {"seats": ["对标", "对标"], "product_flags": null}}, 
  "new_A2": {"first": {"seats": ["对标", "对标"], "product_flags": 0}, "confirmation": {"seats": ["可用", "对标"], "product_flags": 0}, "final": {"seats": ["可用", "对标"], "product_flags": null}}, 
  "new_A3": {"first": {"seats": ["可用", "可用"], "product_flags": 1}, "confirmation": {"seats": ["对标", "对标"], "product_flags": 0}, "final": {"seats": ["可用", "挡下"], "product_flags": null}}, 
