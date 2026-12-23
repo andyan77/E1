@@ -20,6 +20,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import judge
+
 MODEL = 'claude-opus-5-6'
 LEVELS = ['挡下', '可用', '对标']
 BATCH = 12
@@ -143,9 +146,9 @@ def main():
     for f in [*a.pictures, *a.ref, *([a.product] if a.product else [])]:
         if not f.is_file():
             raise SystemExit(f'找不到文件：{f}')
-    text = a.product.read_text(encoding='utf-8').strip() if a.product else None
-    if a.product and not text:
+    if a.product and not judge.readable(a.product.read_bytes()):
         raise SystemExit(f'商品说明是空的：{a.product}')
+    text = a.product.read_text(encoding='utf-8') if a.product else None
     if len({p.resolve() for p in a.pictures}) != len(a.pictures):
         raise SystemExit('有重复的图片')
     if a.out.exists():

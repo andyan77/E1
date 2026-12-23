@@ -82,7 +82,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(Image.open(io.BytesIO(base64.b64decode(sent))).size, (20, 40))
 
     def test_requested_product_check_cannot_be_skipped(self):
-        (self.root / 'empty.txt').write_text(' \n', encoding='utf-8')
+        (self.root / 'empty.txt').write_text('\ufeff\u3000\n', encoding='utf-8')
         argv = ['gate.py', str(self.root / 'out'), self.pictures[0], '--product', str(self.root / 'empty.txt'), '--ref', self.pictures[1]]
         with patch.object(sys, 'argv', argv), patch.object(gate, 'gate') as run, self.assertRaises(SystemExit):
             gate.main()

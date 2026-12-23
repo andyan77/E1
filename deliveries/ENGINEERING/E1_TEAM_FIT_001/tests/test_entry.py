@@ -52,10 +52,11 @@ class Entry(unittest.TestCase):
     def test_empty_file_is_refused_before_anything_is_written(self):
         full, empty = self.root / 'full.txt', self.root / 'empty.txt'
         full.write_text('内容', encoding='utf-8')
-        empty.write_text(' \n', encoding='utf-8')
-        for rules, brief, files in ((empty, full, []), (full, empty, []), (full, full, [empty])):
-            with patch.dict(os.environ, {'E1_TEAM_RULES': str(rules)}), self.assertRaisesRegex(SystemExit, '文件是空的'):
-                e1.ask(brief, self.root / 'c', files)
+        for blank in ('', ' \n', '\u3000\n', '\ufeff', '\u200b'):
+            empty.write_text(blank, encoding='utf-8')
+            for rules, brief, files in ((empty, full, []), (full, empty, []), (full, full, [empty])):
+                with patch.dict(os.environ, {'E1_TEAM_RULES': str(rules)}), self.assertRaisesRegex(SystemExit, '文件是空的'):
+                    e1.ask(brief, self.root / 'c', files)
         self.assertFalse((self.root / 'c.request.json').exists())
 
 

@@ -50,6 +50,11 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def readable(data):
+    """At least one visible character. Spaces of any width, a lone BOM and zero-width marks do not count."""
+    return any(c.isprintable() and not c.isspace() for c in data.decode("utf-8", "ignore"))
+
+
 def require(ok: bool, detail: str) -> None:
     if not ok:
         raise ValueError(detail)
