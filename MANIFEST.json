@@ -245,6 +245,66 @@
       "bytes": 4055
     },
     {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/KERNEL.md",
+      "sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+      "bytes": 8089
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/README.md",
+      "sha256": "fd83ae15f1742c877564c284f459b8220dfdf05b61c9461b353d672b9a8d72de",
+      "bytes": 3224
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/ROUNDS.md",
+      "sha256": "74c4909d2fd6b8fac1a00fc7bcbdd50679772071672781585255645441f08263",
+      "bytes": 5357
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/e1.py",
+      "sha256": "ab0d3cba068d1e332102a71c16d87bbe8ff8e0c5ce9b2b0f09ce90bb4e8f2eeb",
+      "bytes": 1924
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/evidence.json",
+      "sha256": "8ca48cd027eb0a375f7bc25058f800cfb2a0c9aff17245e807ace8020b51f187",
+      "bytes": 10752
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate/README.md",
+      "sha256": "fc6a1f7b6420c628f8ab3468f09706492c50de44ecb74808efba3b954beb4ff9",
+      "bytes": 1015
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate/product.md",
+      "sha256": "1b0ebb76c44e64340e47992ea4152ec14b07903884c42b3e9668504c3adbfe14",
+      "bytes": 1183
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate/quality-with-references.md",
+      "sha256": "5dcabb112ad3c2dc430cb520aa072b3d8a93c539dedcc0ca96c51fe979c50046",
+      "bytes": 1570
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate/quality.md",
+      "sha256": "bfeb0be9e84542b435851fa03f8f34816a794c7e6eff23f65129b92e66b08a6d",
+      "bytes": 1524
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/judge.py",
+      "sha256": "5ef50c74f9e1b64c2b8e8ae8eb8e635268bdd85cfea6b0fdf772cb8866a53f1f",
+      "bytes": 21625
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/tests/test_entry.py",
+      "sha256": "23c9973c7cc6d2eda4d7a011dd2dd3c4156d9c5aa9076473b82325ce0ec866eb",
+      "bytes": 2305
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/tests/test_judge.py",
+      "sha256": "c248a9be85cf8d7a66c3db71af7fd232b1a058f2f71a8fee33f801c61df019b6",
+      "bytes": 19521
+    },
+    {
       "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
       "sha256": "6516093cbeab1f9dca922896df59540602e6ede00ce7e0a96cbae3808b7313b7",
       "bytes": 2161
