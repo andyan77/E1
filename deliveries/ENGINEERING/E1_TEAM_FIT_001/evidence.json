@@ -255,6 +255,22 @@
    "files": 615,
    "study_sha256": "ce1a8906d6bc8b405e39dd68f503f25f89d9a3224a2a92ba7dca462fc2322079",
    "after_review_study_sha256": "b39d6e0d0c9122c5c926ea41e46adc175f7df705798a1c3097fcaa8e13e4711e"
+  },
+  {
+   "id": "trial-creative-brief",
+   "result": "NOT_USABLE",
+   "judged_by": "builder",
+   "manifest_sha256": "823f691a04ab4bd78ba8566b80dc87cea4d65fbfe1c2396715f39511b5beb39f",
+   "files": 5,
+   "study_sha256": "936d50dc3960eece2f559dbac902d3d4e8cf47423f3259d787d2af9467c57552"
+  },
+  {
+   "id": "trial-draft-audit",
+   "result": "PASSED",
+   "judged_by": "builder",
+   "manifest_sha256": "11f662cf9132f99c657a0be14472d6a0546cd77db6e44e9137a95426f6ebe1af",
+   "files": 8,
+   "study_sha256": "b423ba5077da46841c01740b023a160fdf11e08105d683ac4458a7dec9839c93"
   }
  ]
 }

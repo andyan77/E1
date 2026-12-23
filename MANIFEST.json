@@ -261,13 +261,13 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/README.md",
-      "sha256": "be6cfc4f5ac79969a529f4e64406df0c149ad64770c48bfb4bb655d4ade74cf1",
-      "bytes": 4944
+      "sha256": "57aa5765b7296de4c23ddd387a4a1bc7b4d11f978ea6e1700058ffdbb7b8e0a3",
+      "bytes": 6276
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/ROUNDS.md",
-      "sha256": "344e77456963ac15f32931cdcf7219b17743b87df0cc7aaf082d9066cb1f6b2f",
-      "bytes": 9646
+      "sha256": "5100a65927189f0914fe9d1c8525ced1fbfa570c53e0295b7cfb074b34a8aa3b",
+      "bytes": 11468
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/e1.py",
@@ -276,8 +276,8 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/evidence.json",
-      "sha256": "c3c66aca679b68eb96caa82bba1ca1309f7ff274db1f247c0f90f4332ccd9f77",
-      "bytes": 11278
+      "sha256": "851e03a038698f8995929f9b9357e9b439b58c842c4850298a03ffa080c5d225",
+      "bytes": 11845
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate.py",
