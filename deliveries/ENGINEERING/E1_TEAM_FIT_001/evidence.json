@@ -194,7 +194,8 @@
    "manifest_sha256": "ee347a998dd91dcca8656ac315e0c627f490a45bf65debcd831a8809f1e5d5e1",
    "files": 333,
    "manifest_before_cleanup_sha256": "5e83862baaecb2a782e29eddbd3a52d2cf1efe1fc4a04b01381c74a94e2aea51",
-   "study_sha256": "f8606b6712b01b0fdb62fa3a0012323915c69c48d13406247d280f1f751c6396"
+   "study_sha256": "f8606b6712b01b0fdb62fa3a0012323915c69c48d13406247d280f1f751c6396",
+   "voided": "2026-12-23 owner: local cases are not valid test material"
   },
   {
    "id": "m5-real",
@@ -202,7 +203,8 @@
    "manifest_sha256": "ebb4b85f34a7da31d8878a451d772c2624a3d474021873c76036904a77223cbe",
    "files": 844,
    "manifest_before_cleanup_sha256": "da19c8cfd192a990c14a8c497b391b4d390aee6c889f295b10218f287fa63c11",
-   "study_sha256": "659aeb6a64c7f39a4bce99826c54c5d8cef4e2c3f4a949d399cfd0e8fbc64c32"
+   "study_sha256": "659aeb6a64c7f39a4bce99826c54c5d8cef4e2c3f4a949d399cfd0e8fbc64c32",
+   "voided": "2026-12-23 owner: local cases are not valid test material"
   },
   {
    "id": "m6-direction",
@@ -258,11 +260,37 @@
   },
   {
    "id": "m13-loop",
-   "result": "NOT_PASSED",
+   "result": "PARTLY_VOID_REST_NOT_PASSED",
    "judged_by": "builder",
-   "manifest_sha256": "2db6f83b9b182282b26e0add744e6d36d729de886c9a7a80d8a486da9ae6c13e",
+   "manifest_sha256": "1d26b34f6055a47ddb3612f3f5a8044c0cc60bb31f469832f8496b3895976667",
    "files": 3293,
-   "study_sha256": "383e1daef189b083e32609a8d6f22b6ddd4add225b946d347f44478bc5e72b9b"
+   "study_sha256": "21d0b5e2d1ca2816d2cb7d9de3792bbe772fa54bb9cb6a746af5ca3a7575dbaa"
+  },
+  {
+   "id": "m14-outcome",
+   "result": "PASSED_ONE_ROUND",
+   "scope": "public headline click experiments only; does not sign S2 or S3",
+   "judged_by": "recorded clicks; recomputed by a fresh session",
+   "manifest_sha256": "9f66b77c78613e45faf72018505c7aa850d0f64e4cd4d2d1860361f8de6138c8",
+   "files": 2337,
+   "study_sha256": "6d669ef7da4502bbc61600d84b7f306a245d30d3d3f5b6a21d32151bd3b45972"
+  },
+  {
+   "id": "m15-taobao",
+   "result": "PASSED_ONE_ROUND",
+   "scope": "public clothing ad image click pairs only; does not sign S2 or S3",
+   "judged_by": "recorded clicks; recomputed by a fresh session",
+   "manifest_sha256": "fa1f26c7f0d0548bacf001a4db2ec8aece04f78323de1b6202dcc5f02c11931e",
+   "files": 6463,
+   "study_sha256": "3bbf7a44931428efb1815b545d4a1e6f933d4e37923c2e3479eff86ec3659bf0"
+  },
+  {
+   "id": "m16-level",
+   "result": "NOT_PASSED",
+   "judged_by": "brand provenance and list price; computed locally",
+   "manifest_sha256": "ebf9e87b2eaa81bc12f626a393eb906360ce5dd78b9816b51f40b97fe93ccd79",
+   "files": 17,
+   "study_sha256": "46b0a52a02792f1c2a055a6469b4eeb60fc3e5a8ed2393aad45c14063fbd5bfc"
   },
   {
    "id": "trial-creative-brief",
@@ -270,7 +298,8 @@
    "judged_by": "builder",
    "manifest_sha256": "823f691a04ab4bd78ba8566b80dc87cea4d65fbfe1c2396715f39511b5beb39f",
    "files": 5,
-   "study_sha256": "936d50dc3960eece2f559dbac902d3d4e8cf47423f3259d787d2af9467c57552"
+   "study_sha256": "936d50dc3960eece2f559dbac902d3d4e8cf47423f3259d787d2af9467c57552",
+   "voided": "2026-12-23 owner: local cases are not valid test material"
   },
   {
    "id": "trial-draft-audit",
@@ -278,7 +307,8 @@
    "judged_by": "builder",
    "manifest_sha256": "11f662cf9132f99c657a0be14472d6a0546cd77db6e44e9137a95426f6ebe1af",
    "files": 8,
-   "study_sha256": "b423ba5077da46841c01740b023a160fdf11e08105d683ac4458a7dec9839c93"
+   "study_sha256": "b423ba5077da46841c01740b023a160fdf11e08105d683ac4458a7dec9839c93",
+   "voided": "2026-12-23 owner: local cases are not valid test material"
   }
  ]
 }
