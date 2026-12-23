@@ -247,6 +247,13 @@
    "manifest_sha256": "7c43fd9078599e2cda647363d9096cb3e3194b067c8ab82e4aebff739a324996",
    "files": 57,
    "study_sha256": "e0ba78771725fce4ba3c8aa5b9e3c75aa3ec41f4904fb0692789f00736eb1d4e"
+  },
+  {
+   "id": "m12-command",
+   "result": "FIRST_RUN_NOT_PASSED_CONFIRMATION_PASSED",
+   "manifest_sha256": "f4bde04e0b668defe1743b27f4b5845a91327db5271912a64f9ad85b1b1ee356",
+   "files": 13,
+   "study_sha256": "ce1a8906d6bc8b405e39dd68f503f25f89d9a3224a2a92ba7dca462fc2322079"
   }
  ]
 }
