@@ -1,6 +1,6 @@
 {
  "schema": "E1_LOCAL_EVIDENCE_INDEX_1",
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "formal_state": "revision 26 unchanged",
  "scope": "Development evidence held locally. Digests identify the sealed manifests; they do not prove professional effect.",
  "cleanup": "2026-12-22 removed rebuildable pictures, input copies and run logs. manifest_before_cleanup lists everything that existed before; manifest lists what is kept.",
@@ -195,7 +195,7 @@
    "files": 333,
    "manifest_before_cleanup_sha256": "5e83862baaecb2a782e29eddbd3a52d2cf1efe1fc4a04b01381c74a94e2aea51",
    "study_sha256": "f8606b6712b01b0fdb62fa3a0012323915c69c48d13406247d280f1f751c6396",
-   "voided": "2026-12-23 owner: local cases are not valid test material"
+   "status": "not relied on; the 2026-12-23 voiding reason was withdrawn on 2026-12-24 because the works are external"
   },
   {
    "id": "m5-real",
@@ -204,7 +204,7 @@
    "files": 844,
    "manifest_before_cleanup_sha256": "da19c8cfd192a990c14a8c497b391b4d390aee6c889f295b10218f287fa63c11",
    "study_sha256": "659aeb6a64c7f39a4bce99826c54c5d8cef4e2c3f4a949d399cfd0e8fbc64c32",
-   "voided": "2026-12-23 owner: local cases are not valid test material"
+   "voided": "material came from old projects in the local system; not relied on (wording corrected 2026-12-24)"
   },
   {
    "id": "m6-direction",
@@ -328,13 +328,31 @@
    "study_sha256": "82ef47cea8ea0233abb3632c0661893be07353ef406421c811ec9190e253e6da"
   },
   {
+   "id": "kernel-exam-1",
+   "result": "S2_NOT_VERIFIED_S3_FAIL",
+   "scope": "kernel and self-selected knowledge on 24 pairs of published external works; development ruling only, does not sign S2 or S3",
+   "judged_by": "GPT-6.2 Sol and Claude Opus 5.5, blind; recomputed by fresh sessions",
+   "manifest_sha256": "340d95591c98892032cdc18a9dafa1bb6c4d3744d8f0e52879fc802b1a721595",
+   "files": 297,
+   "study_sha256": "e18fdf7c85cd5e2714ed9d3826a3ffc4239dcd5b53e7c9af39f6989bca205696"
+  },
+  {
+   "id": "kernel-exam-2",
+   "result": "S2_FAIL_S3_FAIL",
+   "scope": "same question on 20 further pairs with same-effort and no-knowledge controls; development ruling only, does not sign S2 or S3",
+   "judged_by": "GPT-6.2 Sol and Claude Opus 5.5, blind; recomputed by fresh sessions",
+   "manifest_sha256": "bfc440245091d5358360c7423af0a296755d864ae1a2d31362a5b78ec05f4e7c",
+   "files": 189,
+   "study_sha256": "2dbb54427c8a27d63b1c87271465e0bdefc7fe4f6955308fed696a8ed7c2d2f2"
+  },
+  {
    "id": "trial-creative-brief",
    "result": "NOT_USABLE",
    "judged_by": "builder",
    "manifest_sha256": "823f691a04ab4bd78ba8566b80dc87cea4d65fbfe1c2396715f39511b5beb39f",
    "files": 5,
    "study_sha256": "936d50dc3960eece2f559dbac902d3d4e8cf47423f3259d787d2af9467c57552",
-   "voided": "2026-12-23 owner: local cases are not valid test material"
+   "voided": "material came from old projects in the local system; not relied on (wording corrected 2026-12-24)"
   },
   {
    "id": "trial-draft-audit",
@@ -343,7 +361,7 @@
    "manifest_sha256": "11f662cf9132f99c657a0be14472d6a0546cd77db6e44e9137a95426f6ebe1af",
    "files": 8,
    "study_sha256": "b423ba5077da46841c01740b023a160fdf11e08105d683ac4458a7dec9839c93",
-   "voided": "2026-12-23 owner: local cases are not valid test material"
+   "voided": "material came from old projects in the local system; not relied on (wording corrected 2026-12-24)"
   }
  ]
 }
