@@ -261,18 +261,23 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/README.md",
-      "sha256": "76f6af24a03681a17111d1f83f29c9b5ffbde12f85c5ef3e503497e466f9b0e9",
-      "bytes": 12109
+      "sha256": "9cc9be7c3060a17b718bc6c74b982a81724380b2e93ebb05b9ea3a752410e037",
+      "bytes": 14044
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/ROUNDS.md",
-      "sha256": "19b4bd59dc9cc6514845f35953719dc4caf2d3056ee7dc88987eb13e3945faef",
-      "bytes": 28830
+      "sha256": "7d78cacf6d6e99f703888d2a471ae4cc0d5cd90b2dd4d6205295c3a4d77d1981",
+      "bytes": 33815
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/S2-S3.md",
-      "sha256": "18a5daa14fa09d1c1f2a647980c524e233ca766c424e39b347cfbfe40b7e2fc0",
-      "bytes": 12050
+      "sha256": "8290cb830664c147a3e0ed15ac5c07c97a694e204e721e89ca47ffbabd204ec8",
+      "bytes": 12887
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/check.py",
+      "sha256": "df5b6eb17d43a326bc27313ae5bbc6a792dacc323cb27f836f2e1436d276a173",
+      "bytes": 14399
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/e1.py",
@@ -281,8 +286,8 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/evidence.json",
-      "sha256": "ad4a0cb967d570f9e674b9877bb2c1df46c2aa354cfa5d2a2bf3a67d501f822c",
-      "bytes": 16296
+      "sha256": "09c2ceca161a49110d65101cdee04bd6b477e1b452f71ccab73161061f200b09",
+      "bytes": 17827
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/gate.py",
@@ -291,13 +296,18 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/judge.py",
-      "sha256": "80ebf04fddc2f61c419e0de762d2f64a08130403aeeec8ea80c9adb4ecacecd7",
-      "bytes": 22033
+      "sha256": "7cba75d54eb664d4063dfaefa72631e02bd18d9b628b830e71f7e4b348e5058c",
+      "bytes": 22107
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/pick.py",
       "sha256": "6ad370267efffeddd47239797ae55dce99973303394afa2aa5fdaa1dacb2c076",
       "bytes": 4616
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/tests/test_check.py",
+      "sha256": "a61cd866bc06223758af88dd577339b3daf372a4ac5d30b2ed984b86ba9e152c",
+      "bytes": 8725
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/tests/test_entry.py",
@@ -311,8 +321,8 @@
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/tests/test_judge.py",
-      "sha256": "7fa8924bc14786478bfbb485cf8d25808e95c1cab31bda3d9ae06387047f157b",
-      "bytes": 19585
+      "sha256": "08056f18a79eb5bd01964fdf7f1cfde380a0694ca9b3373c36f0c362d31f1300",
+      "bytes": 19923
     },
     {
       "path": "deliveries/ENGINEERING/E1_TEAM_FIT_001/tests/test_pick.py",

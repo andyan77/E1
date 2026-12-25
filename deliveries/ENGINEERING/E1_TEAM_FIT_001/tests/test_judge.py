@@ -83,6 +83,14 @@ class TransportControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mismatch"):
             judge.verify_prepared(path)
 
+    def test_webp_is_sent_as_a_picture(self):
+        from PIL import Image
+        Image.new("RGB", (2, 2)).save(self.root / "view.webp")
+        self.request["materials"][1]["path"] = "view.webp"
+        self.save()
+        _, bindings = self.prepare("A")
+        self.assertEqual(bindings["materials"][1]["media_type"], "image/webp")
+
     def test_rejects_expected_hash_mismatch_before_writing(self):
         self.request["materials"][0]["sha256"] = "0" * 64
         self.save()

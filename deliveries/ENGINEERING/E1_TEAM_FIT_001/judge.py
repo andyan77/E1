@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 LEGACY = HERE.parent / "E1_JUDGMENT_FUNCTION_001" / "KERNEL.md"
 ARMS = {"A": (None, False), "B": (None, True), "C": ("current", False),
         "D": ("current", True), "DEV01": ("legacy", False)}
+mimetypes.add_type("image/webp", ".webp")  # Python 3.10 does not know it
 IMAGES = {"image/png", "image/jpeg", "image/webp"}
 COMMON = ("请依据下列实际对象、任务和材料，充分运用你的专业知识与判断能力完成任务。"
           "按实际需要组织答案，给出影响决定的作品证据、专业取舍及成立条件。"

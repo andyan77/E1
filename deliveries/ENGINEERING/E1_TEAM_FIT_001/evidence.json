@@ -346,6 +346,33 @@
    "study_sha256": "2dbb54427c8a27d63b1c87271465e0bdefc7fe4f6955308fed696a8ed7c2d2f2"
   },
   {
+   "id": "knowledge-and-real-choices-1",
+   "result": "NO_VERIFIED_NEW_JUDGMENT",
+   "scope": "deep knowledge read against published external works; archive listing made after the study; does not sign S2 or S3",
+   "judged_by": "fresh Claude Opus 5.6 sessions against the originals",
+   "manifest_sha256": "13a6c54737129c73f264e1f5359d5033482e8b068a758115e9bf0f339560cebe",
+   "files": 86,
+   "study_sha256": "6d41df8e7f9c6224222fdf0c58ef26a9381399de12dd0a5fcbc306a67888da10"
+  },
+  {
+   "id": "knowledge-and-real-choices-2",
+   "result": "NO_GAIN_IN_CHOICE",
+   "scope": "15 scored published jury decisions, seven conditions, Claude Opus 5.6 only; archive listing made after the study; does not sign S2 or S3",
+   "judged_by": "published jury decisions; counted by program",
+   "manifest_sha256": "2256fc15db62eddab46b4a83fc7839290ba8782bbf92a89d948665d64fa4233e",
+   "files": 521,
+   "study_sha256": "843528ee31a9fa9181d452fc5c1c85a5df04a9bd71ffd9c91f7cff56b492089b"
+  },
+  {
+   "id": "self-check-list",
+   "result": "NOT_PASSED",
+   "scope": "check.py prompts answered by Claude Opus 5.6 sessions; GPT-6.2 Sol not run, and the model field in the archived records is only the command default; archive listing made after the test; does not sign S2 or S3",
+   "judged_by": "fresh Claude Opus 5.6 sessions against the originals",
+   "manifest_sha256": "e411b5c292abfbf872947a36fd0c20b1e61cde0a570a2c9ae536cf6c91fc4bac",
+   "files": 623,
+   "study_sha256": "2dc332b3a673128704b41e56d391f5d75ee458d4bcff89ec3c5dd66613f42496"
+  },
+  {
    "id": "trial-creative-brief",
    "result": "NOT_USABLE",
    "judged_by": "builder",
