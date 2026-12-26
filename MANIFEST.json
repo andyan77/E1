@@ -400,14 +400,29 @@
       "bytes": 5869
     },
     {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/PLAN-S2-S3.md",
+      "sha256": "be6f8bdffc206e9e264468a1ebd7c1d906a3073ccfe05474e5d1e3fbd78be40d",
+      "bytes": 8913
+    },
+    {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/PLAN.md",
       "sha256": "03431eaa8b8c1f2f501ba034cbcd92bfea5d50212fc7bb1dd77d2801f877b6b3",
       "bytes": 7118
     },
     {
       "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/README.md",
-      "sha256": "175cf4873d2eb6cf4f96db6c3c23eb96181e44e39f810209704a2dcef25e52e8",
-      "bytes": 1960
+      "sha256": "04f64c1ce3b08b104fe8846a450a07b4e4315e8d3c952abb930782ff06b4c091",
+      "bytes": 2217
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/RESULT.md",
+      "sha256": "5b8735e1531e9ebce65ddfa9b407610221cdde574d009395f389dc0d80988698",
+      "bytes": 3749
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/receipt.json",
+      "sha256": "2866285df845ef997578c5b64b1371fd680db37e3f3393d8628a1b7fe3d293b2",
+      "bytes": 2683
     },
     {
       "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
