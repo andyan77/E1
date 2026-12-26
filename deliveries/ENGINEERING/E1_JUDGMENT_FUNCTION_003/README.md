@@ -27,7 +27,7 @@ python3 -B judge.py e1 examples/request.json --out /仓库外/新目录
 
 **输入**是一个 `E1_J_INPUT_1` JSON：`c` 写任务和情境，`x` 写判断对象，两者都用普通的话或自由结构；`materials` 逐件列出作品（`id`、`path`，可加 `stage`、`viewing_conditions`、`version`、`source`、`sha256`）。支持 UTF-8 文本和 PNG/JPEG/WebP。不用给知识编号，也不用选料。音频、视频目前只能给如实标明的替代视图，不能冒充完整作品。
 
-**输出**：`answer.md` 是判断；`record.json` 是知识决定、依据、影响和版本；`1-judge/` 到 `4-revise/` 是每步的实际输入、事件和原始答复；`supply-N/` 是当次实际读到的知识。
+**输出**：`answer.md` 是判断；`record.json` 是知识决定、依据、影响和版本；`1-judge/` 到 `4-revise/` 是每步的实际输入、事件和原始答复。任务、作品和 K 只在开头读一次，后面每步都用这一份，运行中改动原文件不会混进来；`supply-N/` 是当次实际读到的知识。
 
 调用方要读 `knowledge.status`。没有 KE 或接口失败时，函数仍交出仅凭 K 的判断，退出码为 0，状态写明 `UNAVAILABLE` 或 `CALL_FAILED`，不能当作“它决定不用知识”。第一步判断本身失败时没有答案，退出码为 2。
 

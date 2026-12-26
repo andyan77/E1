@@ -24,7 +24,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "E1-JF-003-r1"
+VERSION = "E1-JF-003-r2"
 HERE = Path(__file__).resolve().parent
 FACTS = (("stage", "阶段"), ("viewing_conditions", "观看条件"), ("version", "版本"), ("source", "来源"))
 LEGACY = HERE.parent / "E1_JUDGMENT_FUNCTION_001" / "KERNEL.md"
@@ -115,17 +115,16 @@ def plain(value) -> str:
     return value if isinstance(value, str) else encoded(value).decode("utf-8").strip()
 
 
-def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path | None = None, *, extra=(), ask: str = ""):
-    """The kernel is the model's instructions; task, works and resources are the prompt.
-    extra and ask are used only by the e1 steps and are bound through the prompt digest."""
-    request_path, destination = Path(request_path).resolve(), Path(destination).resolve()
-    request = read_json(request_path)
+def load(request_path: Path, arm: str, kernel_path: Path | None = None) -> dict:
+    """Read the request, works, resources and kernel once; every later step uses these bytes."""
+    request_path = Path(request_path).resolve()
+    request_data = request_path.read_bytes()
+    request = json.loads(request_data.decode("utf-8"))
     require(isinstance(request, dict) and request.get("schema") == "E1_J_INPUT_1",
             "schema must be E1_J_INPUT_1")
     require("x" in request and "c" in request, "x and c are required")
     require(request.get("semantic_version", "0.2.0") == "0.2.0", "unknown semantic_version")
     require(arm in ARMS, "unknown arm")
-    require(not destination.exists(), "output directory already exists; use a new directory")
     core, use_resources = ARMS[arm]
     require(kernel_path is None or core == "current", "kernel override applies only to C/D")
     materials = load_files(request.get("materials", []), request_path.parent, "materials")
@@ -133,7 +132,22 @@ def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path |
     require(not use_resources or bool(resources), "B/D require explicit frozen resource files")
     kernel = ((kernel_path or HERE / "KERNEL.md").resolve() if core == "current"
               else LEGACY if core == "legacy" else None)
-    kernel_data = kernel.read_bytes() if kernel else None
+    return {"request": request, "request_sha256": sha(request_data), "arm": arm, "materials": materials,
+            "resources": resources, "kernel_data": kernel.read_bytes() if kernel else None,
+            "runner_sha256": sha(Path(__file__).read_bytes())}
+
+
+def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path | None = None):
+    return stage(load(request_path, arm, kernel_path), destination)
+
+
+def stage(loaded: dict, destination: Path, *, extra=(), ask: str = ""):
+    """The kernel is the model's instructions; task, works and resources are the prompt.
+    extra and ask are used only by the e1 steps and are bound through the prompt digest."""
+    destination = Path(destination).resolve()
+    require(not destination.exists(), "output directory already exists; use a new directory")
+    request, arm, kernel_data = loaded["request"], loaded["arm"], loaded["kernel_data"]
+    materials, resources = loaded["materials"], loaded["resources"]
     context = {key: request[key] for key in ("task_id", "family_id", "material_version") if key in request}
     context.update(x=request["x"], c=request["c"])
     parts = ["# 任务\n" + plain(request["c"]), "\n# 判断对象\n" + plain(request["x"])]
@@ -148,8 +162,7 @@ def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path |
     instructions = (ROLE + ("\n\n" + kernel_data.decode("utf-8") if kernel_data else "") + "\n").encode("utf-8")
     bindings = {"schema": "E1_J_PREPARED_1", "runner_version": VERSION, "arm": arm,
                 "semantic_version": "0.2.0", "created_at": now(),
-                "request_sha256": sha(request_path.read_bytes()),
-                "runner_sha256": sha(Path(__file__).read_bytes()),
+                "request_sha256": loaded["request_sha256"], "runner_sha256": loaded["runner_sha256"],
                 "role_sha256": sha(ROLE.encode()), "context_sha256": sha(encoded(context)),
                 "materials": [v[0] for v in materials], "resources": [v[0] for v in resources],
                 "kernel": {"path": "kernel.md", "sha256": sha(kernel_data)} if kernel_data is not None else None,
@@ -398,14 +411,14 @@ KE_FILES = {  # KE release B043 and its registered consumer interface at af610c0
 MAX_GAPS, MAX_PICKS, MAX_FOUND, MAX_MORE = 3, 6, 4, 3
 EFFECTS = ("价值发现", "因果诊断", "专业取舍", "发展判断", "撤回")
 
-NEED = '''上面有委托、作品和你已经写好的判断，还有一份专业知识目录。这一步不改判断，只决定要不要去读知识。
+NEED = '''上面有委托、作品和你已经写好的判断，还有一份专业知识目录。这一步不改判断，只决定要不要去找知识。
 
-回到判断本身找两种地方：一种是作品和你已有的认识还定不下来，而它会影响结论、原因或改法；一种是说得很顺，却可能看错或看漏，值得让专业知识来反驳。目录里只有标题，标题沾边不是理由；你已经清楚的道理，不必再找一篇来印证；材料没有给出的事实，专业知识也补不了。
+回到判断本身找两种地方：一种是作品和你已有的认识还定不下来，而它会影响结论、原因或改法；一种是说得很顺，却可能看错或看漏，值得让专业知识来反驳。目录里只有标题，标题沾边不是理由，标题里没有也不等于没有，写下的疑问会另拿去查正文；你已经清楚的道理，不必再找一篇来印证；材料没有给出的事实，专业知识也补不了。
 
-取与不取都是正常的结果。没有这样的地方，decision 写 decline；有，但目录里没有对得上的，写 no_match；有而且值得读，写 use。最多三处。
+取与不取都是正常的结果。没有这样的地方，decision 写 decline；有，写 use。最多三处。
 
 只回一个 JSON 对象：
-{"decision": "use、decline 或 no_match", "reason": "一两句话", "gaps": [{"question": "哪里定不下来，或可能看错什么", "where": "作品哪一处，判断里哪一句", "would_change": "读到什么会让判断怎样变", "ids": ["目录里的编号，没有就空着"], "search": "用一句专业的话写出要找的关系或机制，10 到 40 字"}]}'''
+{"decision": "use 或 decline", "reason": "一两句话", "gaps": [{"question": "哪里定不下来，或可能看错什么", "where": "作品哪一处，判断里哪一句", "would_change": "读到什么会让判断怎样变", "ids": ["目录里的编号，没有就空着"], "search": "用一句专业的话写出要找的关系或机制，10 到 40 字"}]}'''
 READ = '''这一步拿知识去问作品，还不改判断。上面的原文有的是你按标题挑的，有的是按你写的疑问从正文里检索来的，都可能用不上。
 
 原文讲的是一般情形。先看它成立的条件，再回到作品上看这里具不具备；原文之间、原文和关系之间说法不同的，看作品符合哪一边。有用的知识会让你在作品上看见原来没看见的关系，或发现原来的说法站不住。只交这样的结果，用作品的话写清楚，不复述原文。只是给原来的判断换个说法、添个依据，或只说以后要测什么的，不算发现；眼前的材料能定的，就在这里定下来。
@@ -417,8 +430,8 @@ READ = '''这一步拿知识去问作品，还不改判断。上面的原文有�
 没有发现，findings 就空着。'''
 REVISE = '''上面有你原来的判断，和事后得到的几处发现。回到作品逐条核对，作品上看不到的丢掉。看得到的，再掂它有多重：它动的是选择、理由，还是只动一处修法，就改到那里为止。新看到的不因为新就更重；原判断里没有被作品推翻的主要理由，仍然留在原来的位置上；已经定下的，不退回待测；没有动到的，不必跟着加长。
 
-交出改好的完整判断，读的人没有见过前一稿，也不需要知道有过发现、编号和查证。写完另起一行写 ===，再写一个 JSON 对象：
-{"kept": [留用的发现序号], "dropped": [{"n": 序号, "why": "为什么不用"}], "choice_changed": true 或 false}'''
+交出改好的完整判断，读的人没有见过前一稿，也不需要知道有过发现、编号和查证。一条都不值得用，就原样交回原来的判断。写完另起一行写 ===，再写一个 JSON 对象：
+{"adopted": [{"n": 发现的序号, "sentence": "新稿里因它而改的一句，逐字照抄", "left_out": "这条发现里没有采用的部分和原因，全用了就空着"}], "dropped": [{"n": 序号, "why": "为什么不用"}], "choice_changed": true 或 false}'''
 
 
 class KeUnavailable(ValueError):
@@ -477,7 +490,7 @@ def names(value) -> list:
 
 def check_need(reply: str) -> dict:
     need = parse_object(reply)
-    if need.get("decision") not in ("use", "decline", "no_match") or not isinstance(need.get("reason"), str):
+    if need.get("decision") not in ("use", "decline") or not isinstance(need.get("reason"), str):
         raise StepFailed("knowledge decision is missing or unknown")
     need["gaps"] = rows(need.get("gaps"), "question", "where", "would_change")[:MAX_GAPS]
     if need["decision"] == "use" and not need["gaps"]:
@@ -493,14 +506,26 @@ def check_read(reply: str) -> dict:
             "findings": rows(read.get("findings"), "finding", "where", "condition", "changes")}
 
 
-def check_revision(reply: str) -> dict:
+def squeeze(text: str) -> str:
+    return re.sub(r"[\s*]", "", text)
+
+
+def check_revision(reply: str, first: str, count: int) -> dict:
+    """A finding counts as adopted only where the new answer has a sentence for it that the first one lacked."""
     body, mark, tail = reply.rpartition("\n===")
     if not mark or not body.strip():
         raise StepFailed("revision has no closing record")
     record = parse_object(tail)
-    if not isinstance(record.get("kept"), list) or not isinstance(record.get("choice_changed"), bool):
+    if not isinstance(record.get("adopted"), list) or not isinstance(record.get("choice_changed"), bool):
         raise StepFailed("revision record is incomplete")
-    return {**record, "answer": body.strip()}
+    new, old = squeeze(body), squeeze(first)
+    claims = [] if new == old else record["adopted"]
+    adopted = [c for c in rows(claims, "sentence") if type(c.get("n")) is int and 1 <= c["n"] <= count
+               and squeeze(c["sentence"]) and squeeze(c["sentence"]) in new and squeeze(c["sentence"]) not in old]
+    if claims and not adopted:
+        raise StepFailed("no claimed adoption can be found in the revised answer")
+    return {"answer": body.strip(), "adopted": adopted, "unconfirmed": [c for c in record["adopted"] if c not in adopted],
+            "dropped": rows(record.get("dropped"), "why"), "choice_changed": record["choice_changed"]}
 
 
 def fetch(home: Path, folder: Path, picked: list, found: list):
@@ -520,7 +545,7 @@ def fetch(home: Path, folder: Path, picked: list, found: list):
     titles = catalog_titles(ke(home, "catalog", "--markdown"))
     line = lambda r: f"- {r['from']}《{titles[r['from']]}》→{r['to']}《{titles[r['to']]}》：{r['meaning']}"
     inside = [r for r in relations if r["from"] in atoms and r["to"] in atoms]
-    beyond = [r for r in relations if r not in inside and {r["from"], r["to"]} & set(picked)]
+    beyond = [r for r in relations if r not in inside and {r["from"], r["to"]} & set(picked or ids)]
     text = "\n\n".join(a["text"].strip() for a in atoms.values())
     links = "\n".join(map(line, inside)) or "（没有）"
     onward = "\n".join(map(line, beyond)) or "（没有）"
@@ -549,12 +574,13 @@ def e1(request: Path, out: Path, *, kernel: bool = True, kernel_path: Path | Non
     request, out = Path(request).resolve(), Path(out).resolve()
     require(not out.exists(), "output directory already exists; use a new directory")
     require(kernel or kernel_path is None, "a kernel path contradicts running without the kernel")
-    arm, steps, began = "C" if kernel else "A", [], time.monotonic()
+    steps, began = [], time.monotonic()
+    loaded = load(request, "C" if kernel else "A", kernel_path)
 
     def step(name, check=str.strip, extra=(), ask=""):
         problem = None
         for attempt in (name, name + "-retry"):
-            prepare(request, out / attempt, arm, kernel_path, extra=extra, ask=ask)
+            stage(loaded, out / attempt, extra=extra, ask=ask)
             receipt = run(out / attempt, model, timeout, effort, retain_session=retain_session)
             steps.append({"step": attempt, "transport_result": receipt["transport_result"], "error": receipt["error"],
                           "seconds": receipt["elapsed_seconds"], "usage": receipt["observed"]["usage"],
@@ -580,7 +606,7 @@ def e1(request: Path, out: Path, *, kernel: bool = True, kernel_path: Path | Non
         need = step("2-need", check_need, [mine, ("专业知识目录", catalog[catalog.index("## 基础原子"):])], NEED)
         knowledge = {"decision": need["decision"], "reason": need["reason"], "gaps": need["gaps"]}
         if need["decision"] != "use":
-            knowledge["status"] = {"decline": "DECLINED", "no_match": "NO_MATCH"}[need["decision"]]
+            knowledge["status"] = "DECLINED"
         else:
             asked = [i for g in need["gaps"] for i in names(g.get("ids"))]
             picked = [i for i in dict.fromkeys(asked) if i in titles][:MAX_PICKS]
@@ -593,7 +619,8 @@ def e1(request: Path, out: Path, *, kernel: bool = True, kernel_path: Path | Non
             found, knowledge["supplies"] = plan["seeds"], []
             doubts = ("留下的疑问", encoded([{k: g[k] for k in ("question", "where", "would_change")}
                                          for g in need["gaps"]]).decode("utf-8"))
-            for turn in (1, 2):
+            read, allowed = {"findings": [], "rejected": []}, set()
+            for turn in (1, 2) if picked or found else ():
                 allowed, onward, sections, supply = fetch(home, out / f"supply-{turn}", picked, found)
                 knowledge["supplies"].append(supply)
                 read = step(f"3-read-{turn}", check_read, [mine, doubts, *sections], READ)
@@ -601,26 +628,36 @@ def e1(request: Path, out: Path, *, kernel: bool = True, kernel_path: Path | Non
                 if turn == 2 or not more or read["findings"]:
                     break
                 picked = picked + more
-            grounded = [f for f in read["findings"] if set(names(f.get("basis"))) & allowed]
-            knowledge.update(rejected=read["rejected"], findings=grounded,
-                             ungrounded=[f for f in read["findings"] if f not in grounded])
+            grounded, ungrounded = [], []
+            for finding in read["findings"]:
+                cited = names(finding.get("basis"))
+                finding["basis"] = [i for i in cited if i in allowed]
+                finding["basis_not_supplied"] = [i for i in cited if i not in allowed]
+                (grounded if finding["basis"] else ungrounded).append(finding)
+            spoken = {i for f in grounded for b in f["basis"] for i in b.split("→")} | {r["id"] for r in read["rejected"]}
+            knowledge.update(rejected=read["rejected"], findings=grounded, ungrounded=ungrounded, unexplained=[
+                i for i in (knowledge["supplies"][-1]["ids"] if knowledge["supplies"] else []) if i not in spoken])
+            knowledge["status"] = "READ_NOT_USED" if knowledge["supplies"] else "NO_MATCH"
             if grounded:
                 listing = encoded([{"n": n, **{k: f[k] for k in ("finding", "where", "changes", "effect", "reach") if k in f}}
                                    for n, f in enumerate(grounded, 1)]).decode("utf-8")
-                revision = step("4-revise", check_revision, [mine, ("事后得到的发现", listing)], REVISE)
-                kept = [n for n in revision["kept"] if type(n) is int and 1 <= n <= len(grounded)]
-                knowledge.update(kept=kept, dropped=revision.get("dropped", []))
-                if kept:
-                    answer, knowledge["choice_changed"] = revision["answer"], revision["choice_changed"]
-            knowledge["status"] = "USED" if knowledge.get("kept") else "READ_NOT_USED"
+                revision = step("4-revise", lambda reply: check_revision(reply, first, len(grounded)),
+                                [mine, ("事后得到的发现", listing)], REVISE)
+                revised = revision.pop("answer")
+                knowledge.update(revision)
+                if revision["adopted"]:
+                    answer, knowledge["status"] = revised, "USED"
+                else:
+                    knowledge["choice_changed"] = False
     except KeUnavailable as exc:
         knowledge.update(status="UNAVAILABLE", error=str(exc))
     except (StepFailed, OSError, ValueError, KeyError) as exc:
         knowledge.update(status="CALL_FAILED", error=f"{type(exc).__name__}: {exc}")
     (out / "answer.md").write_text(answer + "\n", encoding="utf-8")
-    record = {"schema": "E1_J_FUNCTION_1", "runner_version": VERSION, "runner_sha256": sha(Path(__file__).read_bytes()),
-              "request_sha256": sha(request.read_bytes()),
-              "kernel_sha256": sha((kernel_path or HERE / "KERNEL.md").read_bytes()) if kernel else None,
+    record = {"schema": "E1_J_FUNCTION_1", "runner_version": VERSION, "runner_sha256": loaded["runner_sha256"],
+              "request_sha256": loaded["request_sha256"],
+              "materials": {m[0]["id"]: m[0]["sha256"] for m in loaded["materials"]},
+              "kernel_sha256": sha(loaded["kernel_data"]) if kernel else None,
               "answer_sha256": sha((out / "answer.md").read_bytes()),
               "answer_is_first_judgment": answer == first, "knowledge": knowledge, "steps": steps,
               "seconds": round(time.monotonic() - began, 1), "requested_model": model or "gpt-6.2-sol",

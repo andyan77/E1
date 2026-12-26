@@ -14,6 +14,7 @@ spec.loader.exec_module(judge)
 GAP = {"question": "拆开还是并排", "where": "右下", "would_change": "改法", "ids": ["AA-1", "ZZ-9"], "search": "并排与先后"}
 FOUND = {"finding": "两处相顶", "where": "右下", "basis": ["AA-1→BB-2"], "condition": "同一眼看见", "effect": "因果诊断",
          "changes": "不拆", "reach": "修法"}
+REVISED = "第二稿\n===\n" + json.dumps({"adopted": [{"n": 1, "sentence": "第二稿", "left_out": ""}], "choice_changed": False})
 CATALOG = "# KE\n用法：略\n## 基础原子\n- AA-1 甲题\n- BB-2 乙题\n- CC-3 丙题\n"
 
 
@@ -62,12 +63,42 @@ class CompleteFunction(unittest.TestCase):
         self.assertEqual(replies, [])
         return record, (self.root / name / "answer.md").read_text(encoding="utf-8").strip()
 
-    def test_refusal_and_no_match_deliver_the_first_judgment_unchanged(self):
-        for decision, status in (("decline", "DECLINED"), ("no_match", "NO_MATCH")):
-            record, answer = self.e1(["第一稿", reply(decision=decision, reason="已经清楚", gaps=[])], decision)
-            self.assertEqual((record["knowledge"]["status"], answer), (status, "第一稿"))
-            self.assertTrue(record["answer_is_first_judgment"])
-            self.assertEqual([c[0] for c in self.calls][-1], "catalog")
+    def test_refusal_delivers_the_first_judgment_unchanged(self):
+        record, answer = self.e1(["第一稿", reply(decision="decline", reason="已经清楚", gaps=[])])
+        self.assertEqual((record["knowledge"]["status"], answer), ("DECLINED", "第一稿"))
+        self.assertTrue(record["answer_is_first_judgment"])
+        self.assertEqual([c[0] for c in self.calls], ["catalog"])
+
+    def test_a_gap_without_a_matching_title_still_searches_the_texts(self):
+        use = reply(decision="use", reason="r", gaps=[{**GAP, "ids": []}])
+        record, answer = self.e1(["第一稿", use, reply(findings=[{**FOUND, "basis": ["CC-3"]}]), REVISED])
+        self.assertEqual((record["knowledge"]["status"], answer), ("USED", "第二稿"))
+        self.assertEqual(record["knowledge"]["supplies"][0]["found_by_text"], ["CC-3"])
+
+        def empty(home, command, *args):
+            return json.dumps({"plan": {"seeds": []}}) if command == "activate" else self.ke(home, command, *args)
+        record, answer = self.e1(["第一稿", use], "none", ke=empty)
+        self.assertEqual((record["knowledge"]["status"], answer), ("NO_MATCH", "第一稿"))
+
+    def test_one_call_uses_one_version_of_task_works_and_kernel(self):
+        work, kernel = self.root / "work.txt", self.root / "K.md"
+        work.write_text("旧作", encoding="utf-8")
+        kernel.write_text("旧内核", encoding="utf-8")
+        judge.write_json(self.source, {**json.loads(self.source.read_text()), "materials": [{"id": "w", "path": "work.txt"}]})
+        before = judge.sha(self.source.read_bytes()), judge.sha(kernel.read_bytes()), judge.sha(work.read_bytes())
+
+        def edit(home, command, *args):
+            work.write_text("新作", encoding="utf-8")
+            kernel.write_text("新内核", encoding="utf-8")
+            self.source.write_text("{}")
+            return self.ke(home, command, *args)
+        record, _ = self.e1(["第一稿", reply(decision="use", reason="r", gaps=[GAP]), reply(findings=[FOUND]), REVISED],
+                            ke=edit, kernel_path=kernel)
+        self.assertEqual((record["request_sha256"], record["kernel_sha256"], record["materials"]["w"]), before)
+        for name, prompt in self.asked:
+            self.assertIn("旧作", prompt)
+            self.assertNotIn("新作", prompt)
+            self.assertIn("旧内核", (self.root / "out" / name / "input/instructions.md").read_text(encoding="utf-8"))
 
     def test_first_step_is_byte_identical_to_the_fixed_condition(self):
         self.e1(["稿", reply(decision="decline", reason="无", gaps=[])], "k")
@@ -81,10 +112,14 @@ class CompleteFunction(unittest.TestCase):
     def test_used_knowledge_revises_and_leaves_its_trace(self):
         record, answer = self.e1([
             "第一稿", reply(decision="use", reason="拿不准", gaps=[GAP]),
-            reply(more=[], findings=[FOUND, {**FOUND, "basis": ["编造"]}], rejected=[{"id": "CC-3", "why": "无关"}]),
-            "第二稿\n===\n" + reply(kept=[1, 7], dropped=[], choice_changed=False)])
+            reply(more=[], findings=[{**FOUND, "basis": ["AA-1→BB-2", "编造"]}, {**FOUND, "basis": ["编造"]}], rejected=[{"id": "CC-3", "why": "无关"}]),
+            "**第二稿**，留了一半\n===\n" + reply(adopted=[{"n": 1, "sentence": "第二稿，留了一半", "left_out": "另一半作品上看不到"},
+                                                        {"n": 1, "sentence": "稿里没有的话"}, {"n": 7, "sentence": "第二稿"}],
+                                               dropped=[], choice_changed=False)])
         k = record["knowledge"]
-        self.assertEqual((k["status"], answer, k["kept"], k["choice_changed"]), ("USED", "第二稿", [1], False))
+        self.assertEqual((k["status"], answer, k["choice_changed"]), ("USED", "**第二稿**，留了一半", False))
+        self.assertEqual(([a["left_out"] for a in k["adopted"]], len(k["unconfirmed"])), (["另一半作品上看不到"], 2))
+        self.assertEqual((k["findings"][0]["basis"], k["findings"][0]["basis_not_supplied"]), (["AA-1→BB-2"], ["编造"]))
         self.assertEqual((k["unknown_ids"], len(k["findings"]), len(k["ungrounded"])), (["ZZ-9"], 1, 1))
         self.assertEqual((k["supplies"][0]["chosen_from_catalog"], k["supplies"][0]["found_by_text"]), (["AA-1"], ["CC-3"]))
         read, revise = self.asked[2][1], self.asked[3][1]
@@ -104,9 +139,12 @@ class CompleteFunction(unittest.TestCase):
         self.assertEqual(record["knowledge"]["status"], "READ_NOT_USED")
 
     def test_a_revision_that_keeps_nothing_is_not_delivered(self):
-        record, answer = self.e1(["第一稿", reply(decision="use", reason="r", gaps=[GAP]), reply(findings=[FOUND]),
-                                  "改过的\n===\n" + reply(kept=[], dropped=[{"n": 1, "why": "看不到"}], choice_changed=False)])
-        self.assertEqual((record["knowledge"]["status"], answer), ("READ_NOT_USED", "第一稿"))
+        for name, text, adopted in (("none", "改过的", []), ("restated", "第一稿\n", [{"n": 1, "sentence": "第一稿"}])):
+            record, answer = self.e1(["第一稿", reply(decision="use", reason="r", gaps=[GAP]), reply(findings=[FOUND]),
+                                      text + "\n===\n" + reply(adopted=adopted, dropped=[], choice_changed=True)], name)
+            k = record["knowledge"]
+            self.assertEqual((k["status"], answer, k["adopted"], k["choice_changed"]), ("READ_NOT_USED", "第一稿", [], False))
+            self.assertEqual(len(k["unconfirmed"]), len(adopted))
 
     def test_missing_release_and_failed_calls_are_never_called_refusal(self):
         def absent():
@@ -122,7 +160,9 @@ class CompleteFunction(unittest.TestCase):
                 ("ke", ["稿", use], {"ke": broken}, "CALL_FAILED"),
                 ("model", ["稿", None, None], {}, "CALL_FAILED"),
                 ("malformed", ["稿", "不是 JSON", reply(decision="maybe", reason="r")], {}, "CALL_FAILED"),
-                ("revise", ["稿", use, reply(findings=[FOUND]), "没有记录", "仍没有"], {}, "CALL_FAILED")):
+                ("revise", ["稿", use, reply(findings=[FOUND]), "没有记录", "仍没有"], {}, "CALL_FAILED"),
+                ("unbound", ["稿", use, reply(findings=[FOUND])] + ["改\n===\n" + reply(
+                    adopted=[{"n": 1, "sentence": "不在稿里"}], choice_changed=False)] * 2, {}, "CALL_FAILED")):
             with self.subTest(name):
                 record, answer = self.e1(replies, name, **options)
                 self.assertEqual((record["knowledge"]["status"], answer), (status, "稿"))
