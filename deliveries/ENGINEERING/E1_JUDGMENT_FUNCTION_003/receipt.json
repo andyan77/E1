@@ -1,0 +1,199 @@
+{
+  "template_status": "FILLED",
+  "task_id": "E1-ISSUE-12-JF-003",
+  "submission_id": "E1_JUDGMENT_FUNCTION_003",
+  "base_revision": 26,
+  "semantic_version": "0.2.0",
+  "role": "EXECUTOR",
+  "runtime_model": "claude-opus-5-6（宿主声明；构建与自验）",
+  "session_label": "E1-JF-003-20261225",
+  "reviewer_type": null,
+  "reference_source_type": null,
+  "materials_read": [
+    "E1 契约、实施计划、DEV-0.1/0.2 交付",
+    "KE B043 967 篇原文与已发布语义关系",
+    "GPT Pro 认知与函数变量研究返回",
+    "W2 已验收规格（W1 经其引用，本轮未逐件重看）",
+    "历次作品研究、改稿研究与实跑答卷"
+  ],
+  "deliverables": [
+    "KE.md",
+    "KERNEL.md",
+    "PROVENANCE.md",
+    "README.md",
+    "VALIDATION.md",
+    "examples/README.md",
+    "examples/output/answer.md",
+    "examples/output/first.md",
+    "examples/request.json",
+    "examples/work-a.txt",
+    "examples/work-b.txt",
+    "judge.py",
+    "tests/test_function.py",
+    "tests/test_judge.py",
+    "SHA256SUMS.txt",
+    "receipt.json"
+  ],
+  "evidence_refs": [
+    "VALIDATION.md",
+    "PROVENANCE.md",
+    "KE.md",
+    "examples/output/",
+    "本机私有 e1-jf-003-runs/r1、r2"
+  ],
+  "completed": "判断内核 K 重写；KE 自主消费与拒用 R 实现；完整调用入口 e1 与五组冻结条件；真实模型运行与变量隔离核对。",
+  "checks": [
+    {
+      "name": "delivery controls",
+      "result": "PASS",
+      "passed": 35,
+      "total": 35
+    },
+    {
+      "name": "existing repository controls",
+      "result": "PASS",
+      "passed": 110,
+      "total": 110
+    },
+    {
+      "name": "real native runs, current runner",
+      "result": "PASS",
+      "passed": 11,
+      "total": 11,
+      "scope": "transport only"
+    },
+    {
+      "name": "variable isolation by digest",
+      "result": "PASS"
+    },
+    {
+      "name": "independent review",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "name": "professional quality and knowledge gain",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "name": "S2 and S3",
+      "result": "NOT_VERIFIED",
+      "note": "正式状态仍为未通过"
+    }
+  ],
+  "disagreements": [
+    "P05 同一输入两次第一稿选择不同",
+    "READ_NOT_USED、NO_MATCH 与沿关系再读未在真实运行中出现"
+  ],
+  "next_action": "独立审查；合并前在 infra/modules.json 登记；其后按既定门槛进入 S2/S3 独立专业验收。",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-26T05:25:39.935027+00:00",
+  "field_notes": {
+    "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
+    "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
+    "runtime_model": "填写实际执行窗口的模型名称及来源；工程工具另列于checks。",
+    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。",
+    "base_revision": "填本次实际接续的状态修订。",
+    "candidate_identity": "函数验证绑定候选原文、资源、实际模型及配置的确切字节或可核标识。",
+    "condition_refs": "按该任务列实际装载、观看、原件、过程、成本和独立回执依据。",
+    "acceptance_scope": "依项目契约 F07 记录本次实际核验的范围，保留负结果。"
+  },
+  "candidate_identity": {
+    "runner_version": "E1-JF-003-r1",
+    "kernel_sha256": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
+    "runner_sha256": "4577812e7af0696b9a1c53ee978dca25c8b86389883ddd9ed1c8ae17486ef470",
+    "knowledge_release": "KE B043 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198",
+    "knowledge_interface": "af610c0537db138bfdd390451b7a74fd6e76b9e3",
+    "requested_model": "gpt-6.2-sol / high",
+    "actual_response_model": "NOT_VERIFIED"
+  },
+  "condition_refs": [
+    "r2/text",
+    "r2/text-nokernel",
+    "r2/T03",
+    "r2/P05",
+    "r2/qin",
+    "r2/date",
+    "r2/date-noke",
+    "r2/fixed-A",
+    "r2/fixed-B",
+    "r2/fixed-D",
+    "r2/fixed-DEV01"
+  ],
+  "acceptance_scope": [
+    {
+      "scope": "候选构建、工程控制与真实可运行性",
+      "result": "PASS",
+      "by": "作者自验"
+    },
+    {
+      "scope": "独立审查",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "scope": "专业验收、采用与发布",
+      "result": "NOT_VERIFIED"
+    }
+  ],
+  "schema": "E1_JF_DEVELOPMENT_RECEIPT_1",
+  "version": "E1-JF-003",
+  "date": "2026-12-26",
+  "base_commit": "66d5213",
+  "artifacts": {
+    "KE.md": {
+      "sha256": "2200de032ce2e7139294003c396d6e8e2f1b06516599713ca9acd1d5348b1ef1",
+      "bytes": 4475
+    },
+    "KERNEL.md": {
+      "sha256": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
+      "bytes": 6481
+    },
+    "PROVENANCE.md": {
+      "sha256": "83536502e63b5f3dc97e6aa65f0d0a6905534183739fb2cb6c76d1c00c336135",
+      "bytes": 6902
+    },
+    "README.md": {
+      "sha256": "9795e19a602b23d343a501c825d066e524044909c536666ddb6d375b98397310",
+      "bytes": 4081
+    },
+    "VALIDATION.md": {
+      "sha256": "3e20809af0616f7c70204e133bd3958f746d7fc2ede266e5449c60ac9df9100c",
+      "bytes": 4203
+    },
+    "examples/README.md": {
+      "sha256": "513edfe13ef92ebc5e9a19277b236a62fb1a62a7ba674fdf1e690eba343e4bb0",
+      "bytes": 616
+    },
+    "examples/output/answer.md": {
+      "sha256": "32f7318028adb5bf84f06de96d2f324a7641433aaa74695392540875a3ebbe4e",
+      "bytes": 1669
+    },
+    "examples/output/first.md": {
+      "sha256": "5a9be1e04925578a7be3928ce39a0fe8692dfcef4d6d30efb53f25e0f669ea24",
+      "bytes": 1495
+    },
+    "examples/request.json": {
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    "examples/work-a.txt": {
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    "examples/work-b.txt": {
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    "judge.py": {
+      "sha256": "4577812e7af0696b9a1c53ee978dca25c8b86389883ddd9ed1c8ae17486ef470",
+      "bytes": 40837
+    },
+    "tests/test_function.py": {
+      "sha256": "4f4a6d982e9fdb896b665f04d8f0d0d3602c998a48e95a44ab658471dbada4ae",
+      "bytes": 8115
+    },
+    "tests/test_judge.py": {
+      "sha256": "1e8cc6f3279be29852efd8de92b49db2a5b09841067f73f590535f9bbe5fc7e6",
+      "bytes": 21630
+    }
+  }
+}
