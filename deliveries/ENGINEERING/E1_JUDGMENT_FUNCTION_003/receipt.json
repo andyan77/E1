@@ -82,8 +82,11 @@
       "note": "K 仍通过；两项已关闭，余下问题已用简化设计修复"
     },
     {
-      "name": "independent recheck of this candidate",
-      "result": "NOT_VERIFIED"
+      "name": "independent recheck of 236aed0",
+      "result": "PASS",
+      "scope": "静态审查；K、R、E1 构建范围，可进入 S2/S3 验收",
+      "report_id": "review-bycskblx",
+      "later_changes": "仅说明与回执"
     },
     {
       "name": "professional quality and knowledge gain",
@@ -100,9 +103,9 @@
     "旧的附知识改选不能归因于知识",
     "READ_NOT_USED、NO_MATCH 与沿关系再读未在真实运行中出现"
   ],
-  "next_action": "差异复核；合并前在 infra/modules.json 登记；其后按既定门槛进入 S2/S3 独立专业验收，按条件多次独立运行。",
+  "next_action": "合并前在 infra/modules.json 登记；其后按既定门槛进入 S1 干净环境复现和 S2/S3 独立专业验收，按条件多次独立运行，先辨别 P05 所示的取舍变化。",
   "status": "SUBMITTED",
-  "submitted_at": "2026-12-26T05:48:02.228374+00:00",
+  "submitted_at": "2026-12-26T05:52:25.787923+00:00",
   "field_notes": {
     "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
     "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
@@ -143,8 +146,8 @@
       "by": "作者自验"
     },
     {
-      "scope": "独立审查",
-      "result": "NOT_VERIFIED"
+      "scope": "独立静态审查：候选构建范围",
+      "result": "PASS"
     },
     {
       "scope": "专业验收、采用与发布",
@@ -157,8 +160,8 @@
   "base_commit": "66d5213",
   "artifacts": {
     "KE.md": {
-      "sha256": "e9562e8f72f4756abf0c92d292ca243e87d8662c54e2f3c0be5dc9eee2e1e477",
-      "bytes": 5229
+      "sha256": "250f411efe871daf1de6c2aac95ba4b2efb00bf09d69bdf3dabd9c7c0c3e76ec",
+      "bytes": 5295
     },
     "KERNEL.md": {
       "sha256": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
@@ -173,8 +176,8 @@
       "bytes": 4237
     },
     "VALIDATION.md": {
-      "sha256": "dfe4b7e53a7fcbaa5fe66b1893692e38779b71975fcdc0a7b7c53f1eef81ab6b",
-      "bytes": 5060
+      "sha256": "4b06b1cabb3f5e95fef06df8a53bfbc96026679f0a6b8d84c7caba76b4c92c9d",
+      "bytes": 5442
     },
     "examples/README.md": {
       "sha256": "103a29290b69e6eef09eae1197adcd054e2c416e5eb3f1f34d71476098256458",
