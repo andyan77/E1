@@ -1,0 +1,94 @@
+{
+  "template_status": "FILLED",
+  "task_id": "E1-ISSUE-12-JF-003",
+  "submission_id": "E1_JUDGMENT_FUNCTION_003_S2_S3",
+  "base_revision": 26,
+  "semantic_version": "0.2.0",
+  "role": "EXECUTOR",
+  "runtime_model": "claude-opus-5-6（宿主声明；组织运行与整理，不签收）",
+  "session_label": "E1-JF-003-S23-20261226",
+  "reviewer_type": "MODEL",
+  "reference_source_type": "MODEL",
+  "materials_read": [
+    "冻结方案与契约 §11–12",
+    "S2、S3 签收全文",
+    "题目、登记和逐题答卷未由施工方在签收前阅读"
+  ],
+  "deliverables": [
+    "README.md",
+    "RESULT.md",
+    "PLAN-S2-S3.md",
+    "receipt.json"
+  ],
+  "evidence_refs": [
+    "RESULT.md",
+    "本机私有 e1-s23-003 的卷宗、答卷、评审、追加、签收"
+  ],
+  "completed": "E1-JF-003-r3 的 S2、S3 各完成一次正式独立验收，均为 FAIL。",
+  "checks": [
+    {
+      "name": "S2 independent acceptance",
+      "result": "FAIL",
+      "win": 8,
+      "loss": 4,
+      "tie": 7,
+      "reasonable_divergence": 5,
+      "missing": 0
+    },
+    {
+      "name": "S3 independent acceptance",
+      "result": "FAIL",
+      "win": 16,
+      "loss": 0,
+      "tie": 2,
+      "applicable_win": 8,
+      "applicable_tie": 1
+    },
+    {
+      "name": "calls obtained at first attempt",
+      "result": "PASS",
+      "sol": 296,
+      "opus": 102
+    },
+    {
+      "name": "actual response model identity and effort",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "name": "post-acceptance diagnosis on seen cases, native relook vs first answer",
+      "result": "NOT_VERIFIED",
+      "sol": [
+        16,
+        0
+      ],
+      "opus": [
+        10,
+        0
+      ],
+      "note": "胜、负；诊断线索，不是验收"
+    }
+  ],
+  "disagreements": [
+    "S2 两席裁决差别大",
+    "S2 未替换的认识没有对照，FAIL 的范围限于已测的两条",
+    "自主取用对无知识复核没有胜例，知识独立贡献未证"
+  ],
+  "next_action": "不进 S4；所有者决定是否开始定向修复候选 004",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-26",
+  "candidate_identity": {
+    "commit": "2f0c067b3fcbe720aed6f85994f1f9a3e97f963c",
+    "KERNEL.md": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
+    "judge.py": "8656d77b937e599f613022c644cc2300c8ecec2fbfd7e8fe3e650e38eaf2934c",
+    "frozen_inputs": "e84450e6b028884245aa9b2eff9dfbae10513c451668ae7b4d40b0f89bc5a631",
+    "PLAN-S2-S3.md": "be6f8bdffc206e9e264468a1ebd7c1d906a3073ccfe05474e5d1e3fbd78be40d"
+  },
+  "condition_refs": [
+    "PLAN-S2-S3.md"
+  ],
+  "acceptance_scope": [
+    "S2 FAIL",
+    "S3 FAIL",
+    "S4 及以后未验"
+  ]
+}

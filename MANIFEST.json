@@ -245,6 +245,186 @@
       "bytes": 4055
     },
     {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/CALL.md",
+      "sha256": "ee0234eec2bc487a01bc6bfb73697867b3c3d3fcefd64a97eb6a02b12ef78050",
+      "bytes": 6294
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/KE.md",
+      "sha256": "4421accfeac379f3fe61d6fb0b10f0fc5a5d3068963f927d983d1f8dab485142",
+      "bytes": 3348
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/KERNEL.md",
+      "sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+      "bytes": 8089
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/PROVENANCE.md",
+      "sha256": "641d2c83f1dbf1be07967d456083614bcac14e416db8841eb15c953ef3a609fa",
+      "bytes": 6349
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/README.md",
+      "sha256": "f1eadab7770422340a0b0dbcde795aef4a81d25d2f3ec0e50dcd82861d34d03e",
+      "bytes": 4009
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/SHA256SUMS.txt",
+      "sha256": "db02f78c7f1a8dab080a505c6ddd002497e65ae70ddf0eb4ec0573af0db021a2",
+      "bytes": 1043
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/VALIDATION.md",
+      "sha256": "ddce831c4525f08694005de8393079b2e011bd78e47541d53050697a2f2ff508",
+      "bytes": 10054
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/README.md",
+      "sha256": "c164999eba805c04959c60b04e2e10abe9af315e0dfb3c7ad4142e4d780d311a",
+      "bytes": 1392
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/request.json",
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/work-a.txt",
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/examples/work-b.txt",
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/judge.py",
+      "sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+      "bytes": 17040
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/receipt.json",
+      "sha256": "2ca8112f5e228de3e19a9c5768a634ef2577883c5b83da583bd9b8dbf4a84c31",
+      "bytes": 13350
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_002/tests/test_judge.py",
+      "sha256": "665f214950776f5797646bcb9cf7553ef656ace23394c7764524a465a59fde6f",
+      "bytes": 16382
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/KE.md",
+      "sha256": "250f411efe871daf1de6c2aac95ba4b2efb00bf09d69bdf3dabd9c7c0c3e76ec",
+      "bytes": 5295
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/KERNEL.md",
+      "sha256": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
+      "bytes": 6481
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/PROVENANCE.md",
+      "sha256": "0d6fade8464375d1ba9555b1199a4197b57540222d7f3cedb8c0613a7c577132",
+      "bytes": 7364
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/README.md",
+      "sha256": "8b0107af08412438b40ef62f11503428a980d7ace4e69d790507bee28dbf4680",
+      "bytes": 4237
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/SHA256SUMS.txt",
+      "sha256": "b901ce9ca3a4fa02a613c19f2a51ca9b9eaf6acc7cf0a82a7e2c30933d940bf3",
+      "bytes": 1241
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/VALIDATION.md",
+      "sha256": "4b06b1cabb3f5e95fef06df8a53bfbc96026679f0a6b8d84c7caba76b4c92c9d",
+      "bytes": 5442
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/examples/README.md",
+      "sha256": "103a29290b69e6eef09eae1197adcd054e2c416e5eb3f1f34d71476098256458",
+      "bytes": 669
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/examples/output/answer.md",
+      "sha256": "e3f0038b97fe7e5282abb5d904ac94e53280254f635bf157c46e8ce015f8f37b",
+      "bytes": 1784
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/examples/output/first.md",
+      "sha256": "1de59b1d66f2526388526d110954de4a3a752f02a237d9cf582ea92f71b2b861",
+      "bytes": 1254
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/examples/request.json",
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/examples/work-a.txt",
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/examples/work-b.txt",
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/judge.py",
+      "sha256": "8656d77b937e599f613022c644cc2300c8ecec2fbfd7e8fe3e650e38eaf2934c",
+      "bytes": 44102
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/receipt.json",
+      "sha256": "cfa0cc3a07557cbcddbe6e2ab2b0db5537142fe1319e43903fa529c18bdd9c60",
+      "bytes": 7413
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/tests/test_function.py",
+      "sha256": "baa4e16a1e29469c7f33fb1e54cc8d37d6eab24eb58e1d9c5f33fb83c26b385c",
+      "bytes": 11750
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003/tests/test_judge.py",
+      "sha256": "1e8cc6f3279be29852efd8de92b49db2a5b09841067f73f590535f9bbe5fc7e6",
+      "bytes": 21630
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/KERNEL-REPLACEMENT.md",
+      "sha256": "073899349895fe429b7c7eb2c880cf75578bc14387547b544a80f6977501178d",
+      "bytes": 5869
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/PLAN-S2-S3.md",
+      "sha256": "be6f8bdffc206e9e264468a1ebd7c1d906a3073ccfe05474e5d1e3fbd78be40d",
+      "bytes": 8913
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/PLAN.md",
+      "sha256": "03431eaa8b8c1f2f501ba034cbcd92bfea5d50212fc7bb1dd77d2801f877b6b3",
+      "bytes": 7118
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/README.md",
+      "sha256": "04f64c1ce3b08b104fe8846a450a07b4e4315e8d3c952abb930782ff06b4c091",
+      "bytes": 2217
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/RESULT.md",
+      "sha256": "5b8735e1531e9ebce65ddfa9b407610221cdde574d009395f389dc0d80988698",
+      "bytes": 3749
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/receipt.json",
+      "sha256": "2866285df845ef997578c5b64b1371fd680db37e3f3393d8628a1b7fe3d293b2",
+      "bytes": 2683
+    },
+    {
       "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
       "sha256": "6516093cbeab1f9dca922896df59540602e6ede00ce7e0a96cbae3808b7313b7",
       "bytes": 2161

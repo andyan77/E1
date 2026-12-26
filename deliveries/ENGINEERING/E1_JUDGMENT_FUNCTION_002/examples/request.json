@@ -1,0 +1,23 @@
+{
+  "schema": "E1_J_INPUT_1",
+  "semantic_version": "0.2.0",
+  "task_id": "TEXT-DEVELOPMENT-EXAMPLE",
+  "family_id": "repair-table-invitation",
+  "material_version": "authored-text-prototype-1",
+  "x": {
+    "scope": "PAIR",
+    "works": ["invitation-a", "invitation-b"],
+    "identity": "本交付原创的虚构活动邀请文字原型；不是已举办活动或用户研究。"
+  },
+  "c": {
+    "task": "为社区小物修理桌选择入口邀请文字。评价两版实际文字的表达、价值和取舍；给出可以采用的建议，必要时提出一个具体修改。",
+    "audience": "第一次接触活动的成人来访者",
+    "constraints": ["不得承诺一定修好", "允许不带物品来", "物主保留是否改变物品的决定"],
+    "priorities": ["让参与者理解这次相遇值得来", "保留物与人的具体关系", "准确交代参与条件"],
+    "evidence_scope": "只判断所给完整文字；不推定实际到场率、修理质量或现场体验。"
+  },
+  "materials": [
+    {"id": "invitation-a", "path": "work-a.txt", "stage": "PROTOTYPE"},
+    {"id": "invitation-b", "path": "work-b.txt", "stage": "PROTOTYPE"}
+  ]
+}
