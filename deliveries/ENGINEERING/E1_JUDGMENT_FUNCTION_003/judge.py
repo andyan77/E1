@@ -24,7 +24,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "E1-JF-003-r2"
+VERSION = "E1-JF-003-r3"
 HERE = Path(__file__).resolve().parent
 FACTS = (("stage", "阶段"), ("viewing_conditions", "观看条件"), ("version", "版本"), ("source", "来源"))
 LEGACY = HERE.parent / "E1_JUDGMENT_FUNCTION_001" / "KERNEL.md"
@@ -428,10 +428,12 @@ READ = '''这一步拿知识去问作品，还不改判断。上面的原文有�
 只回一个 JSON 对象：
 {"more": [], "findings": [{"finding": "作品上的什么，说明什么", "where": "作品哪一处", "basis": ["编号，或 编号→编号"], "condition": "原文成立的条件，这里怎样具备", "effect": "价值发现、因果诊断、专业取舍、发展判断、撤回 之一", "changes": "原判断哪一句，应变成什么", "reach": "选择、理由 或 修法"}], "rejected": [{"id": "编号", "why": "条件不合、互相冲突、已经知道，还是与这件作品无关"}]}
 没有发现，findings 就空着。'''
-REVISE = '''上面有你原来的判断，和事后得到的几处发现。回到作品逐条核对，作品上看不到的丢掉。看得到的，再掂它有多重：它动的是选择、理由，还是只动一处修法，就改到那里为止。新看到的不因为新就更重；原判断里没有被作品推翻的主要理由，仍然留在原来的位置上；已经定下的，不退回待测；没有动到的，不必跟着加长。
+REVISE = '''上面有你原来的判断，每段前面标了段号，还有事后得到的几处发现。回到作品逐条核对，作品上看不到的丢掉。看得到的，再掂它有多重：它动的是选择、理由，还是只动一处修法，就改到那里为止。新看到的不因为新就更重；原判断里没有被作品推翻的主要理由，仍然留在原来的位置上；已经定下的，不退回待测。
 
-交出改好的完整判断，读的人没有见过前一稿，也不需要知道有过发现、编号和查证。一条都不值得用，就原样交回原来的判断。写完另起一行写 ===，再写一个 JSON 对象：
-{"adopted": [{"n": 发现的序号, "sentence": "新稿里因它而改的一句，逐字照抄", "left_out": "这条发现里没有采用的部分和原因，全用了就空着"}], "dropped": [{"n": 序号, "why": "为什么不用"}], "choice_changed": true 或 false}'''
+只交要改的段，没有交的段会原样保留。要改的段写出整段新文，放回原处和前后接得上；别处因此说不通、重复或自相矛盾的，也一并改。新文里不写段号，也不提发现、编号和查证，读的人没有见过前一稿。发现说的若是原判断已有的意思，就不改；一条都不值得用，edits 就空着。
+
+只回一个 JSON 对象：
+{"edits": [{"paragraph": 段号, "new": "整段新文，要删去这段就空着", "findings": [因为哪几条发现而改], "left_out": "这几条发现里没有采用的部分和原因，全用了就空着"}], "dropped": [{"n": 发现的序号, "why": "为什么不用"}], "choice_changed": true 或 false}'''
 
 
 class KeUnavailable(ValueError):
@@ -470,7 +472,7 @@ def ke(home: Path, command: str, *args) -> str:
 def parse_object(text: str) -> dict:
     start, end = text.find("{"), text.rfind("}")
     try:
-        value = json.loads(text[start:end + 1])
+        value = json.loads(text[start:end + 1], strict=False)
     except json.JSONDecodeError as exc:
         raise StepFailed("reply is not the requested JSON object") from exc
     if not isinstance(value, dict):
@@ -506,26 +508,29 @@ def check_read(reply: str) -> dict:
             "findings": rows(read.get("findings"), "finding", "where", "condition", "changes")}
 
 
-def squeeze(text: str) -> str:
-    return re.sub(r"[\s*]", "", text)
-
-
-def check_revision(reply: str, first: str, count: int) -> dict:
-    """A finding counts as adopted only where the new answer has a sentence for it that the first one lacked."""
-    body, mark, tail = reply.rpartition("\n===")
-    if not mark or not body.strip():
-        raise StepFailed("revision has no closing record")
-    record = parse_object(tail)
-    if not isinstance(record.get("adopted"), list) or not isinstance(record.get("choice_changed"), bool):
+def check_revision(reply: str, paragraphs: list, findings: list) -> dict:
+    """The model names paragraphs to replace and why; the program replaces them, so the record is the change itself."""
+    record = parse_object(reply)
+    if not isinstance(record.get("edits"), list) or not isinstance(record.get("choice_changed"), bool):
         raise StepFailed("revision record is incomplete")
-    new, old = squeeze(body), squeeze(first)
-    claims = [] if new == old else record["adopted"]
-    adopted = [c for c in rows(claims, "sentence") if type(c.get("n")) is int and 1 <= c["n"] <= count
-               and squeeze(c["sentence"]) and squeeze(c["sentence"]) in new and squeeze(c["sentence"]) not in old]
-    if claims and not adopted:
-        raise StepFailed("no claimed adoption can be found in the revised answer")
-    return {"answer": body.strip(), "adopted": adopted, "unconfirmed": [c for c in record["adopted"] if c not in adopted],
-            "dropped": rows(record.get("dropped"), "why"), "choice_changed": record["choice_changed"]}
+    after, edits = list(paragraphs), []
+    for edit in record["edits"]:
+        place, new, why = (edit.get(k) for k in ("paragraph", "new", "findings")) if isinstance(edit, dict) else (None,) * 3
+        if type(place) is not int or not 1 <= place <= len(paragraphs) or place in [e["paragraph"] for e in edits] \
+                or not isinstance(new, str) or not isinstance(why, list) or not why \
+                or not all(type(n) is int and 1 <= n <= len(findings) for n in why):
+            raise StepFailed("an edit does not name one paragraph and the findings behind it")
+        if new.strip() == paragraphs[place - 1]:
+            continue
+        after[place - 1] = new.strip()
+        edits.append({"paragraph": place, "before": paragraphs[place - 1], "after": new.strip(), "findings": why,
+                      "basis": list(dict.fromkeys(b for n in why for b in findings[n - 1]["basis"])),
+                      "left_out": edit.get("left_out", "")})
+    answer = "\n\n".join(p for p in after if p)
+    if not answer:
+        raise StepFailed("revision removes the whole answer")
+    return {"answer": answer, "edits": edits, "dropped": rows(record.get("dropped"), "why"),
+            "choice_changed": bool(edits) and record["choice_changed"]}
 
 
 def fetch(home: Path, folder: Path, picked: list, found: list):
@@ -549,16 +554,17 @@ def fetch(home: Path, folder: Path, picked: list, found: list):
     text = "\n\n".join(a["text"].strip() for a in atoms.values())
     links = "\n".join(map(line, inside)) or "（没有）"
     onward = "\n".join(map(line, beyond)) or "（没有）"
-    (folder / "texts.md").write_text(text + "\n", encoding="utf-8")
-    (folder / "relations.md").write_text(links + "\n", encoding="utf-8")
-    replay = [{"id": "ke-texts", "path": "texts.md", "version": "KE B043", "source": "KE-CONSUME-2",
-               "sha256": sha((folder / "texts.md").read_bytes())},
-              {"id": "ke-relations", "path": "relations.md", "version": "KE B043", "source": "KE relations",
-               "sha256": sha((folder / "relations.md").read_bytes())}]
+    # What the model reads is what is frozen: the same files feed step 3 and a fixed-supply replay.
+    sections, replay = [("取来的专业原文", text, "ke-texts", "texts.md", "KE-CONSUME-2"),
+                        ("这些原文之间的关系", links, "ke-relations", "relations.md", "KE relations"),
+                        ("通向别处的关系", onward, "ke-onward", "onward.md", "KE relations")], []
+    for _, body, name, path, source in sections:
+        (folder / path).write_text(body + "\n", encoding="utf-8")
+        replay.append({"id": name, "path": path, "version": "KE B043", "source": source,
+                       "sha256": sha((folder / path).read_bytes())})
     write_json(folder / "resources.json", replay)
     seen = {f"{r['from']}→{r['to']}" for r in inside + beyond}
-    return set(atoms) | seen, {r["to"] for r in beyond} | {r["from"] for r in beyond}, [
-        ("取来的专业原文", text), ("这些原文之间的关系", links), ("通向别处的关系", onward)], {
+    return set(atoms) | seen, {r["to"] for r in beyond} | {r["from"] for r in beyond}, [v[:2] for v in sections], {
         "ids": sorted(atoms), "chosen_from_catalog": picked, "found_by_text": [i for i in found if i not in picked],
         "supply_sha256": sha(supply), "supply_bytes": len(supply),
         "relations_supplied": len(inside), "relations_listed": len(beyond), "replay": f"{folder.name}/resources.json"}
@@ -576,6 +582,7 @@ def e1(request: Path, out: Path, *, kernel: bool = True, kernel_path: Path | Non
     require(kernel or kernel_path is None, "a kernel path contradicts running without the kernel")
     steps, began = [], time.monotonic()
     loaded = load(request, "C" if kernel else "A", kernel_path)
+    out.mkdir(parents=True, mode=0o700)  # works, answers and KE texts below are readable by this user only
 
     def step(name, check=str.strip, extra=(), ask=""):
         problem = None
@@ -641,14 +648,14 @@ def e1(request: Path, out: Path, *, kernel: bool = True, kernel_path: Path | Non
             if grounded:
                 listing = encoded([{"n": n, **{k: f[k] for k in ("finding", "where", "changes", "effect", "reach") if k in f}}
                                    for n, f in enumerate(grounded, 1)]).decode("utf-8")
-                revision = step("4-revise", lambda reply: check_revision(reply, first, len(grounded)),
-                                [mine, ("事后得到的发现", listing)], REVISE)
+                paragraphs = re.split(r"\n\s*\n", first)
+                numbered = "\n\n".join(f"[{n}] {p}" for n, p in enumerate(paragraphs, 1))
+                revision = step("4-revise", lambda reply: check_revision(reply, paragraphs, grounded),
+                                [("你已经写好的判断", numbered), ("事后得到的发现", listing)], REVISE)
                 revised = revision.pop("answer")
                 knowledge.update(revision)
-                if revision["adopted"]:
+                if revision["edits"]:
                     answer, knowledge["status"] = revised, "USED"
-                else:
-                    knowledge["choice_changed"] = False
     except KeUnavailable as exc:
         knowledge.update(status="UNAVAILABLE", error=str(exc))
     except (StepFailed, OSError, ValueError, KeyError) as exc:

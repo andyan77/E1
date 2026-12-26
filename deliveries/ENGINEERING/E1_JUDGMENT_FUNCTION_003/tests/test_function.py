@@ -14,7 +14,7 @@ spec.loader.exec_module(judge)
 GAP = {"question": "拆开还是并排", "where": "右下", "would_change": "改法", "ids": ["AA-1", "ZZ-9"], "search": "并排与先后"}
 FOUND = {"finding": "两处相顶", "where": "右下", "basis": ["AA-1→BB-2"], "condition": "同一眼看见", "effect": "因果诊断",
          "changes": "不拆", "reach": "修法"}
-REVISED = "第二稿\n===\n" + json.dumps({"adopted": [{"n": 1, "sentence": "第二稿", "left_out": ""}], "choice_changed": False})
+REVISED = json.dumps({"edits": [{"paragraph": 1, "new": "第二稿", "findings": [1], "left_out": ""}], "choice_changed": False})
 CATALOG = "# KE\n用法：略\n## 基础原子\n- AA-1 甲题\n- BB-2 乙题\n- CC-3 丙题\n"
 
 
@@ -111,14 +111,14 @@ class CompleteFunction(unittest.TestCase):
 
     def test_used_knowledge_revises_and_leaves_its_trace(self):
         record, answer = self.e1([
-            "第一稿", reply(decision="use", reason="拿不准", gaps=[GAP]),
+            "第一段\n\n第二段\n\n第三段", reply(decision="use", reason="拿不准", gaps=[GAP]),
             reply(more=[], findings=[{**FOUND, "basis": ["AA-1→BB-2", "编造"]}, {**FOUND, "basis": ["编造"]}], rejected=[{"id": "CC-3", "why": "无关"}]),
-            "**第二稿**，留了一半\n===\n" + reply(adopted=[{"n": 1, "sentence": "第二稿，留了一半", "left_out": "另一半作品上看不到"},
-                                                        {"n": 1, "sentence": "稿里没有的话"}, {"n": 7, "sentence": "第二稿"}],
-                                               dropped=[], choice_changed=False)])
+            reply(edits=[{"paragraph": 2, "new": "新的第二段", "findings": [1], "left_out": "另一半作品上看不到"},
+                         {"paragraph": 3, "new": "第三段", "findings": [1]}], dropped=[], choice_changed=False)])
         k = record["knowledge"]
-        self.assertEqual((k["status"], answer, k["choice_changed"]), ("USED", "**第二稿**，留了一半", False))
-        self.assertEqual(([a["left_out"] for a in k["adopted"]], len(k["unconfirmed"])), (["另一半作品上看不到"], 2))
+        self.assertEqual((k["status"], answer, k["choice_changed"]), ("USED", "第一段\n\n新的第二段\n\n第三段", False))
+        self.assertEqual(k["edits"], [{"paragraph": 2, "before": "第二段", "after": "新的第二段", "findings": [1],
+                                       "basis": ["AA-1→BB-2"], "left_out": "另一半作品上看不到"}])
         self.assertEqual((k["findings"][0]["basis"], k["findings"][0]["basis_not_supplied"]), (["AA-1→BB-2"], ["编造"]))
         self.assertEqual((k["unknown_ids"], len(k["findings"]), len(k["ungrounded"])), (["ZZ-9"], 1, 1))
         self.assertEqual((k["supplies"][0]["chosen_from_catalog"], k["supplies"][0]["found_by_text"]), (["AA-1"], ["CC-3"]))
@@ -128,9 +128,13 @@ class CompleteFunction(unittest.TestCase):
         self.assertNotIn("AA-1", revise)
         frozen = json.loads((self.root / "out/supply-1/resources.json").read_text())
         judge.write_json(self.root / "out/supply-1/request.json", {**json.loads(self.source.read_text()), "resources": frozen})
+        self.assertEqual((self.root / "out").stat().st_mode & 0o077, 0)
+        for item in frozen:
+            self.assertIn((self.root / "out/supply-1" / item["path"]).read_text(encoding="utf-8").strip(), read)
         for arm in ("B", "D"):
             judge.prepare(self.root / "out/supply-1/request.json", self.root / arm, arm)
-            self.assertIn("原文 AA-1", (self.root / arm / "input/prompt.txt").read_text())
+            for part in ("原文 AA-1", "相顶", "补充"):
+                self.assertEqual((part in (self.root / arm / "input/prompt.txt").read_text(), part in read), (True, True))
 
     def test_follows_a_relation_once_and_only_to_a_listed_text(self):
         record, _ = self.e1(["稿", reply(decision="use", reason="r", gaps=[GAP]), reply(more=["BB-2", "QQ-1"], findings=[]),
@@ -139,12 +143,11 @@ class CompleteFunction(unittest.TestCase):
         self.assertEqual(record["knowledge"]["status"], "READ_NOT_USED")
 
     def test_a_revision_that_keeps_nothing_is_not_delivered(self):
-        for name, text, adopted in (("none", "改过的", []), ("restated", "第一稿\n", [{"n": 1, "sentence": "第一稿"}])):
+        for name, edits in (("none", []), ("restated", [{"paragraph": 1, "new": "第一稿 ", "findings": [1]}])):
             record, answer = self.e1(["第一稿", reply(decision="use", reason="r", gaps=[GAP]), reply(findings=[FOUND]),
-                                      text + "\n===\n" + reply(adopted=adopted, dropped=[], choice_changed=True)], name)
+                                      reply(edits=edits, dropped=[], choice_changed=True)], name)
             k = record["knowledge"]
-            self.assertEqual((k["status"], answer, k["adopted"], k["choice_changed"]), ("READ_NOT_USED", "第一稿", [], False))
-            self.assertEqual(len(k["unconfirmed"]), len(adopted))
+            self.assertEqual((k["status"], answer, k["edits"], k["choice_changed"]), ("READ_NOT_USED", "第一稿", [], False))
 
     def test_missing_release_and_failed_calls_are_never_called_refusal(self):
         def absent():
@@ -161,8 +164,10 @@ class CompleteFunction(unittest.TestCase):
                 ("model", ["稿", None, None], {}, "CALL_FAILED"),
                 ("malformed", ["稿", "不是 JSON", reply(decision="maybe", reason="r")], {}, "CALL_FAILED"),
                 ("revise", ["稿", use, reply(findings=[FOUND]), "没有记录", "仍没有"], {}, "CALL_FAILED"),
-                ("unbound", ["稿", use, reply(findings=[FOUND])] + ["改\n===\n" + reply(
-                    adopted=[{"n": 1, "sentence": "不在稿里"}], choice_changed=False)] * 2, {}, "CALL_FAILED")):
+                *((f"edit-{n}", ["稿", use, reply(findings=[FOUND])] + [reply(edits=edits, choice_changed=False)] * 2, {}, "CALL_FAILED")
+                  for n, edits in enumerate(([{"paragraph": 2, "new": "改", "findings": [1]}], [{"paragraph": 1, "new": "改", "findings": []}],
+                                             [{"paragraph": 1, "new": "改", "findings": [2]}], [{"paragraph": 1, "new": "", "findings": [1]}],
+                                             [{"paragraph": 1, "new": "改", "findings": [1]}] * 2)))):
             with self.subTest(name):
                 record, answer = self.e1(replies, name, **options)
                 self.assertEqual((record["knowledge"]["status"], answer), (status, "稿"))

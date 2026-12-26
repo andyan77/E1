@@ -9,7 +9,7 @@ E1 不建知识库，也不另做检索。它在自己的判断里发现缺口�
 | 1 判断 | 任务、作品、K。与“仅 K”条件逐字节相同 | 完整判断 |
 | 2 要不要知识 | 加上自己的判断和 KE 目录 967 个标题 | 不取，或至多三处疑问：哪里定不下来、读到什么会改变判断、要找的关系，以及想读哪几篇（可以一篇也没有） |
 | 3 拿知识问作品 | 所选原文、按疑问从正文检索到的原文、它们之间的关系、通向别处的关系 | 作品上的新发现（落点、依据、条件是否具备、改哪一句、动选择还是理由还是修法），以及不用哪几篇、为什么。需要时可沿关系再读一次 |
-| 4 改判断 | 自己的判断和发现，**看不到知识原文** | 改后的完整判断；每条留用的发现指到新稿里的一句，写明没采用的部分；丢弃了哪些、为什么 |
+| 4 改判断 | 自己的判断（按段编号）和发现，**看不到知识原文** | 只交要改的段：哪一段、整段新文、因哪几条发现；丢弃了哪些、为什么。程序替换这些段，其余一字不动 |
 
 不取、没有找到、读后不用时，交付的就是第 1 步原稿，一个字不动。
 
@@ -25,12 +25,12 @@ E1 不建知识库，也不另做检索。它在自己的判断里发现缺口�
 |---|---|---|
 | `DECLINED` | 模型判断不需要 | 第 1 步原稿 |
 | `NO_MATCH` | 有疑问，目录没选出、全文也没查到 | 第 1 步原稿 |
-| `READ_NOT_USED` | 取来读了，没有合用的，或终稿没有因它改动 | 第 1 步原稿 |
-| `USED` | 至少一处发现能在终稿里指到第一稿没有的一句 | 改后的判断 |
+| `READ_NOT_USED` | 取来读了，没有改动任何一段 | 第 1 步原稿 |
+| `USED` | 至少一段因发现而改 | 改后的判断 |
 | `UNAVAILABLE` | 本机没有获准的 KE 版本，或摘要不符 | 第 1 步原稿，写明原因 |
 | `CALL_FAILED` | 接口或某一步模型调用失败，重试一次仍不行 | 第 1 步原稿，写明原因 |
 
-后两种不是拒用，不能计入合理拒用。`USED` 由程序核对：模型指出的那句必须真在终稿里，并且第一稿没有；对不上的记入 `unconfirmed`，一条都对不上就算这一步失败。它只说明判断被改了，不证明那句话全因知识而来，也不说明改得好。
+后两种不是拒用，不能计入合理拒用。改动记录 `edits` 就是程序实际做的替换：第几段、改前、改后、因哪几条发现、这些发现的依据。`USED` 只说明判断被改了，改得好不好要另行评审；哪条发现促成哪段改动，仍是模型自己的说法。
 
 记录里还有：疑问、目录选中的和全文找到的编号、编造的编号、供给摘要和字节数、每条发现的依据与改动、没有实际送达的引用（`basis_not_supplied`）、没有依据而剔除的发现、不用的原文和理由、既没用也没解释的原文（`unexplained`）、选择是否改变、每步用时和用量。
 
@@ -51,11 +51,11 @@ E1 不建知识库，也不另做检索。它在自己的判断里发现缺口�
 准备接口目录（在有权限的机器上，`$KE` 是 knowledge-engineering 的克隆，`$E1_KE_HOME` 是仓库外的新目录）：
 
 ```bash
-mkdir -p "$E1_KE_HOME" && git -C "$KE" archive af610c0537db138bfdd390451b7a74fd6e76b9e3 tools/mcdm-use | tar x -C "$E1_KE_HOME" && for f in source.zip roles.zip; do git -C "$KE" show 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198:r05/delivery/$f > "$E1_KE_HOME/$f"; done && git -C "$KE" show 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198:r05/delivery/evidence/ke-v21-foundation-candidate/reviewed-relations-v2.1.json > "$E1_KE_HOME/reviewed-relations.json"
+mkdir -p -m 700 "$E1_KE_HOME" && git -C "$KE" archive af610c0537db138bfdd390451b7a74fd6e76b9e3 tools/mcdm-use | tar x -C "$E1_KE_HOME" && for f in source.zip roles.zip; do git -C "$KE" show 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198:r05/delivery/$f > "$E1_KE_HOME/$f"; done && git -C "$KE" show 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198:r05/delivery/evidence/ke-v21-foundation-candidate/reviewed-relations-v2.1.json > "$E1_KE_HOME/reviewed-relations.json"
 ```
 
 ## 固定供给对照
 
-每次取用都把实际供给冻结在 `supply-N/`：`texts.md`、`relations.md` 和带摘要的 `resources.json`。把 `resources.json` 的内容放进请求的 `resources`，B、D 两臂就能读到同一批知识。自主路径和固定供给是两种条件，分开记，不能互相代替。
+每次取用都把实际供给冻结在 `supply-N/`：原文 `texts.md`、它们之间的关系 `relations.md`、通向别处的关系 `onward.md`，以及带摘要的 `resources.json`。第 3 步读的就是这三份，没有别的知识。把 `resources.json` 的内容放进请求的 `resources`，B、D 两臂就能读到同一批知识。自主路径和固定供给是两种条件，分开记，不能互相代替。
 
-知识原文属私有材料，运行目录放在仓库外。
+知识原文属私有材料。运行目录放在仓库外，`judge.py` 建立时只给本人访问权限；复制或移动时要保持。

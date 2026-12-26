@@ -39,7 +39,7 @@
     "PROVENANCE.md",
     "KE.md",
     "examples/output/",
-    "本机私有 e1-jf-003-runs/r1、r2、r3、noise"
+    "本机私有 e1-jf-003-runs/r1 到 r4、noise"
   ],
   "completed": "判断内核 K 重写；KE 自主消费与拒用 R 实现；完整调用入口 e1 与五组冻结条件；真实模型运行与变量隔离核对。",
   "checks": [
@@ -58,13 +58,18 @@
     {
       "name": "real native runs, current runner",
       "result": "PASS",
-      "passed": 27,
-      "total": 27,
-      "scope": "transport only; 7 complete-function runs, 4 fixed conditions, 16 variability runs"
+      "passed": 11,
+      "total": 11,
+      "scope": "transport only; 7 complete-function runs and 4 fixed conditions"
     },
     {
       "name": "variable isolation by digest",
       "result": "PASS"
+    },
+    {
+      "name": "choice variability, 16 runs, previous runner with identical first-step input",
+      "result": "PASS",
+      "scope": "transport only"
     },
     {
       "name": "independent review of b548612",
@@ -72,7 +77,12 @@
       "note": "K 通过本轮构建范围；R、E1 三项必须先修，已修待复核"
     },
     {
-      "name": "independent recheck",
+      "name": "independent recheck of 2939ede",
+      "result": "FAIL",
+      "note": "K 仍通过；两项已关闭，余下问题已用简化设计修复"
+    },
+    {
+      "name": "independent recheck of this candidate",
       "result": "NOT_VERIFIED"
     },
     {
@@ -86,13 +96,13 @@
     }
   ],
   "disagreements": [
-    "P05：原生 4/4 选甲，仅 K 2/7 选甲，历史评审为甲；对 K 不利的小样本信号",
-    "T03 仅 K 6/7 选甲；旧的附知识改选不能归因于知识",
+    "两案原生 8/8 选甲，仅 K 8/16 选甲（P05 2/8、T03 6/8），历史评审为甲；对 K 不利的小样本信号",
+    "旧的附知识改选不能归因于知识",
     "READ_NOT_USED、NO_MATCH 与沿关系再读未在真实运行中出现"
   ],
   "next_action": "差异复核；合并前在 infra/modules.json 登记；其后按既定门槛进入 S2/S3 独立专业验收，按条件多次独立运行。",
   "status": "SUBMITTED",
-  "submitted_at": "2026-12-26T05:37:40.658460+00:00",
+  "submitted_at": "2026-12-26T05:48:02.228374+00:00",
   "field_notes": {
     "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
     "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
@@ -104,26 +114,26 @@
     "acceptance_scope": "依项目契约 F07 记录本次实际核验的范围，保留负结果。"
   },
   "candidate_identity": {
-    "runner_version": "E1-JF-003-r2",
+    "runner_version": "E1-JF-003-r3",
     "kernel_sha256": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
-    "runner_sha256": "ba39680576f50088b5588b385c20bb88f8bafaba7dd0fa82fcd395f9e2e785a0",
+    "runner_sha256": "8656d77b937e599f613022c644cc2300c8ecec2fbfd7e8fe3e650e38eaf2934c",
     "knowledge_release": "KE B043 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198",
     "knowledge_interface": "af610c0537db138bfdd390451b7a74fd6e76b9e3",
     "requested_model": "gpt-6.2-sol / high",
     "actual_response_model": "NOT_VERIFIED"
   },
   "condition_refs": [
-    "r3/text",
-    "r3/text-nokernel",
-    "r3/T03",
-    "r3/P05",
-    "r3/qin",
-    "r3/date",
-    "r3/date-noke",
-    "r3/fixed-A",
-    "r3/fixed-B",
-    "r3/fixed-D",
-    "r3/fixed-DEV01",
+    "r4/text",
+    "r4/text-nokernel",
+    "r4/T03",
+    "r4/P05",
+    "r4/qin",
+    "r4/date",
+    "r4/date-noke",
+    "r4/fixed-A",
+    "r4/fixed-B",
+    "r4/fixed-D",
+    "r4/fixed-DEV01",
     "noise/"
   ],
   "acceptance_scope": [
@@ -147,36 +157,36 @@
   "base_commit": "66d5213",
   "artifacts": {
     "KE.md": {
-      "sha256": "06c184d2a6236390275e59a2b05eef3579654216b0d56c8a2caaa6e1f39a0820",
-      "bytes": 5050
+      "sha256": "e9562e8f72f4756abf0c92d292ca243e87d8662c54e2f3c0be5dc9eee2e1e477",
+      "bytes": 5229
     },
     "KERNEL.md": {
       "sha256": "80724e8f24a4dd96fe8cdff5129cf90b3e189a48b6305897dbff1cf59babb4e4",
       "bytes": 6481
     },
     "PROVENANCE.md": {
-      "sha256": "d5b46e2537939d0f3c214d7ead8660c65114f770c914461320ee8ee0ad275685",
+      "sha256": "0d6fade8464375d1ba9555b1199a4197b57540222d7f3cedb8c0613a7c577132",
       "bytes": 7364
     },
     "README.md": {
-      "sha256": "a4dc34e30f4d3ea8bb78481b0312ec0d9545d4ae25e63ae6440771fdbea38209",
-      "bytes": 4198
+      "sha256": "8b0107af08412438b40ef62f11503428a980d7ace4e69d790507bee28dbf4680",
+      "bytes": 4237
     },
     "VALIDATION.md": {
-      "sha256": "b5e5cbe269356a841a2c20c5a4b4869a0e4c571b5a4c5fe867a1351343d22407",
-      "bytes": 4352
+      "sha256": "dfe4b7e53a7fcbaa5fe66b1893692e38779b71975fcdc0a7b7c53f1eef81ab6b",
+      "bytes": 5060
     },
     "examples/README.md": {
-      "sha256": "06a85c5d6d77f3f74838f3cae0d6277157e394fa38dade2130f4984360c4757a",
-      "bytes": 612
+      "sha256": "103a29290b69e6eef09eae1197adcd054e2c416e5eb3f1f34d71476098256458",
+      "bytes": 669
     },
     "examples/output/answer.md": {
-      "sha256": "a21120878654d67638b4e25313d5471045d57a30b1cbf88af896f8d1f31d8852",
-      "bytes": 1770
+      "sha256": "e3f0038b97fe7e5282abb5d904ac94e53280254f635bf157c46e8ce015f8f37b",
+      "bytes": 1784
     },
     "examples/output/first.md": {
-      "sha256": "0e6fc98fe1fbd28faadfe7ff553d4bdf0bfc50516c92d1992ef53a74e37fb90f",
-      "bytes": 1615
+      "sha256": "1de59b1d66f2526388526d110954de4a3a752f02a237d9cf582ea92f71b2b861",
+      "bytes": 1254
     },
     "examples/request.json": {
       "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
@@ -191,12 +201,12 @@
       "bytes": 335
     },
     "judge.py": {
-      "sha256": "ba39680576f50088b5588b385c20bb88f8bafaba7dd0fa82fcd395f9e2e785a0",
-      "bytes": 43155
+      "sha256": "8656d77b937e599f613022c644cc2300c8ecec2fbfd7e8fe3e650e38eaf2934c",
+      "bytes": 44102
     },
     "tests/test_function.py": {
-      "sha256": "2f86dec266ed7d8d66a175f17e8c2d7ad93367f400aa81c185d3323f13b267a9",
-      "bytes": 11218
+      "sha256": "baa4e16a1e29469c7f33fb1e54cc8d37d6eab24eb58e1d9c5f33fb83c26b385c",
+      "bytes": 11750
     },
     "tests/test_judge.py": {
       "sha256": "1e8cc6f3279be29852efd8de92b49db2a5b09841067f73f590535f9bbe5fc7e6",
