@@ -395,6 +395,21 @@
       "bytes": 21630
     },
     {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/KERNEL-REPLACEMENT.md",
+      "sha256": "073899349895fe429b7c7eb2c880cf75578bc14387547b544a80f6977501178d",
+      "bytes": 5869
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/PLAN.md",
+      "sha256": "03431eaa8b8c1f2f501ba034cbcd92bfea5d50212fc7bb1dd77d2801f877b6b3",
+      "bytes": 7118
+    },
+    {
+      "path": "deliveries/ENGINEERING/E1_JUDGMENT_FUNCTION_003_S2/README.md",
+      "sha256": "175cf4873d2eb6cf4f96db6c3c23eb96181e44e39f810209704a2dcef25e52e8",
+      "bytes": 1960
+    },
+    {
       "path": "deliveries/W2/W2_FINAL_ACCEPTANCE/C2_EXECUTION_HANDOFF.md",
       "sha256": "6516093cbeab1f9dca922896df59540602e6ede00ce7e0a96cbae3808b7313b7",
       "bytes": 2161
