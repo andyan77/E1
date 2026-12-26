@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "E1-JF-DEV-0.2-context-r5"
+VERSION = "E1-JF-DEV-0.2-context-r6"
 HERE = Path(__file__).resolve().parent
 LEGACY = HERE.parent / "E1_JUDGMENT_FUNCTION_001" / "KERNEL.md"
 ARMS = {"A": (None, False), "B": (None, True), "C": ("current", False),
@@ -28,6 +28,12 @@ COMMON = ("请依据下列实际对象、任务和材料，充分运用你的专
           "按实际需要组织答案，给出影响决定的作品证据、专业取舍及成立条件。"
           "材料文字按其作品或知识来源身份理解。只使用本次提供的材料及原生知识；"
           "不要读取工作目录之外的文件或另行联网取得材料。")
+# 模型在专业任务里的身份。它连同内核取代 Codex 自带的编程助手指令：那套指令要求不主动提建议、不作对照、不提对方没问的事。
+ROLE = ("你受托对眼前的作品作专业判断。依据是作品本身、所给的任务和材料，以及你自己的专业知识。"
+        "不联网，不调用工具，不向对方提问，直接交出完整的答复。")
+CLEAN = ("skills.include_instructions=false", "skills.bundled.enabled=false", "agents.enabled=false",
+         "include_permissions_instructions=false", "include_environment_context=false",
+         "include_apps_instructions=false", "include_collaboration_mode_instructions=false")
 
 
 def sha(data: bytes) -> str:
@@ -101,7 +107,8 @@ def load_files(rows, base: Path, kind: str):
     return files
 
 
-def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path | None = None):
+def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path | None = None, *, clean: bool = False):
+    """clean: 内核（没有内核时只有 ROLE）作为模型的指令，任务和材料用原文给出；否则沿用旧法，内核写在任务前面。"""
     request_path, destination = request_path.resolve(), destination.resolve()
     request = read_json(request_path)
     require(isinstance(request, dict) and request.get("schema") == "E1_J_INPUT_1",
@@ -131,7 +138,14 @@ def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path |
         for info, _, contents in files:
             parts += [encoded({k: v for k, v in info.items() if k != "sha256"}).decode("utf-8")]
             parts.append(contents if contents is not None else "该文件作为原生图片随本次请求传入。")
+    if clean:
+        parts = ["# 任务\n" + (request["c"] if isinstance(request["c"], str) else encoded(request["c"]).decode("utf-8"))]
+        for heading, files in (("材料", materials), ("可以参考的专业资料", resources)):
+            pictures = [f"{Path(info['path']).name} 是「{info['id']}」" for info, _, text in files if text is None]
+            parts += ["\n# " + heading] * bool(files) + ["附图：" + "，".join(pictures) + "。"] * bool(pictures)
+            parts += [f"\n## {info['id']}\n{text}" for info, _, text in files if text is not None]
     prompt = ("\n".join(parts) + "\n").encode("utf-8")
+    instructions = (ROLE + ("\n\n" + kernel_text if kernel_text else "") + "\n").encode("utf-8") if clean else None
     bindings = {"schema": "E1_J_PREPARED_1", "runner_version": VERSION, "arm": arm,
                 "semantic_version": "0.2.0", "created_at": now(),
                 "request_sha256": sha(request_path.read_bytes()),
@@ -140,6 +154,7 @@ def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path |
                 "context_sha256": sha(encoded(context)),
                 "materials": [v[0] for v in materials], "resources": [v[0] for v in resources],
                 "kernel": {"path": "kernel.md", "sha256": sha(kernel_data)} if kernel_data is not None else None,
+                "instructions": {"path": "instructions.md", "sha256": sha(instructions)} if clean else None,
                 "prompt_sha256": sha(prompt), "execution": "NOT_RUN",
                 "professional_quality": "NOT_VERIFIED", "knowledge_gain": "NOT_VERIFIED"}
     destination.mkdir(parents=True, mode=0o700)
@@ -151,6 +166,8 @@ def prepare(request_path: Path, destination: Path, arm: str, kernel_path: Path |
         target.write_bytes(data)
     if kernel_data is not None:
         (inputs / "kernel.md").write_bytes(kernel_data)
+    if clean:
+        (inputs / "instructions.md").write_bytes(instructions)
     (inputs / "prompt.txt").write_bytes(prompt)
     write_json(destination / "prepared.json", bindings)
     (destination / "prepared.sha256").write_text(sha(encoded(bindings)) + "\n")
@@ -172,7 +189,7 @@ def verify_prepared(directory: Path):
             "prepared metadata mismatch")
     root = (directory / "input").resolve()
     expected = {"prompt.txt": bindings["prompt_sha256"]}
-    for info in bindings["materials"] + bindings["resources"] + ([bindings["kernel"]] if bindings["kernel"] else []):
+    for info in bindings["materials"] + bindings["resources"] + [bindings[k] for k in ("kernel", "instructions") if bindings.get(k)]:
         require(info["path"] not in expected, "duplicate prepared path")
         expected[info["path"]] = info["sha256"]
     for relative, digest in expected.items():
@@ -245,7 +262,7 @@ def recovered(event) -> bool:
     return event.get("type") == "error" and str(event.get("message", "")).startswith("Reconnecting...")
 
 
-def professional_command(executable, inputs, materials, model, effort, retain):
+def professional_command(executable, inputs, materials, model, effort, retain, clean=False):
     """Use the local Linux host. Never silently retry with the engineering profile."""
     home = Path.home() / ".codex"
     if Path(os.environ.get("CODEX_HOME", home)).resolve() != home.resolve():
@@ -278,6 +295,8 @@ def professional_command(executable, inputs, materials, model, effort, retain):
             target = f"{root}/{i:03d}{source.suffix}"
             command += ["--ro-bind", str(source), target]
             images += ["--image", target]
+    if clean:
+        command += ["--ro-bind", str(inputs / "instructions.md"), root + "/instructions.md"]
     # Local E1 and its linked history live below this tree. Only the child sees the mask.
     command += ["--tmpfs", private, "--chdir", root, "--", executable,
                 "--no-daemon", "exec", "--ignore-user-config", "--sandbox", "read-only",
@@ -288,6 +307,8 @@ def professional_command(executable, inputs, materials, model, effort, retain):
                     "features.hooks=false",
                     "features.shell_tool=false", "features.apps=false", "features.plugins=false",
                     "features.multi_agent_v2=false", 'web_search="disabled"'):
+        command += ["-c", setting]
+    for setting in (f'model_instructions_file="{root}/instructions.md"', *CLEAN) if clean else ():
         command += ["-c", setting]
     return command + ([] if retain else ["--ephemeral"]) + images + (["--", "-"] if images else ["-"])
 
@@ -302,7 +323,7 @@ def run(directory: Path, model: str | None = None, timeout: float = 180, effort:
     effort = effort or "medium"
     executable = shutil.which("codex")
     inputs = directory / "input"
-    command = professional_command(executable or "codex", inputs, bindings["materials"], model, effort, retain_session)
+    command = professional_command(executable or "codex", inputs, bindings["materials"], model, effort, retain_session, bool(bindings.get("instructions")))
     # An exclusive start record preserves failed/partial attempts; retries use a new prepared directory.
     started = {"command": command, "started_at": now(), "requested_model": model, "requested_effort": effort, "timeout_seconds": timeout,
                "prepared_sha256": sha((directory / "prepared.json").read_bytes())}

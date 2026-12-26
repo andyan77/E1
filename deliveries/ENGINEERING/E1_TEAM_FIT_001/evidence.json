@@ -1,6 +1,6 @@
 {
  "schema": "E1_LOCAL_EVIDENCE_INDEX_1",
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "formal_state": "revision 26 unchanged",
  "scope": "Development evidence held locally. Digests identify the sealed manifests; they do not prove professional effect.",
  "cleanup": "2026-12-22 removed rebuildable pictures, input copies and run logs. manifest_before_cleanup lists everything that existed before; manifest lists what is kept.",
@@ -371,6 +371,32 @@
    "manifest_sha256": "e411b5c292abfbf872947a36fd0c20b1e61cde0a570a2c9ae536cf6c91fc4bac",
    "files": 623,
    "study_sha256": "2dc332b3a673128704b41e56d391f5d75ee458d4bcff89ec3c5dd66613f42496"
+  },
+  {
+   "id": "function-live-runs",
+   "result": "DEVELOPMENT_ONLY",
+   "judged_by": "blind coding by separate sessions",
+   "calls": 152,
+   "manifest_sha256": "3e5fe44ad9f95bee445446931fe7a512345c045c157b7d0015c92887f9dc812b",
+   "files": 243,
+   "study_sha256": "3d99dafd9d9e05444d4d263e051d2f8730c6e8913fb4f2005a913036761759ea"
+  },
+  {
+   "id": "knowledge-from-real-reviews-and-revisions",
+   "result": "NOT_VERIFIED",
+   "judged_by": "refuted by separate sessions, then trimmed by builder",
+   "manifest_sha256": "d7c7e18687d8335202355195d3a1bfa22b963a6b90d1fe5e6ac9eb9b728514ed",
+   "files": 32,
+   "study_sha256": "9745b7d67eabbadd256a396671b4a831df3248b83b543f5df8554dcf234a0b76"
+  },
+  {
+   "id": "revise-one-poster",
+   "result": "ONE_CASE_ONLY",
+   "judged_by": "separate sessions",
+   "calls": 4,
+   "manifest_sha256": "84868798e30759e37e99782ffa4071b5b05fde3921646c40892fdc00bfcff735",
+   "files": 97,
+   "study_sha256": "c6265008e318424e4e8840861afed9c3b942d88d7ae99d64f41b816ab455e973"
   },
   {
    "id": "trial-creative-brief",

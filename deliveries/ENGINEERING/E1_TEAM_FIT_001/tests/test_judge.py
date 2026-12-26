@@ -222,6 +222,29 @@ class TransportControls(unittest.TestCase):
         with self.assertRaises((OSError, ValueError)):
             self.prepare(name="missing")
 
+    def test_kernel_becomes_the_instructions_and_the_task_stays_readable(self):
+        self.request.update(c="第一行\n“第二行”")
+        self.save()
+        kernel = self.root / "k.md"
+        kernel.write_text("内核原文", encoding="utf-8")
+        for arm, expected in (("A", judge.ROLE + "\n"), ("D", judge.ROLE + "\n\n内核原文\n")):
+            with self.subTest(arm=arm):
+                path = self.root / ("clean" + arm)
+                bindings = judge.prepare(self.source, path, arm, kernel if arm == "D" else None, clean=True)
+                prompt = (path / "input/prompt.txt").read_text(encoding="utf-8")
+                self.assertEqual((path / "input/instructions.md").read_text(encoding="utf-8"), expected)
+                self.assertIn("第一行\n“第二行”", prompt)
+                self.assertIn("001.png 是「view」", prompt)
+                self.assertNotIn("内核原文", prompt)
+                self.assertEqual("A research resource" in prompt, arm == "D")
+                self.assertEqual(judge.verify_prepared(path), bindings)
+                command = judge.professional_command("codex", path / "input", bindings["materials"], "m", "high", True, True)
+                self.assertIn('model_instructions_file="/tmp/task/instructions.md"', command)
+                self.assertTrue(set(judge.CLEAN) <= set(command))
+        (self.root / "cleanD/input/instructions.md").write_text("改过", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "input mismatch"):
+            judge.verify_prepared(self.root / "cleanD")
+
     def test_synthetic_native_argument_binding_and_identity_limit(self):
         path, _ = self.prepare()
         events = [{"type": "thread.started", "thread_id": "SYNTHETIC"},
