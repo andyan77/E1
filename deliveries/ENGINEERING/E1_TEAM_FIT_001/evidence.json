@@ -1,0 +1,420 @@
+{
+ "schema": "E1_LOCAL_EVIDENCE_INDEX_1",
+ "date": "2026-12-25",
+ "formal_state": "revision 26 unchanged",
+ "scope": "Development evidence held locally. Digests identify the sealed manifests; they do not prove professional effect.",
+ "cleanup": "2026-12-22 removed rebuildable pictures, input copies and run logs. manifest_before_cleanup lists everything that existed before; manifest lists what is kept.",
+ "rounds": [
+  {
+   "id": "milestone2",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "2f1b8242291e77098a712aa77fb8b504da976f5769331b7613ea5a3dc73557b5",
+   "files": 391,
+   "manifest_before_cleanup_sha256": "69876deacb883d155b0b243000c1bc272df14e47a07b92ef393febe54130c132",
+   "study_sha256": "c9f5054c6d68b0f329da58093e17db6884d92dce2454e4709c9dd4eb7b898171"
+  },
+  {
+   "id": "m2-r2",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "601e84493ff0f72beccb2887c459a84d13b81bef764f5e31fed558a9cc4d76da",
+   "files": 414,
+   "manifest_before_cleanup_sha256": "64bbdb75af8ecd7ec73871cb29a91b1a475dbcce67d1e82b96f9289aba2f127d",
+   "study_sha256": "96c05e65a9c256838e1922a94407956c6c17d5088bb1d323b6e9b275b04fc559"
+  },
+  {
+   "id": "m2-r3",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "f01cd658e43dc78a2ed529622f71e63252472481d4b313b71482fd6845d16d51",
+   "files": 525,
+   "manifest_before_cleanup_sha256": "852709c67b5e06f25b51b5fef7a570edfb7b83f3ad6da2971fa4301dab5bb36b",
+   "study_sha256": "65dcbf2ede5977794df14a430ee3f8e3b73dc30f62fa4babf54c635f459e605d"
+  },
+  {
+   "id": "m2-r4",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "e4a8bcb8fb6868da2eed1fbcb15bd699fb7f08d27280dea450fbec659b6cc65d",
+   "files": 216,
+   "manifest_before_cleanup_sha256": "3ac9d551e179966d01de0400d693440e48c630f7fb6f24931ac5bccfd35ef3a4",
+   "study_sha256": "dcc48d98af921915d9462c0651cc45a983d83ad6aaedb63aac2e6371b6738436"
+  },
+  {
+   "id": "m2-r5",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "e2afca9eafe04411ca53726aae66e2d8403656c3c68342340cc245897a209ab6",
+   "files": 222,
+   "manifest_before_cleanup_sha256": "b988b07749f41691209e9ac33ec1238596d11a04097f8318318de9e9ae666de2",
+   "study_sha256": "bbfffc2b99380dcac214ff47bca2874001f6a6ba42946c648121769f4fb30320"
+  },
+  {
+   "id": "m2-r6",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "2c51bf5718dcf64713d63672b1991b3a2d8fae65782f40e3f6a8ec23965bb9a8",
+   "files": 234,
+   "manifest_before_cleanup_sha256": "6d721e4d48baf1266f5e6d21482b637f950f9a8fe3bc8e03b2047c814dc303ee",
+   "study_sha256": "2a9942441e03903a5661390d0c6a4f244269b14c2c80df78f4b48b7cfde725d8"
+  },
+  {
+   "id": "m2-studio",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "3bda114a5bed0cb472ea06d372c770823464cfbd300b98f4b033dc34cce4f4a4",
+   "files": 450,
+   "manifest_before_cleanup_sha256": "b5017276b6a6cdd5e393c50437e204474e1d4cbf8ce0bcd5e6ab46b29749b6e6",
+   "study_sha256": "185007032f02b541999ad760c190c798514c9b2b2ee8c83a1a77299aa5a4f0c6"
+  },
+  {
+   "id": "m2-play",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "a40068fa16b2a333d52e65818561fe91bf14681cad8765197802caf29ad9d53b",
+   "files": 432,
+   "manifest_before_cleanup_sha256": "1af274cab42d58d505772cad9a163b45cb5c9943bf6411bdf6c606f41df0e766",
+   "study_sha256": "dc69c3c8eebbc723c022e851661f18eac858b286dfcad0264cd378144cfc6e2d"
+  },
+  {
+   "id": "m2-play2",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "ccdc3bf8a8fc78d38413a6a9abbe2a8563bee9db31e2376b528f6fe6cd09d4a9",
+   "files": 481,
+   "manifest_before_cleanup_sha256": "3929d869c0718b1eb6d0a9947bab9206776976fe381152ba88238783666fb908"
+  },
+  {
+   "id": "m2-pair",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "b522ff658b86e02e0e694e7c599c63e90c16d81ca81569feea3f269d7c9ec940",
+   "files": 176,
+   "manifest_before_cleanup_sha256": "c14df863c42a61816c51bf6cb02d7e21eaef15d55451de798d75c4fc65164824",
+   "study_sha256": "3af70d25ebd6f7d4caf3bfed743b20f713c22d6507c432ef8d9b1f64cebd15a1"
+  },
+  {
+   "id": "m2-choice",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "6ef4dce9f25dd3ef06cf1fb204f5b5729a19448314d45b6963850353674690c5",
+   "files": 168,
+   "manifest_before_cleanup_sha256": "929253b10239e74fae8c3db25ea51a305d8c4275e95737d6729edbf3dc43af8d",
+   "study_sha256": "f538e3c3ee28828b2110a975816b52c3a544c53b8da7c132ba4a55e144b680ff"
+  },
+  {
+   "id": "m2-supply",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "56fdc82c5e0c2db15553a36a93ed65bc92f31ebed5d6f7b6992f6929983c7f8a",
+   "files": 163,
+   "manifest_before_cleanup_sha256": "3a8132ff9e12ed529e1a4b4c6fa8d59a74bd5b3968bbea3d716724d5fc569859",
+   "study_sha256": "6b9b51aa1b513daa4f8bf3a418e175ee68f396a35e85ca46d8a7c7d35a3f3536"
+  },
+  {
+   "id": "m2-firstwork",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "2d5e10cda69d6d66aea435052690256d2e85675f053b3c846806b72edfec3aa3",
+   "files": 123,
+   "manifest_before_cleanup_sha256": "4dcd506c9f35e1506a844e7822cc1e99980b33bf340ff7adc89cbdc3b9b3229e",
+   "study_sha256": "2825d87ae06a3099342736a956363e50f4e3d7a76df224dff8aa50598c8d968e"
+  },
+  {
+   "id": "m2-studio-turn",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "502a2c63f3a913a70d0d9f5159d18a1b7f7e9f4a6540de45bd9824852b8c372d",
+   "files": 127,
+   "manifest_before_cleanup_sha256": "cf55813f4467b90b5b26210240e97036329af5d17b7810eebb972fb87933f2b5",
+   "study_sha256": "ab874facbfc0fff6fc8847d9134cf406e9401c0af10664ad449b928e056e6ed3"
+  },
+  {
+   "id": "m2-context",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "e21f9b6957fa2c303ca3c160bbac1557317a11c591f29201b5c973dd873f3806",
+   "files": 287,
+   "manifest_before_cleanup_sha256": "22ed59153bf2c6d8a8c1395cdb16b6607dfb7eb99b7467f70aa89ca7a55c7c04",
+   "study_sha256": "c7b9b233b7e44722e92808862c8010eb39785bdacc552284b3d58d098cb6b2b5"
+  },
+  {
+   "id": "m2-form",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "1a03759c651f761e89a00889a497d7cd5598b21b6fa178e980e92c9f3139a860",
+   "files": 256,
+   "manifest_before_cleanup_sha256": "446f4ad7ce56fbb19912ef2305414bc8a3af26fb0c51f2e4870716e6f8584b37",
+   "study_sha256": "9af0a6f659707a2090fc55b0c11350d4a9a9eda070d5bef6356bc59e934cbd78"
+  },
+  {
+   "id": "m2-duet",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "b6f8be76ab3a46fd45ffa1f7371a906d6eb36573e46a03ccb121d8f6da974147",
+   "files": 420,
+   "manifest_before_cleanup_sha256": "ee80601e9c3d2954cebf5314a17a482420193eba7a0c89d8c284d5920e7a3da6",
+   "study_sha256": "981a18fa19a5d08a243f5fb54533d84ff2caf4188b16a1423017f47507cbb05d"
+  },
+  {
+   "id": "m2-transfer",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "65cbcc9906b4576af4aa4036af1c8332c6dba64499836571af2c20656eaa15e9",
+   "files": 421,
+   "manifest_before_cleanup_sha256": "9736fdf53a8023249ecd7cda1d7041fe12188fead3aba91fa76dda1c5fbd0d9a",
+   "study_sha256": "68be9e0a56b395305f5cd43e8416b549711864cf17641e2748b58ba7379a439f"
+  },
+  {
+   "id": "m2-origin",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "0e3e473625ab38c2b3c977238c1d174a286a40ed6939be87c4e1831873876f01",
+   "files": 529,
+   "manifest_before_cleanup_sha256": "4e477fd88804d93fdcb82257c9261b56d08e6902b2d5b5d1e14272b6b639efa9",
+   "study_sha256": "64a3903758c6549de32c483b1a9bf1628f6ca292c606c5572cac1757bfd0a105"
+  },
+  {
+   "id": "m2-factor",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "771477838d4ba70b57ba445a7df7df83b1d144a25d1f160de66812b7ec2e8ece",
+   "files": 211,
+   "manifest_before_cleanup_sha256": "eaddf27f8a33042f0ef7f0e45429415e0db15acd2d96bd633ae927c7d137140f",
+   "study_sha256": "06060ccaf82c6afd002d335b4e05470acb8c67a6877e7383625644125ae34418"
+  },
+  {
+   "id": "m2-sight",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "e0aa775a08fb9b7ea6b325592706a4a5454bb376ed53e915df6e8f30753b8e26",
+   "files": 249,
+   "manifest_before_cleanup_sha256": "59ef3256e5f8dc37e24669192581e9622e6adca8bd37f05d81edd86e8bfa70a1",
+   "study_sha256": "9c037ee1beed17f090723ab5a1b2e0a7a2c297a1d1b6f71c56ff01a7795f632b"
+  },
+  {
+   "id": "m2-pro",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "6c39925ed52f1f0a1dc55e2c0442b26581679a8d9c506f0a09b9b1c418633956",
+   "files": 1650,
+   "manifest_before_cleanup_sha256": "b6f5b48e654a35ca266be8052cbd5828cc67c5379fcf534e0bb74185570f82d0",
+   "study_sha256": "8759872f150b7514744a6dd9fc3fe0936c5953a19ea037a2ac381f1e80f01e09"
+  },
+  {
+   "id": "m3-headroom",
+   "result": "PASSED_RULE_FOLLOWING_ONLY",
+   "manifest_sha256": "100709f6c7666697cbd80c283c543697f0032e6898ddcfd8fa55c0e80dee9122",
+   "files": 1412,
+   "manifest_before_cleanup_sha256": "1522e2f3d4028e71ffd6b5e92925f1d8ce697e4afa124aca8c1150adef540ef7",
+   "study_sha256": "32f9d0685c5a518d90ec1e181a099f03786905b9927a2dcf75e18e25988b37aa"
+  },
+  {
+   "id": "m4-pick",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "ee347a998dd91dcca8656ac315e0c627f490a45bf65debcd831a8809f1e5d5e1",
+   "files": 333,
+   "manifest_before_cleanup_sha256": "5e83862baaecb2a782e29eddbd3a52d2cf1efe1fc4a04b01381c74a94e2aea51",
+   "study_sha256": "f8606b6712b01b0fdb62fa3a0012323915c69c48d13406247d280f1f751c6396",
+   "status": "not relied on; the 2026-12-23 voiding reason was withdrawn on 2026-12-24 because the works are external"
+  },
+  {
+   "id": "m5-real",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "ebb4b85f34a7da31d8878a451d772c2624a3d474021873c76036904a77223cbe",
+   "files": 844,
+   "manifest_before_cleanup_sha256": "da19c8cfd192a990c14a8c497b391b4d390aee6c889f295b10218f287fa63c11",
+   "study_sha256": "659aeb6a64c7f39a4bce99826c54c5d8cef4e2c3f4a949d399cfd0e8fbc64c32",
+   "voided": "material came from old projects in the local system; not relied on (wording corrected 2026-12-24)"
+  },
+  {
+   "id": "m6-direction",
+   "result": "VOID",
+   "manifest_sha256": "3d74cf6abd7e7b30e6d24367010811c8d02449193d5d2868f3918bb95c8e50b3",
+   "files": 460,
+   "manifest_before_cleanup_sha256": "d2d125727fde8d2a5907cb15861500601319a737dcc0156e3cf269ffbf8c7648",
+   "study_sha256": "a2a3ff6856c298875765c8f5d4cf1f01ed4991a3d4ea899f85323a756fce260a"
+  },
+  {
+   "id": "m7-gate",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "1fd6eee31fe16a325ad5df78c975d71dc147ba9049ed377a542ade72de814961",
+   "files": 336,
+   "study_sha256": "e0c939075234f500ebbb41334a18f2ad1cb5dc8be48c0ca718b7d65a64dbd1af"
+  },
+  {
+   "id": "m8-ruler",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "d5e39584521b5243b9eeaeff30e73b0a699f7532d8ddf345be48d4f03f8249ef",
+   "files": 1109,
+   "study_sha256": "bddb9f25aa4db780c132d5045d9bf951d560250394d34ca04fa3d0aab6fa8770"
+  },
+  {
+   "id": "m9-material",
+   "result": "NOT_PASSED",
+   "manifest_sha256": "fb08c2953f3ba219feafebcf5b023eed624146cbdbde7dc0f90605b41f9cdd2a",
+   "files": 1663,
+   "study_sha256": "42263ceed58853aabc3446c3428a5c84aa57fa942c36338baaf1150b84810a60"
+  },
+  {
+   "id": "m10-claude",
+   "result": "PASSED_ONE_ROUND",
+   "manifest_sha256": "b8a4a22273ee9a7fd33e76d2d668c0513e9446ec0608b7a2314b01584cf3fe11",
+   "files": 28,
+   "study_sha256": "6011c1a29921f29295745aa95db6388887357a16656cc5170cf51752f30681ff"
+  },
+  {
+   "id": "m11-coat",
+   "result": "NOT_PASSED",
+   "judged_by": "builder under owner delegation",
+   "manifest_sha256": "7c43fd9078599e2cda647363d9096cb3e3194b067c8ab82e4aebff739a324996",
+   "files": 57,
+   "study_sha256": "e0ba78771725fce4ba3c8aa5b9e3c75aa3ec41f4904fb0692789f00736eb1d4e"
+  },
+  {
+   "id": "m12-command",
+   "result": "FIRST_RUN_NOT_PASSED_CONFIRMATION_PASSED",
+   "manifest_sha256": "39aa92b7c2807471f771a6885d945c2296db76b4ccaa9580cdffc87209a99904",
+   "files": 615,
+   "study_sha256": "ce1a8906d6bc8b405e39dd68f503f25f89d9a3224a2a92ba7dca462fc2322079",
+   "after_review_study_sha256": "b39d6e0d0c9122c5c926ea41e46adc175f7df705798a1c3097fcaa8e13e4711e"
+  },
+  {
+   "id": "m13-loop",
+   "result": "PARTLY_VOID_REST_NOT_PASSED",
+   "judged_by": "builder",
+   "manifest_sha256": "1d26b34f6055a47ddb3612f3f5a8044c0cc60bb31f469832f8496b3895976667",
+   "files": 3293,
+   "study_sha256": "21d0b5e2d1ca2816d2cb7d9de3792bbe772fa54bb9cb6a746af5ca3a7575dbaa"
+  },
+  {
+   "id": "m14-outcome",
+   "result": "PASSED_ONE_ROUND",
+   "scope": "public headline click experiments only; does not sign S2 or S3",
+   "judged_by": "recorded clicks; recomputed by a fresh session",
+   "manifest_sha256": "9f66b77c78613e45faf72018505c7aa850d0f64e4cd4d2d1860361f8de6138c8",
+   "files": 2337,
+   "study_sha256": "6d669ef7da4502bbc61600d84b7f306a245d30d3d3f5b6a21d32151bd3b45972"
+  },
+  {
+   "id": "m15-taobao",
+   "result": "PASSED_ONE_ROUND",
+   "scope": "public clothing ad image click pairs only; does not sign S2 or S3",
+   "judged_by": "recorded clicks; recomputed by a fresh session",
+   "manifest_sha256": "fa1f26c7f0d0548bacf001a4db2ec8aece04f78323de1b6202dcc5f02c11931e",
+   "files": 6463,
+   "study_sha256": "3bbf7a44931428efb1815b545d4a1e6f933d4e37923c2e3479eff86ec3659bf0"
+  },
+  {
+   "id": "m16-level",
+   "result": "NOT_PASSED",
+   "judged_by": "brand provenance and list price; computed locally",
+   "manifest_sha256": "ebf9e87b2eaa81bc12f626a393eb906360ce5dd78b9816b51f40b97fe93ccd79",
+   "files": 17,
+   "study_sha256": "46b0a52a02792f1c2a055a6469b4eeb60fc3e5a8ed2393aad45c14063fbd5bfc"
+  },
+  {
+   "id": "m17-award",
+   "result": "NOT_PASSED",
+   "judged_by": "published jury and expert ratings; computed locally",
+   "manifest_sha256": "9c162499dd3f70ee822d9e9d462f8a8d1cd7f844f9406d0cd0cc01140069d448",
+   "files": 14,
+   "study_sha256": "bde3d4aabf9e8a8b264b0f463505974689197cad593736f7101d927408ba3ff6"
+  },
+  {
+   "id": "m18-native",
+   "result": "BASELINE_BELOW_CEILING_LINE",
+   "scope": "native model only, general artwork; does not sign S2 or S3",
+   "judged_by": "published expert ratings",
+   "manifest_sha256": "0914bd8d1eafb3bbff9248ef027dc04528db14940b11239d9da690260a5e2b3b",
+   "files": 3617,
+   "study_sha256": "2d849a2a7bde6eb9722d47d12c25f72a3bbc7002b79f5b2f6323514cd2c4c9e7"
+  },
+  {
+   "id": "m19-social",
+   "result": "PASSED_ONE_ROUND",
+   "scope": "public Xiaohongshu fashion titles, click rates at least 1.5x apart; does not sign S2 or S3",
+   "judged_by": "recorded impressions and clicks; reviewed by fresh sessions",
+   "manifest_sha256": "5226180a450eada08709869d54f67c9f68bdc7de015a42ae73fa51d08ceee02a",
+   "files": 1516,
+   "study_sha256": "82ff851d851c59b0154d353d7c2a0626c87029bb4564613069cb984a9b6d8319"
+  },
+  {
+   "id": "m20-knowledge",
+   "result": "NOT_PASSED_WITH_GAIN_EVIDENCE",
+   "scope": "team rules from an exported text; does not sign S3",
+   "judged_by": "two model judges against the rule text; reviewed by fresh sessions",
+   "manifest_sha256": "8bb8b091fe33209813ede531677c9641c91ad85c27f5978da3488c5155c77e5c",
+   "files": 12817,
+   "study_sha256": "82ef47cea8ea0233abb3632c0661893be07353ef406421c811ec9190e253e6da"
+  },
+  {
+   "id": "kernel-exam-1",
+   "result": "S2_NOT_VERIFIED_S3_FAIL",
+   "scope": "kernel and self-selected knowledge on 24 pairs of published external works; development ruling only, does not sign S2 or S3",
+   "judged_by": "GPT-6.2 Sol and Claude Opus 5.5, blind; recomputed by fresh sessions",
+   "manifest_sha256": "340d95591c98892032cdc18a9dafa1bb6c4d3744d8f0e52879fc802b1a721595",
+   "files": 297,
+   "study_sha256": "e18fdf7c85cd5e2714ed9d3826a3ffc4239dcd5b53e7c9af39f6989bca205696"
+  },
+  {
+   "id": "kernel-exam-2",
+   "result": "S2_FAIL_S3_FAIL",
+   "scope": "same question on 20 further pairs with same-effort and no-knowledge controls; development ruling only, does not sign S2 or S3",
+   "judged_by": "GPT-6.2 Sol and Claude Opus 5.5, blind; recomputed by fresh sessions",
+   "manifest_sha256": "bfc440245091d5358360c7423af0a296755d864ae1a2d31362a5b78ec05f4e7c",
+   "files": 189,
+   "study_sha256": "2dbb54427c8a27d63b1c87271465e0bdefc7fe4f6955308fed696a8ed7c2d2f2"
+  },
+  {
+   "id": "knowledge-and-real-choices-1",
+   "result": "NO_VERIFIED_NEW_JUDGMENT",
+   "scope": "deep knowledge read against published external works; archive listing made after the study; does not sign S2 or S3",
+   "judged_by": "fresh Claude Opus 5.6 sessions against the originals",
+   "manifest_sha256": "13a6c54737129c73f264e1f5359d5033482e8b068a758115e9bf0f339560cebe",
+   "files": 86,
+   "study_sha256": "6d41df8e7f9c6224222fdf0c58ef26a9381399de12dd0a5fcbc306a67888da10"
+  },
+  {
+   "id": "knowledge-and-real-choices-2",
+   "result": "NO_GAIN_IN_CHOICE",
+   "scope": "15 scored published jury decisions, seven conditions, Claude Opus 5.6 only; archive listing made after the study; does not sign S2 or S3",
+   "judged_by": "published jury decisions; counted by program",
+   "manifest_sha256": "2256fc15db62eddab46b4a83fc7839290ba8782bbf92a89d948665d64fa4233e",
+   "files": 521,
+   "study_sha256": "843528ee31a9fa9181d452fc5c1c85a5df04a9bd71ffd9c91f7cff56b492089b"
+  },
+  {
+   "id": "self-check-list",
+   "result": "NOT_PASSED",
+   "scope": "check.py prompts answered by Claude Opus 5.6 sessions; GPT-6.2 Sol not run, and the model field in the archived records is only the command default; archive listing made after the test; does not sign S2 or S3",
+   "judged_by": "fresh Claude Opus 5.6 sessions against the originals",
+   "manifest_sha256": "e411b5c292abfbf872947a36fd0c20b1e61cde0a570a2c9ae536cf6c91fc4bac",
+   "files": 623,
+   "study_sha256": "2dc332b3a673128704b41e56d391f5d75ee458d4bcff89ec3c5dd66613f42496"
+  },
+  {
+   "id": "function-live-runs",
+   "result": "DEVELOPMENT_ONLY",
+   "judged_by": "blind coding by separate sessions",
+   "calls": 152,
+   "manifest_sha256": "3e5fe44ad9f95bee445446931fe7a512345c045c157b7d0015c92887f9dc812b",
+   "files": 243,
+   "study_sha256": "3d99dafd9d9e05444d4d263e051d2f8730c6e8913fb4f2005a913036761759ea"
+  },
+  {
+   "id": "knowledge-from-real-reviews-and-revisions",
+   "result": "NOT_VERIFIED",
+   "judged_by": "refuted by separate sessions, then trimmed by builder",
+   "manifest_sha256": "d7c7e18687d8335202355195d3a1bfa22b963a6b90d1fe5e6ac9eb9b728514ed",
+   "files": 32,
+   "study_sha256": "9745b7d67eabbadd256a396671b4a831df3248b83b543f5df8554dcf234a0b76"
+  },
+  {
+   "id": "revise-one-poster",
+   "result": "ONE_CASE_ONLY",
+   "judged_by": "separate sessions",
+   "calls": 4,
+   "manifest_sha256": "84868798e30759e37e99782ffa4071b5b05fde3921646c40892fdc00bfcff735",
+   "files": 97,
+   "study_sha256": "c6265008e318424e4e8840861afed9c3b942d88d7ae99d64f41b816ab455e973"
+  },
+  {
+   "id": "trial-creative-brief",
+   "result": "NOT_USABLE",
+   "judged_by": "builder",
+   "manifest_sha256": "823f691a04ab4bd78ba8566b80dc87cea4d65fbfe1c2396715f39511b5beb39f",
+   "files": 5,
+   "study_sha256": "936d50dc3960eece2f559dbac902d3d4e8cf47423f3259d787d2af9467c57552",
+   "voided": "material came from old projects in the local system; not relied on (wording corrected 2026-12-24)"
+  },
+  {
+   "id": "trial-draft-audit",
+   "result": "PASSED",
+   "judged_by": "builder",
+   "manifest_sha256": "11f662cf9132f99c657a0be14472d6a0546cd77db6e44e9137a95426f6ebe1af",
+   "files": 8,
+   "study_sha256": "b423ba5077da46841c01740b023a160fdf11e08105d683ac4458a7dec9839c93",
+   "voided": "material came from old projects in the local system; not relied on (wording corrected 2026-12-24)"
+  }
+ ]
+}
