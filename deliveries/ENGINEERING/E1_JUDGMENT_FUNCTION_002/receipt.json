@@ -1,0 +1,343 @@
+{
+  "template_status": "FILLED",
+  "task_id": "E1-ISSUE-12-G1.1-G1.2",
+  "submission_id": "E1_JUDGMENT_FUNCTION_002",
+  "base_revision": 26,
+  "semantic_version": "0.2.0",
+  "role": "EXECUTOR",
+  "runtime_model": null,
+  "session_label": "E1-G1.1-G1.2-DEV02-20261214",
+  "reviewer_type": null,
+  "reference_source_type": null,
+  "materials_read": [
+    "E1 pinned baseline contracts and authorized W1/W2 development originals",
+    "KE B043 current 967 complete atoms and authorized relations/roles/consumer",
+    "EVAL public README/AGENTS/PLAN/BUILD/interfaces; controlled private contract unavailable"
+  ],
+  "deliverables": [
+    "CALL.md",
+    "KE.md",
+    "KERNEL.md",
+    "PROVENANCE.md",
+    "README.md",
+    "SHA256SUMS.txt",
+    "VALIDATION.md",
+    "examples/README.md",
+    "examples/request.json",
+    "examples/work-a.txt",
+    "examples/work-b.txt",
+    "judge.py",
+    "tests/test_judge.py"
+  ],
+  "evidence_refs": [
+    "E1_DEV02_PRIVATE_EVIDENCE_20261214.zip",
+    "VALIDATION.md",
+    "PROVENANCE.md",
+    "KE.md",
+    "https://github.com/andyan77/E1/actions/runs/49422073075"
+  ],
+  "completed": "完整认知内核、最小调用入口及固定知识接口构建；五臂实际开发判断，一项原生作品改作，两份非作者开发评议；工程缺陷修复与回归。",
+  "checks": [
+    {
+      "name": "new technical controls",
+      "result": "PASS",
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "name": "existing controls",
+      "result": "PASS",
+      "passed": 110,
+      "total": 110
+    },
+    {
+      "name": "two actual native startup probes",
+      "result": "FAIL"
+    },
+    {
+      "name": "initial remote public inventory gate",
+      "result": "FAIL",
+      "run_id": 49422073075
+    },
+    {
+      "name": "relative professional gain and formal G2-G5/GR",
+      "result": "NOT_VERIFIED"
+    }
+  ],
+  "disagreements": [
+    "Five anonymous answers have no supported overall winner; one C modification has limited local support with unequal intervention opportunity.",
+    "An additional early answer selects F11 C; a justified different choice is retained and not converted to an error."
+  ],
+  "next_action": "独立审定既有 modules 登记所需运行路径、契约与验证入口；具备正常原生运行条件的工程环境用最终 judge.py 重新 prepare/run，保留响应身份、原件、事件和完整成本；相应独立方依冻结隔离与门槛开展正式核证。",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-14T23:46:08.533942+00:00",
+  "field_notes": {
+    "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
+    "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
+    "runtime_model": "填写实际执行窗口的模型名称及来源；工程工具另列于checks。",
+    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。",
+    "base_revision": "填本次实际接续的状态修订。",
+    "candidate_identity": "函数验证绑定候选原文、资源、实际模型及配置的确切字节或可核标识。",
+    "condition_refs": "按该任务列实际装载、观看、原件、过程、成本和独立回执依据。",
+    "acceptance_scope": "依项目契约 F07 记录本次实际核验的范围，保留负结果。"
+  },
+  "candidate_identity": {
+    "kernel_sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+    "runner_sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+    "frozen_trial_runner_sha256": "163cf1986d68765f5ebe049deec0684b4337b111a284411fa18e8f665bd2d9cd",
+    "knowledge_supply_sha256": "3117a86ba425d1bf128648b75ff8ff37a6466cbbafe069bd11a33f5c62a6ea31",
+    "actual_response_model": "NOT_VERIFIED"
+  },
+  "condition_refs": [
+    "development-002/frozen-experiment-host.json",
+    "development-002/host-run-receipts.json",
+    "development-002/comparison-costs.json",
+    "development-002/review/review-receipt.json",
+    "native-probe/receipt.json",
+    "native-probe-runtime-paths/receipt.json"
+  ],
+  "acceptance_scope": [
+    {
+      "scope": "candidate artifact construction and limited engineering controls",
+      "result": "PASS"
+    },
+    {
+      "scope": "independent script native execution",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "scope": "formal professional acceptance and production adoption",
+      "result": "NOT_VERIFIED"
+    }
+  ],
+  "schema": "E1_JF_DEVELOPMENT_RECEIPT_1",
+  "version": "E1-JF-DEV-0.2",
+  "date": "2026-12-14",
+  "purpose": "G1.1/G1.2 complete candidate construction and development evidence; no production adoption",
+  "base_commit": "538c8073140af412e1dd3972cff27560323edb12",
+  "artifacts": {
+    "CALL.md": {
+      "sha256": "ee0234eec2bc487a01bc6bfb73697867b3c3d3fcefd64a97eb6a02b12ef78050",
+      "bytes": 6294
+    },
+    "KE.md": {
+      "sha256": "4421accfeac379f3fe61d6fb0b10f0fc5a5d3068963f927d983d1f8dab485142",
+      "bytes": 3348
+    },
+    "KERNEL.md": {
+      "sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+      "bytes": 8089
+    },
+    "PROVENANCE.md": {
+      "sha256": "641d2c83f1dbf1be07967d456083614bcac14e416db8841eb15c953ef3a609fa",
+      "bytes": 6349
+    },
+    "README.md": {
+      "sha256": "f1eadab7770422340a0b0dbcde795aef4a81d25d2f3ec0e50dcd82861d34d03e",
+      "bytes": 4009
+    },
+    "VALIDATION.md": {
+      "sha256": "ddce831c4525f08694005de8393079b2e011bd78e47541d53050697a2f2ff508",
+      "bytes": 10054
+    },
+    "examples/README.md": {
+      "sha256": "c164999eba805c04959c60b04e2e10abe9af315e0dfb3c7ad4142e4d780d311a",
+      "bytes": 1392
+    },
+    "examples/request.json": {
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    "examples/work-a.txt": {
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    "examples/work-b.txt": {
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    "judge.py": {
+      "sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+      "bytes": 17040
+    },
+    "tests/test_judge.py": {
+      "sha256": "665f214950776f5797646bcb9cf7553ef656ace23394c7764524a465a59fde6f",
+      "bytes": 16382
+    }
+  },
+  "source_identity": {
+    "ke_source_commit": "4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198",
+    "ke_checked_main": "d86ee15e0c2f1c26ea847076a87d434ba6b58932",
+    "ke_consumer_commit": "ba9d56a53ab2ca747d035d573db07c90e4bbb6d6",
+    "ke_complete_reading": {
+      "inherited": 199,
+      "research": 768,
+      "unique": 967,
+      "missing": 0,
+      "identity_result": "PASS",
+      "research_maturity": "application_validation and external_peer_review NOT_RUN for all 768 research atoms"
+    },
+    "eval_checked_main": "7692b618f61b90b56ad1f1807694b1096b1169fc",
+    "eval_publicly_declared_contract": "EVAL-IC-1.1-rc.2",
+    "eval_full_controlled_contract_read": "NOT_VERIFIED"
+  },
+  "development": {
+    "kernel_sha256": "503caa9f9cf413699506e61502f6183176488ab93a7e9e40b77b378d6fef1c13",
+    "final_runner_sha256": "003785b0e21d95364aed6fb5b550353f8e791553c94f68c11d2c68df51135a87",
+    "frozen_input_runner_sha256": "163cf1986d68765f5ebe049deec0684b4337b111a284411fa18e8f665bd2d9cd",
+    "candidate_construction": "PASS",
+    "public_example_prepare": "PASS",
+    "new_technical_controls": {
+      "result": "PASS",
+      "passed": 21,
+      "total": 21,
+      "nonauthor_review": "PASS"
+    },
+    "existing_technical_controls": {
+      "result": "PASS",
+      "passed": 110,
+      "total": 110,
+      "new_runtime_registered_in_harness": false
+    },
+    "native_startup_attempts": [
+      {
+        "result": "FAIL",
+        "exit_code": 1,
+        "elapsed_seconds": 5.147,
+        "professional_answer_returned": false
+      },
+      {
+        "result": "FAIL",
+        "exit_code": 1,
+        "elapsed_seconds": 6.758,
+        "professional_answer_returned": false
+      }
+    ],
+    "independent_script_native_execution": "NOT_VERIFIED",
+    "native_response_identity": "NOT_VERIFIED",
+    "host_comparison": {
+      "result": "PASS",
+      "scope": "five actual fresh-context read-only calls returned professional answers",
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "DEV01"
+      ],
+      "configuration": "same inherited host settings; exact response model unverified",
+      "known_development_families": [
+        "W1-V5-F11",
+        "W1-V5-F12"
+      ],
+      "families": 2,
+      "sessions": 5,
+      "tasks_per_session": 2,
+      "images_per_session": 7,
+      "within_session_dependence": true,
+      "no_formal_or_unseen_sample_count": true,
+      "fixed_ke_supply_sha256": "3117a86ba425d1bf128648b75ff8ff37a6466cbbafe069bd11a33f5c62a6ea31",
+      "fixed_ke_bytes": 23603,
+      "B_D_identical_supply": true,
+      "overall_winner": null,
+      "relative_total_kernel_gain": "NOT_VERIFIED",
+      "KE_marginal_gain": "NOT_VERIFIED",
+      "combined_gain": "NOT_VERIFIED",
+      "DEV01_relative_gain": "NOT_VERIFIED",
+      "early_additional_answer": "preserved separately; invocation chain NOT_VERIFIED; not part of frozen five-arm comparison"
+    },
+    "intervention": {
+      "result": "PASS",
+      "scope": "one known-family native PDF intervention; two nonauthor readers support a small local visual improvement with stated costs",
+      "predicted_before_build": true,
+      "no_intervention_control": true,
+      "independent_original_first_judgments": 2,
+      "reviewer_formal_qualification": "NOT_VERIFIED",
+      "causal_unit": "combined thumbnail size, spacing and caption organization",
+      "changed_pixels_outside_declared_region": 0,
+      "other_arms_equal_intervention_opportunity": false,
+      "audience_outcome": "NOT_VERIFIED",
+      "formal_G3": "NOT_VERIFIED"
+    },
+    "costs": {
+      "billable_tokens": null,
+      "total_usd": null,
+      "total_latency_seconds": null,
+      "kernel_text_bytes_added": 8114,
+      "efficiency_improvement": "NOT_VERIFIED"
+    }
+  },
+  "capabilities": {
+    "perception": "NOT_VERIFIED",
+    "professional_understanding": "NOT_VERIFIED",
+    "excellence_discrimination": "NOT_VERIFIED",
+    "multiple_dimensions_and_scales": "NOT_VERIFIED",
+    "diagnosis_and_causality": "NOT_VERIFIED",
+    "openness_and_generalization": "NOT_VERIFIED",
+    "stability_and_reliability": "NOT_VERIFIED",
+    "potential_and_forward_guidance": "NOT_VERIFIED"
+  },
+  "formal_acceptance": {
+    "G0": "NOT_VERIFIED",
+    "G1.1": "NOT_VERIFIED",
+    "G1.2": "NOT_VERIFIED",
+    "G2": "NOT_VERIFIED",
+    "G3": "NOT_VERIFIED",
+    "G4": "NOT_VERIFIED",
+    "G5": "NOT_VERIFIED",
+    "GR": "NOT_VERIFIED",
+    "trusted_main_module_registration": "NOT_VERIFIED",
+    "EVAL_live_integration": "NOT_VERIFIED",
+    "production_adoption": "NOT_VERIFIED"
+  },
+  "historical_preservation": {
+    "W3": "historical FAIL unchanged",
+    "W4": "v0.3 factual safeguards, C2 dependency and independent thresholds unchanged",
+    "DEV01": "original kernel and adoption pointers unchanged",
+    "project_state": "no formal state transition in this delivery"
+  },
+  "private_evidence": {
+    "file": "E1_DEV02_PRIVATE_EVIDENCE_20261214.zip",
+    "sha256": "25c9ab82f3efa2a5cdb632dd5740ea635e5b3291d089b3be823ffd19f0c8e8a6",
+    "bytes": 48220749,
+    "members": 139,
+    "integrity": "PASS",
+    "source_file_count": 138,
+    "visibility": "authorized private evidence",
+    "professional_acceptance": "NOT_VERIFIED"
+  },
+  "evidence_index": {
+    "research": "ke/reading-union.json",
+    "actual_inputs": "development-002/prepared/",
+    "actual_answers": "development-002/answers/",
+    "host_receipts": "development-002/host-run-receipts.json",
+    "early_answer_provenance": "development-002/early-answer-provenance.json",
+    "review_first_judgments": "development-002/review/reader-*-first.md",
+    "review_pair": "development-002/review/reader-*-pair.md",
+    "review_answers": "development-002/review/reader-*-answers.md",
+    "review_receipt": "development-002/review/review-receipt.json",
+    "prior_prediction": "development-002/intervention/prediction.md",
+    "actual_intervention": "development-002/intervention/intervention.pdf",
+    "control": "development-002/intervention/control.pdf",
+    "native_failure_receipts": [
+      "native-probe/receipt.json",
+      "native-probe-runtime-paths/receipt.json"
+    ],
+    "engineering_failure_and_repair": "runtime-engineering/review-revision-1/",
+    "baseline_controls": "verification/existing-controls.json"
+  },
+  "review_receipt_sha256": "e4ebc7ad9543efc90b63be0542d7350920753fe40e6386ab273fe7b368ce84bf",
+  "statement": "PASS for a limited artifact or development operation never substitutes for formal professional acceptance. Unexecuted or insufficiently evidenced conclusions remain NOT_VERIFIED.",
+  "public_ci_history": [
+    {
+      "candidate_commit": "cdffa7ee67f4eac8dca3ac854a88ecb6f93256c0",
+      "run_id": 49422073075,
+      "job_id": 152124809117,
+      "result": "FAIL",
+      "step": "G1 tracked files, versions and scope",
+      "error": "Manifest exact Git inventory",
+      "subsequent_steps": "skipped",
+      "remediation": "regenerate existing MANIFEST and use allowed .txt checksum suffix; verifier unchanged"
+    }
+  ]
+}

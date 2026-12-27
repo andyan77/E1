@@ -1,0 +1,196 @@
+{
+  "template_status": "FILLED",
+  "task_id": "E1-ISSUE-12-JF-004",
+  "submission_id": "E1_JUDGMENT_FUNCTION_004",
+  "base_revision": 26,
+  "semantic_version": "0.2.0",
+  "role": "EXECUTOR",
+  "runtime_model": "claude-opus-5-6（宿主声明；构建与自验）",
+  "session_label": "E1-JF-004-20261226",
+  "reviewer_type": null,
+  "reference_source_type": null,
+  "materials_read": [
+    "E1-003 候选、S2/S3 验收结果与已有答卷的根因研究",
+    "KE B043 相关条目原文与已发布语义关系",
+    "所有者《E1-004 专业认知开放性纠偏与最小修复执行指令》"
+  ],
+  "deliverables": [
+    "KE.md",
+    "KERNEL.md",
+    "PROVENANCE.md",
+    "README.md",
+    "VALIDATION.md",
+    "examples/README.md",
+    "examples/output/answer.md",
+    "examples/output/first.md",
+    "examples/request.json",
+    "examples/work-a.txt",
+    "examples/work-b.txt",
+    "judge.py",
+    "tests/test_function.py",
+    "tests/test_judge.py",
+    "SHA256SUMS.txt",
+    "receipt.json"
+  ],
+  "evidence_refs": [
+    "VALIDATION.md",
+    "PROVENANCE.md",
+    "KE.md",
+    "examples/output/",
+    "本机私有 e1-jf-004-runs/"
+  ],
+  "completed": "在 003 上定向修改：K 增加条件性专业认识并精简两处长文；R 的第 2 步不再看初稿，第 3、4 步放开知识的作用并区分事实来源；写明以后验收怎样呈现外部事实。003 原版未动。",
+  "checks": [
+    {
+      "name": "delivery controls",
+      "result": "PASS",
+      "passed": 39,
+      "total": 39
+    },
+    {
+      "name": "existing repository controls",
+      "result": "PASS",
+      "passed": 110,
+      "total": 110
+    },
+    {
+      "name": "one real complete-function run",
+      "result": "PASS",
+      "passed": 1,
+      "total": 1,
+      "scope": "transport only; runner r1, not rerun on r2"
+    },
+    {
+      "name": "independent static review of r1",
+      "result": "FAIL",
+      "report_id": "review-fcp27_h6",
+      "note": "两条阻断均成立，已修"
+    },
+    {
+      "name": "independent difference recheck of r2",
+      "result": "PASS",
+      "report_id": "review-bf5rweoq",
+      "scope": "静态审查；定向修复范围",
+      "later_changes": "仅回执与摘要清单"
+    },
+    {
+      "name": "professional quality and knowledge gain",
+      "result": "NOT_VERIFIED"
+    },
+    {
+      "name": "S2 and S3",
+      "result": "NOT_VERIFIED",
+      "note": "003 为 FAIL；004 未验收，正式状态不变"
+    }
+  ],
+  "disagreements": [
+    "N23 重大首答遗漏及其他漏看的关键处未解决",
+    "真实运行没有用到外部事实，来源与条件的传递只有模拟测试",
+    "真实运行中发现全部被采用、五段全改，取了知识就改稿的倾向可能仍在"
+  ],
+  "next_action": "停止。新一轮 S2、S3 验收及合并前的 infra/modules.json 登记均须所有者另行批准。",
+  "status": "SUBMITTED",
+  "submitted_at": "2026-12-27T00:00:52.127486+00:00",
+  "field_notes": {
+    "reviewer_type": "发生评审时填写MODEL或HUMAN；其余交付为null。",
+    "reference_source_type": "采用参考裁决时填写MODEL、HUMAN或MIXED；其余交付为null。",
+    "runtime_model": "填写实际执行窗口的模型名称及来源；工程工具另列于checks。",
+    "materials_read": "记录本次实际读取材料；盲评仅列派发子包。",
+    "base_revision": "填本次实际接续的状态修订。",
+    "candidate_identity": "函数验证绑定候选原文、资源、实际模型及配置的确切字节或可核标识。",
+    "condition_refs": "按该任务列实际装载、观看、原件、过程、成本和独立回执依据。",
+    "acceptance_scope": "依项目契约 F07 记录本次实际核验的范围，保留负结果。"
+  },
+  "candidate_identity": {
+    "runner_version": "E1-JF-004-r2",
+    "kernel_sha256": "36ad5afb4854c11d8f5e80d36fa53a7fa097ad02fb8f5fce93c47668b1a50be5",
+    "runner_sha256": "930253297108203c771fd6edf9cb542fedcc55a5f50da6aa7f7731aa5df45c12",
+    "knowledge_release": "KE B043 4d6bbe37fb33e1a1ea36fdcb0a374e2d67c4c198",
+    "knowledge_interface": "af610c0537db138bfdd390451b7a74fd6e76b9e3",
+    "requested_model": "gpt-6.2-sol / high",
+    "actual_response_model": "NOT_VERIFIED",
+    "real_run_runner_version": "E1-JF-004-r1",
+    "real_run_kernel_sha256": "ee0ddbf9495cd09855d667a3730c18ea75ffe56e7ed24d1a453f7e3901a4c1e2",
+    "real_run_runner_sha256": "b1cd47318c4ca4f142a8dd7cf4bfb881147a7eea0bd0f9485ae204d747687327"
+  },
+  "condition_refs": [
+    "text（r1）"
+  ],
+  "acceptance_scope": [
+    {
+      "scope": "定向修改、工程检查与一次真实运行",
+      "result": "PASS",
+      "by": "作者自验"
+    },
+    {
+      "scope": "独立静态审查：定向修复范围",
+      "result": "PASS"
+    },
+    {
+      "scope": "专业验收、采用与发布",
+      "result": "NOT_VERIFIED"
+    }
+  ],
+  "schema": "E1_JF_DEVELOPMENT_RECEIPT_1",
+  "version": "E1-JF-004",
+  "date": "2026-12-26",
+  "base_commit": "ca2eb17",
+  "artifacts": {
+    "KE.md": {
+      "sha256": "e90e329e4ee78c18100dfa9f6f01cf4782a4c64146309cf7646dc5e7eb6f8b4e",
+      "bytes": 7273
+    },
+    "KERNEL.md": {
+      "sha256": "36ad5afb4854c11d8f5e80d36fa53a7fa097ad02fb8f5fce93c47668b1a50be5",
+      "bytes": 7039
+    },
+    "PROVENANCE.md": {
+      "sha256": "fdec2fa0a4629f8afc0e8ff37c4a190832dc9432fb2738abe2dbbf40b5cf6f1b",
+      "bytes": 5555
+    },
+    "README.md": {
+      "sha256": "33364d3478b1e04c431e41f8a3af1c0d95301f38ca2812c92efb8ca6988f7354",
+      "bytes": 4537
+    },
+    "VALIDATION.md": {
+      "sha256": "b2e9a25f1e5cf16784eace45047d502ea7f7deb0029e50ffea9f50d9d8cdc7ca",
+      "bytes": 2443
+    },
+    "examples/README.md": {
+      "sha256": "50fc679fbbd5b9d1943b6ed603e042655c7bdff6abe16567748ccff0ca38ed09",
+      "bytes": 851
+    },
+    "examples/output/answer.md": {
+      "sha256": "ec73dc775dd8fdd153ff95564ce4cef2858a1d01e420a0911bc6984a342a9be1",
+      "bytes": 2029
+    },
+    "examples/output/first.md": {
+      "sha256": "f2bad9a460793e5c0fc8dcf4a3224871de520617fb9a6d9d14542d5dd8bfdb0f",
+      "bytes": 1457
+    },
+    "examples/request.json": {
+      "sha256": "b84dc14701c4b3fbade4f63b09972eb5d343cf4ad4df353b578f389e4328135e",
+      "bytes": 1166
+    },
+    "examples/work-a.txt": {
+      "sha256": "c5077ae0632628638c05e50bac1dd65a98cf0b3f2c2695735adbf04b37eed4b3",
+      "bytes": 269
+    },
+    "examples/work-b.txt": {
+      "sha256": "954cd46d8ea56fb1c0ae9dc78154f9f1a209588c6ca05e574bf8f374bd8114d6",
+      "bytes": 335
+    },
+    "judge.py": {
+      "sha256": "930253297108203c771fd6edf9cb542fedcc55a5f50da6aa7f7731aa5df45c12",
+      "bytes": 45305
+    },
+    "tests/test_function.py": {
+      "sha256": "8aca77f8b0baaf996041de9351acbd45d97ce646ac7bd747d07476a1af803cd8",
+      "bytes": 13331
+    },
+    "tests/test_judge.py": {
+      "sha256": "1e8cc6f3279be29852efd8de92b49db2a5b09841067f73f590535f9bbe5fc7e6",
+      "bytes": 21630
+    }
+  }
+}
